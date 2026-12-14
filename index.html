@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wong Factions — Private Minecraft 26.2 Sakura Factions</title>
-  <meta name="description" content="Wong Factions is a private Minecraft 26.2 Sakura factions realm for friends: live world events, F-Top leaderboards, faction profiles, custom gear, and raiding.">
+  <meta name="description" content="Wong Factions is a private Minecraft 26.2 Sakura factions realm for friends: live world events, faction leaderboards, custom gear, and raiding.">
   <meta name="theme-color" content="#0f131f">
   <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body data-freshness="loading">
+<body data-page="home" data-freshness="loading">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
@@ -426,15 +426,15 @@
   </div>
   <header class="site-nav" id="top">
     <div class="container site-nav__inner">
-      <a class="brand" href="#top" aria-label="Wong Factions — back to top">
+      <a class="brand" href="index.html" aria-label="Wong Factions — home">
         <svg class="crest brand__crest" viewBox="0 0 64 64" aria-hidden="true"><use href="#crest"></use></svg>
         <span class="brand__name">Wong <span>Factions</span></span>
       </a>
       <nav class="site-nav__links" aria-label="Primary">
-        <a class="nav-link" href="#events">Events</a>
-        <a class="nav-link" href="#leaderboards">Leaderboards</a>
-        <a class="nav-link" href="#factions">Factions</a>
-        <a class="nav-link" href="#guide">Server Guide</a>
+        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="leaderboards.html">Leaderboards</a>
+        <a class="nav-link" href="factions.html">Factions</a>
+        <a class="nav-link" href="guide.html">Server Guide</a>
         <a class="nav-link" href="#join">Join</a>
       </nav>
       <a class="status-pill" id="nav-status-pill" href="#events" data-state="connecting" aria-live="polite" title="Live realm status — jump to event timers">
@@ -462,7 +462,7 @@
             <p class="hero__tagline">A private Sakura factions realm for friends — live world events, competitive F-Top, custom gear, and raiding.</p>
             <div class="hero__actions">
               <a class="btn btn--primary" href="#events">View Live Events <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-              <a class="btn btn--glass" href="#guide"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Server Guide</a>
+              <a class="btn btn--glass" href="guide.html"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Server Guide</a>
               <a class="btn btn--ghost" href="downloads/wong-factions-1.0.0.mrpack" download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download Modpack</a>
             </div>
             <ul class="hero__facts" aria-label="Realm facts">
@@ -561,264 +561,25 @@
         <div class="extra-events glass-card live-numbers-region" id="extra-events-list" aria-live="polite" hidden></div>
       </div>
     </section>
-    <section class="section" id="leaderboards" aria-labelledby="leaderboards-title">
+    <section class="section" id="leaderboards-teaser" aria-labelledby="leaderboards-teaser-title">
       <div class="container">
         <header class="section-head">
           <div class="section-head__copy">
             <p class="kicker"><span class="kicker__num">02</span> Hall of fame</p>
-            <h2 id="leaderboards-title">Leaderboards</h2>
-            <p class="section-head__lede">Spawner empires, member wealth, mcMMO mastery, and the boldest coin flips — all in one place.</p>
+            <h2 id="leaderboards-teaser-title">Leaderboards &amp; factions</h2>
+            <p class="section-head__lede">Spawner empires, member wealth, mcMMO mastery, coinflip winners, and every faction profile each have their own page.</p>
           </div>
         </header>
-
-        <div class="notice" id="leaderboards-unavailable" role="status" aria-live="polite" hidden>
-          <span class="notice__icon" aria-hidden="true"><svg class="icon"><use href="#i-warning"></use></svg></span>
-          <div class="notice__copy">
-            <strong>Leaderboards are unavailable</strong>
-            <p>No rankings or balances are shown while the live snapshot is unavailable. Check back shortly.</p>
+        <div class="glass-card home-links">
+          <div class="home-links__copy">
+            <h3>See who runs the realm</h3>
+            <p>F-Top spawners and wealth, richest players, mcMMO skill leaders, and top coinflip winners are on the Leaderboards page. Every faction's roster entry opens a full profile on the Factions page.</p>
           </div>
-        </div>
-
-        <div class="glass-card leaderboards-card live-numbers-region" id="leaderboards-content">
-          <div class="tabs" role="tablist" aria-label="Leaderboard views">
-            <button class="tab" type="button" role="tab" id="tab-ftop" aria-controls="panel-ftop" aria-selected="true" tabindex="0" data-lb-tab="ftop">
-              <svg class="icon" aria-hidden="true"><use href="#i-crown"></use></svg>
-              <span class="tab__label">F-Top</span>
-              <span class="tab__hint">Spawners &amp; wealth</span>
-            </button>
-            <button class="tab" type="button" role="tab" id="tab-baltop" aria-controls="panel-baltop" aria-selected="false" tabindex="-1" data-lb-tab="baltop">
-              <svg class="icon" aria-hidden="true"><use href="#i-coins"></use></svg>
-              <span class="tab__label">Baltop</span>
-              <span class="tab__hint">Richest players</span>
-            </button>
-            <button class="tab" type="button" role="tab" id="tab-mcmmo" aria-controls="panel-mcmmo" aria-selected="false" tabindex="-1" data-lb-tab="mcmmo">
-              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
-              <span class="tab__label">mcMMO</span>
-              <span class="tab__hint">Skill leaders</span>
-            </button>
-            <button class="tab" type="button" role="tab" id="tab-coinflip" aria-controls="panel-coinflip" aria-selected="false" tabindex="-1" data-lb-tab="coinflip">
-              <svg class="icon" aria-hidden="true"><use href="#i-flip"></use></svg>
-              <span class="tab__label">Coinflip</span>
-              <span class="tab__hint">Top winners</span>
-            </button>
+          <div class="home-links__actions">
+            <a class="btn btn--primary" href="leaderboards.html">Open leaderboards <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="btn btn--glass" href="factions.html"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>Faction profiles</a>
+            <a class="btn btn--ghost" href="guide.html"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Server Guide</a>
           </div>
-
-          <div class="lb-panel" id="panel-ftop" role="tabpanel" aria-labelledby="tab-ftop" tabindex="0">
-            <div class="panel-toolbar">
-              <div class="segmented" role="group" aria-label="F-Top board">
-                <button type="button" data-ftop-mode="spawners" aria-pressed="true" class="is-active">Spawners</button>
-                <button type="button" data-ftop-mode="wealth" aria-pressed="false">Wealth</button>
-              </div>
-              <p class="panel-note">Pick a faction to inspect its profile.</p>
-            </div>
-            <div class="podium" id="ftop-podium" data-empty="Syncing F-Top standings…"></div>
-            <div class="rank-list" id="ftop-list" data-empty="Syncing F-Top ranks…"></div>
-          </div>
-
-          <div class="lb-panel" id="panel-baltop" role="tabpanel" aria-labelledby="tab-baltop" tabindex="0" hidden>
-            <div class="panel-toolbar">
-              <div class="panel-heading">
-                <h3>Richest players</h3>
-                <p>EssentialsX balance cache, in its stored order.</p>
-              </div>
-              <span class="meta-pill meta-pill--cache" id="baltop-as-of">Cache age —</span>
-            </div>
-            <div class="rank-list" id="baltop-list" data-empty="Syncing balances…"></div>
-            <nav class="pagination" aria-label="Baltop pages">
-              <button type="button" class="page-btn" id="baltop-prev" disabled><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>Prev</button>
-              <span class="page-info" id="baltop-page-info" aria-live="polite">Page 1 of 1</span>
-              <button type="button" class="page-btn" id="baltop-next" disabled>Next<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
-            </nav>
-          </div>
-          <div class="lb-panel" id="panel-mcmmo" role="tabpanel" aria-labelledby="tab-mcmmo" tabindex="0" hidden>
-            <div class="panel-toolbar">
-              <div class="panel-heading">
-                <h3>mcMMO leaders</h3>
-                <p>Stored skill and power levels, highest first.</p>
-              </div>
-              <span class="meta-pill meta-pill--cache" id="mcmmo-as-of">Cache age —</span>
-            </div>
-            <div class="mcmmo-controls">
-              <div class="select-wrap">
-                <select id="mcmmo-skill-select" class="select" aria-label="Select mcMMO skill">
-                  <option value="acrobatics">Acrobatics</option>
-                  <option value="alchemy">Alchemy</option>
-                  <option value="archery">Archery</option>
-                  <option value="axes">Axes</option>
-                  <option value="crossbows">Crossbows</option>
-                  <option value="excavation">Excavation</option>
-                  <option value="fishing">Fishing</option>
-                  <option value="herbalism">Herbalism</option>
-                  <option value="maces">Maces</option>
-                  <option value="mining">Mining</option>
-                  <option value="repair">Repair</option>
-                  <option value="spears">Spears</option>
-                  <option value="swords">Swords</option>
-                  <option value="taming">Taming</option>
-                  <option value="tridents">Tridents</option>
-                  <option value="unarmed">Unarmed</option>
-                  <option value="woodcutting">Woodcutting</option>
-                  <option value="power">Power Level</option>
-                </select>
-                <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
-              </div>
-              <div class="mcmmo-pills" id="mcmmo-skill-pills" role="group" aria-label="Quick mcMMO skills"></div>
-            </div>
-            <div class="rank-list rank-list--scroll" id="mcmmo-list" data-empty="Syncing mcMMO rankings…"></div>
-          </div>
-
-          <div class="lb-panel" id="panel-coinflip" role="tabpanel" aria-labelledby="tab-coinflip" tabindex="0" hidden>
-            <div class="panel-toolbar">
-              <div class="panel-heading">
-                <h3>Top coinflip winners</h3>
-                <p>Recorded net winnings since tracking began — not lifetime balances.</p>
-              </div>
-              <span class="meta-pill" id="coinflip-since">Tracking since —</span>
-            </div>
-            <div class="rank-list" id="coinflip-list" data-empty="Syncing coinflip results…"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="factions" aria-labelledby="factions-title">
-      <div class="container">
-        <header class="section-head">
-          <div class="section-head__copy">
-            <p class="kicker"><span class="kicker__num">03</span> Roster</p>
-            <h2 id="factions-title">Factions &amp; profiles</h2>
-            <p class="section-head__lede">Browse every faction on the realm, search by tag, and open a profile for the full picture.</p>
-          </div>
-        </header>
-
-        <div class="notice" id="factions-unavailable" role="status" aria-live="polite" hidden>
-          <span class="notice__icon" aria-hidden="true"><svg class="icon"><use href="#i-warning"></use></svg></span>
-          <div class="notice__copy">
-            <strong>Faction directory is unavailable</strong>
-            <p>Profiles and the roster are hidden until the live snapshot refreshes.</p>
-          </div>
-        </div>
-
-        <div class="factions-split live-numbers-region" id="factions-content">
-          <div class="glass-card roster-card">
-            <div class="card-head">
-              <div>
-                <p class="card-kicker">Directory</p>
-                <h3>Faction roster</h3>
-              </div>
-              <span class="card-count" id="faction-roster-count">—</span>
-            </div>
-            <div class="search-field">
-              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-              <label class="sr-only" for="faction-search">Search factions by tag or description</label>
-              <input type="search" id="faction-search" placeholder="Search factions or tags…" autocomplete="off" spellcheck="false">
-            </div>
-            <div class="roster-list" id="faction-roster-list" data-empty="Syncing factions…"></div>
-            <p class="roster-hint">Select a faction to open its profile.</p>
-          </div>
-
-          <div class="glass-card faction-profile" id="faction-profile-card" data-empty="Select a faction to view its profile." tabindex="-1" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="guide" aria-labelledby="guide-title">
-      <div class="container">
-        <header class="section-head">
-          <div class="section-head__copy">
-            <p class="kicker"><span class="kicker__num">04</span> Field manual</p>
-            <h2 id="guide-title">Server guide</h2>
-            <p class="section-head__lede">The essentials in six cards. Open any card's on-site library for the full articles.</p>
-          </div>
-        </header>
-
-        <div class="guide-grid" id="guide-grid">
-          <article class="guide-card guide-card--join glass-card" data-guide-category="How to Join">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-key"></use></svg></span>
-              <span class="guide-card__badge">Whitelist</span>
-              <span class="guide-card__index" aria-hidden="true">01</span>
-            </header>
-            <h3>How to Join</h3>
-            <p class="guide-card__summary">Message Wong, get whitelisted, and meet the realm at spawn — the modpack is optional.</p>
-            <ul class="guide-list">
-              <li>Message Wong with your Minecraft username for the server IP and a spot on the whitelist.</li>
-              <li>The modpack is optional. Import wong-factions-1.0.0.mrpack into the Modrinth App, then add the server in Minecraft Multiplayer (26.2).</li>
-              <li>You start at spawn on your first login.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--rules glass-card" data-guide-category="Rules">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
-              <span class="guide-card__badge">Essential</span>
-              <span class="guide-card__index" aria-hidden="true">02</span>
-            </header>
-            <h3>Rules</h3>
-            <p class="guide-card__summary">The short list that keeps the realm fair: no hacks, no alts, no insiding.</p>
-            <ul class="guide-list">
-              <li>No hacked clients, cheats, or X-ray. The server modpack, including Litematica Printer, is allowed.</li>
-              <li>Auto clickers are the only permitted automation. No other macros that play for you.</li>
-              <li>No block glitching, alternate accounts, teaming with non-allies, insiding, server disruption, or exploiting bugs. Report exploits privately to staff.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--factions glass-card" data-guide-category="Factions &amp; Raiding">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"></use></svg></span>
-              <span class="guide-card__badge">Core</span>
-              <span class="guide-card__index" aria-hidden="true">03</span>
-            </header>
-            <h3>Factions &amp; Raiding</h3>
-            <p class="guide-card__summary">Claim land, hold power, and learn how raiding works before the cannons come out.</p>
-            <ul class="guide-list">
-              <li>By default, 5 players share a faction tag, protected land, and a home. Use /f join &lt;faction&gt; or create one with /f create &lt;tag&gt; ($25,000).</li>
-              <li>Power is fixed at 500 per player. Claims protect land even when members are offline.</li>
-              <li>Use /f map and F3+G to check claim boundaries. TNT is blocked in claims when no faction members are online, and in WarZone and SafeZone.</li>
-            </ul>
-          </article>
-          <article class="guide-card guide-card--economy glass-card" data-guide-category="Economy &amp; Gear">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-coins"></use></svg></span>
-              <span class="guide-card__badge">Progression</span>
-              <span class="guide-card__index" aria-hidden="true">04</span>
-            </header>
-            <h3>Economy &amp; Gear</h3>
-            <p class="guide-card__summary">One shared balance for everything you earn, then custom gear to spend it on.</p>
-            <ul class="guide-list">
-              <li>/bal, /pay, /shop, and the faction bank share a balance.</li>
-              <li>Sell via /shop, /sellall inventory, /sellgui, and /ah, or scale up with spawners, farms, and mining.</li>
-              <li>Gear progression includes custom enchantments, overcap scrolls, and six 4-piece armor sets.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--basics glass-card" data-guide-category="Basics &amp; Chat">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"></use></svg></span>
-              <span class="guide-card__badge">Utilities</span>
-              <span class="guide-card__index" aria-hidden="true">05</span>
-            </header>
-            <h3>Basics &amp; Chat</h3>
-            <p class="guide-card__summary">Everyday commands and chat, from /enderchest to Simple Voice Chat.</p>
-            <ul class="guide-list">
-              <li>Utility commands include /enderchest, /fix, /feed, /disposal, and /afk.</li>
-              <li>Text chat works like vanilla Minecraft. The modpack includes optional Simple Voice Chat.</li>
-              <li>InteractiveChat supports item and inventory sharing and mentions. LPC powers chat formatting, emoji shortcuts, and held-item links.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--mcmmo glass-card" data-guide-category="mcMMO &amp; Events">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-bolt"></use></svg></span>
-              <span class="guide-card__badge">World</span>
-              <span class="guide-card__index" aria-hidden="true">06</span>
-            </header>
-            <h3>mcMMO &amp; Events</h3>
-            <p class="guide-card__summary">Level 19 skills as you play, then test yourself in KoTH, boss fights, and envoy drops.</p>
-            <ul class="guide-list">
-              <li>Level 19 mcMMO skills through play for passive bonuses and active abilities. Use /mcstats and /mcability.</li>
-              <li>World events include KoTH (capture-point control), Bosses (configured boss fights for drops), and Envoys (warzone supply crates).</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
@@ -827,7 +588,7 @@
         <div class="join-panel glass-card">
           <div class="join-panel__head">
             <div class="join-panel__copy">
-              <p class="kicker"><span class="kicker__num">05</span> Whitelist</p>
+              <p class="kicker"><span class="kicker__num">03</span> Whitelist</p>
               <h2 id="join-title">Step through the gate.</h2>
               <p>Wong Factions is a small private realm for friends. Message Wong, optionally grab the modpack, and you'll be at spawn in a few minutes.</p>
             </div>

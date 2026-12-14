@@ -16,6 +16,7 @@ const dom = {
   navPill: $('nav-status-pill'), navText: $('nav-online-text'), navDot: $('nav-status-dot'),
   heroValue: $('hero-online-value'), heroBanner: $('hero-staleness-banner'), heroStatusCard: $('hero-status-card'),
   liveBanner: $('live-event-banner'), eventsBadge: $('events-updated-badge'),
+  leaderboardsBadge: $('leaderboards-updated-badge'), factionsBadge: $('factions-updated-badge'),
   eventsUnavailable: $('events-unavailable'), eventsGrid: $('events-grid'),
   kothBadge: $('koth-status-badge'), kothBody: $('koth-body'),
   bossesBadge: $('bosses-status-badge'), bossesBody: $('bosses-body'),
@@ -37,6 +38,12 @@ const dom = {
   footerMeta: $('footer-snapshot-meta'), refreshBtn: $('refresh-snapshot-btn'),
 };
 
+// Each page only carries the sections it needs; detect them from the DOM so missing panels are skipped.
+const hasEvents = Boolean(dom.liveBanner || dom.eventsGrid || dom.kothBody || dom.bossesBody || dom.envoysBody);
+const hasLeaderboards = Boolean(dom.leaderboardsContent);
+const hasFactions = Boolean(dom.factionRosterList || dom.factionProfile);
+const hasGuide = Boolean(dom.guideGrid);
+
 const ui = {
   lbTab: 'ftop',
   ftopMode: 'spawners',
@@ -52,6 +59,7 @@ let eventDeadlines = [];
 let poller = null;
 let refreshing = false;
 let mcmmoControlsSignature;
+let factionHashApplied = false;
 
 /* ---------- Small DOM helpers (textContent only; no HTML injection) ---------- */
 function isObject(value) {
@@ -199,12 +207,13 @@ const GUIDE_META = {
 };
 /* ---------- Live events ---------- */
 function renderEvents(state, now) {
+  if (!hasEvents) return;
   eventDeadlines = [];
   const snapshot = state?.snapshot ?? null;
-  renderKoth(snapshot, now);
-  renderBosses(snapshot, now);
-  renderEnvoys(snapshot, now);
-  renderBanners(snapshot, now);
+  if (dom.kothBody) renderKoth(snapshot, now);
+  if (dom.bossesBody) renderBosses(snapshot, now);
+  if (dom.envoysBody) renderEnvoys(snapshot, now);
+  if (dom.liveBanner || dom.extraEventsList) renderBanners(snapshot, now);
 }
 
 function renderKoth(snapshot, now) {
@@ -457,10 +466,14 @@ function renderEnvoys(snapshot, now) {
 function renderBanners(snapshot, now) {
   const banner = dom.liveBanner;
   const extra = dom.extraEventsList;
-  banner.replaceChildren();
-  extra.replaceChildren();
-  banner.hidden = true;
-  extra.hidden = true;
+  if (banner) {
+    banner.replaceChildren();
+    banner.hidden = true;
+  }
+  if (extra) {
+    extra.replaceChildren();
+    extra.hidden = true;
+  }
 
   // Sanitise inputs before handing them to the shared helper.
   const source = {
@@ -476,7 +489,7 @@ function renderBanners(snapshot, now) {
   if (live) bannerInfo = { kind: 'live', item: live };
   else if (events.length) bannerInfo = { kind: bannerIndex >= 0 ? 'running' : 'upcoming', item: bannerIndex >= 0 ? events[bannerIndex] : events[0] };
 
-  if (bannerInfo) {
+  if (banner && bannerInfo) {
     const item = bannerInfo.item;
     const upcoming = bannerInfo.kind === 'upcoming';
     banner.hidden = false;
@@ -508,7 +521,7 @@ function renderBanners(snapshot, now) {
   }
 
   const extraItems = events.filter(item => !bannerInfo || item !== bannerInfo.item);
-  if (!extraItems.length) return;
+  if (!extra || !extraItems.length) return;
   extra.hidden = false;
   extra.append(el('div', 'extra-events__head', 'More on the calendar'));
   for (const item of extraItems) {
@@ -555,6 +568,7 @@ function setLeaderboardTab(tab, { focus = false } = {}) {
 }
 
 function renderLeaderboards(now) {
+  if (!hasLeaderboards) return;
   renderFtop(now);
   ensureMcmmoControls();
   renderBaltop(now);
@@ -864,11 +878,26 @@ function getFactionEntries() {
   return { available: true, entries };
 }
 
+function factionTagFromHash() {
+  const prefix = '#faction-';
+  if (!location.hash.startsWith(prefix)) return '';
+  const raw = location.hash.slice(prefix.length);
+  try {
+    return decodeURIComponent(raw);
+  } catch (error) {
+    return raw; // keep the raw fragment when it is not valid percent-encoding
+  }
+}
+
 function renderFactions() {
+  if (!hasFactions) return;
   const { available, entries } = getFactionEntries();
   if (available) {
     if (!entries.some(entry => entry.tag === ui.selectedFactionTag)) {
-      ui.selectedFactionTag = entries.length ? entries[0].tag : null;
+      const hashTag = factionTagFromHash();
+      ui.selectedFactionTag = hashTag && entries.some(entry => entry.tag === hashTag)
+        ? hashTag
+        : (entries.length ? entries[0].tag : null);
     }
   } else {
     ui.selectedFactionTag = null;
@@ -876,6 +905,16 @@ function renderFactions() {
   renderRoster();
   renderFactionProfile();
   syncFtopSelection();
+}
+
+function applyFactionHash() {
+  if (!hasFactions) return;
+  const tag = factionTagFromHash();
+  if (!tag) return;
+  const { available, entries } = getFactionEntries();
+  if (!available || !entries.some(entry => entry.tag === tag)) return;
+  inspectFaction(tag);
+  factionHashApplied = true;
 }
 
 function rosterMeta(entry) {
@@ -889,8 +928,9 @@ function rosterMeta(entry) {
 }
 
 function renderRoster() {
-  const { available, entries } = getFactionEntries();
   const list = dom.factionRosterList;
+  if (!list) return;
+  const { available, entries } = getFactionEntries();
   list.replaceChildren();
   dom.factionSearch.disabled = !available;
   if (!available) {
@@ -941,6 +981,7 @@ function syncRosterSelection() {
 }
 
 function syncFtopSelection() {
+  if (!dom.leaderboardsContent) return;
   for (const item of dom.leaderboardsContent.querySelectorAll('#ftop-podium [data-faction-tag], #ftop-list [data-faction-tag]')) {
     item.classList.toggle('is-selected', item.dataset.factionTag === ui.selectedFactionTag);
   }
@@ -949,16 +990,18 @@ function syncFtopSelection() {
 function selectFactionFromRoster(tag) {
   if (!tag) return;
   ui.selectedFactionTag = tag;
+  const hash = `#faction-${encodeURIComponent(tag)}`;
+  if (location.hash !== hash) history.replaceState(null, '', hash); // shareable/reloadable selection, no history spam
   syncRosterSelection();
   syncFtopSelection();
   renderFactionProfile();
 }
 
 function inspectFaction(tag) {
-  if (!tag) return;
+  if (!tag || !dom.factionProfile) return;
   ui.selectedFactionTag = tag;
   ui.factionSearch = '';
-  dom.factionSearch.value = '';
+  if (dom.factionSearch) dom.factionSearch.value = '';
   renderRoster();
   renderFactionProfile();
   syncFtopSelection();
@@ -986,6 +1029,7 @@ function topRankTile(label, row, boardAvailable, scoreFormatter, suffix = '') {
 
 function renderFactionProfile() {
   const profile = dom.factionProfile;
+  if (!profile) return;
   profile.replaceChildren();
   const { available, entries } = getFactionEntries();
   if (!available) {
@@ -1334,6 +1378,7 @@ function updateCacheAges(state, now) {
 }
 
 function updateFooterMeta(state, now) {
+  if (!dom.footerMeta) return;
   const snapshot = state?.snapshot ?? null;
   if (!snapshot) {
     setText(dom.footerMeta, 'Waiting for first snapshot');
@@ -1403,10 +1448,11 @@ function renderFreshness(state, now) {
     }
   }
 
-  if (dom.eventsBadge) {
-    if (freshnessState === 'normal') setText(dom.eventsBadge, `Updated ${formatRelativeAge(snapshot.generated_at, now)}`);
-    else if (freshnessState === 'stale') setText(dom.eventsBadge, freshness.label || 'Stale snapshot');
-    else setText(dom.eventsBadge, freshness.label || 'Status unavailable');
+  for (const badge of [dom.eventsBadge, dom.leaderboardsBadge, dom.factionsBadge]) {
+    if (!badge) continue;
+    if (freshnessState === 'normal') setText(badge, `Updated ${formatRelativeAge(snapshot.generated_at, now)}`);
+    else if (freshnessState === 'stale') setText(badge, freshness.label || 'Stale snapshot');
+    else setText(badge, freshness.label || 'Status unavailable');
   }
 
   const unavailable = freshnessState === 'unavailable';
@@ -1433,6 +1479,14 @@ function applyState(state) {
     renderFactions();
   }
   renderFreshness(state, now);
+  // Deep-linked faction: scroll once content is visible (never while freshness is unavailable).
+  if (hasFactions && !factionHashApplied) {
+    const hashTag = factionTagFromHash();
+    if (hashTag && ui.selectedFactionTag === hashTag && state.freshness?.state !== 'unavailable') {
+      factionHashApplied = true;
+      dom.factionProfile?.scrollIntoView?.({ behavior: 'auto', block: 'start' });
+    }
+  }
 }
 
 function pruneCountdowns(now) {
@@ -1456,13 +1510,13 @@ function tick() {
   renderFreshness(state, now);
   pruneCountdowns(now);
   // Local expiry (event/banner deadlines): refresh only the events area, never unrelated controls.
-  if (eventDeadlines.some(deadline => Number.isFinite(deadline) && deadline <= now)) {
+  if (hasEvents && eventDeadlines.some(deadline => Number.isFinite(deadline) && deadline <= now)) {
     renderEvents(state, now);
   }
 }
 /* ---------- Interactions & startup ---------- */
 async function manualRefresh() {
-  if (!poller || refreshing) return;
+  if (!poller || refreshing || !dom.refreshBtn) return;
   refreshing = true;
   dom.refreshBtn.classList.add('is-loading');
   dom.refreshBtn.setAttribute('aria-busy', 'true');
@@ -1510,12 +1564,15 @@ function bindEvents() {
     if (target) selectMcmmoSkill(target.dataset.skill);
   });
 
-  // F-Top podium cards and rank rows inspect the matching faction profile.
+  // F-Top podium cards and rank rows open the matching faction profile (across pages on the split site).
   dom.leaderboardsContent?.addEventListener('click', event => {
     const target = event.target instanceof Element ? event.target.closest('[data-faction-tag]') : null;
     if (!target) return;
     if (!dom.ftopPodium.contains(target) && !dom.ftopList.contains(target)) return;
-    inspectFaction(target.dataset.factionTag);
+    const tag = target.dataset.factionTag;
+    if (!tag) return;
+    if (hasFactions) inspectFaction(tag);
+    else location.href = `factions.html#faction-${encodeURIComponent(tag)}`;
   });
 
   dom.factionRosterList?.addEventListener('click', event => {
@@ -1545,7 +1602,8 @@ function bindEvents() {
       location.hash = hash; // native fragment navigation, now that the target is open
     }
   });
-  window.addEventListener('hashchange', openGuideArticleFromHash);
+  if (hasGuide) window.addEventListener('hashchange', openGuideArticleFromHash);
+  if (hasFactions) window.addEventListener('hashchange', applyFactionHash);
 
   dom.refreshBtn?.addEventListener('click', () => { void manualRefresh(); });
 }
@@ -1559,10 +1617,12 @@ function startLiveUpdates() {
 }
 
 function init() {
-  renderGuideCards(); // quick summaries render immediately, independent of the snapshot
-  void loadGuideArticles(); // full on-site reading loads in the background; never blocks the dashboard
+  if (hasGuide) {
+    renderGuideCards(); // quick summaries render immediately, independent of the snapshot
+    void loadGuideArticles(); // full on-site reading loads only on guide.html; never blocks the dashboard
+  }
   bindEvents();
-  setLeaderboardTab(ui.lbTab);
+  if (hasLeaderboards) setLeaderboardTab(ui.lbTab);
   startLiveUpdates();
 }
 
