@@ -697,22 +697,28 @@ body[data-freshness="unavailable"] .freshness-pill { color: var(--text-2); }
 
 /* ---------- Leaderboards ---------- */
 .leaderboards-card { overflow: hidden; }
+/* All views stay visible: a 4-up tile grid that drops to 2-up on phones (no hidden overflow). */
 .tabs {
-  display: flex; align-items: stretch; gap: 0.25rem; overflow-x: auto;
-  padding: 0.55rem clamp(0.6rem, 2vw, 1.1rem) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  scrollbar-width: none;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem;
+  padding: clamp(0.6rem, 1.6vw, 0.9rem); border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.012);
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab {
-  position: relative; display: inline-flex; align-items: center; gap: 0.5rem; flex: 1 0 auto; justify-content: center;
-  padding: 0.85rem 1rem 0.95rem; border-radius: 13px 13px 0 0;
-  color: var(--text-2); font-size: 0.88rem; font-weight: 600; white-space: nowrap;
-  transition: color var(--dur), background var(--dur);
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.6rem; row-gap: 0.05rem;
+  min-width: 0; min-height: 3.4rem; padding: 0.62rem 0.85rem; border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.022);
+  color: var(--text-2); font-size: 0.88rem; font-weight: 600; text-align: left; line-height: 1.3;
+  transition: color var(--dur), background var(--dur), border-color var(--dur), box-shadow var(--dur);
 }
-.tab .icon { width: 1.05rem; height: 1.05rem; opacity: 0.8; }
-.tab__hint { color: var(--text-2); opacity: 0.85; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.02em; }
-.tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
-.tab[aria-selected="true"] { color: var(--text); background: linear-gradient(180deg, rgba(255, 158, 187, 0.14), rgba(255, 158, 187, 0.02)); }
+.tab .icon { grid-row: span 2; width: 1.05rem; height: 1.05rem; opacity: 0.8; }
+.tab__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab__hint { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); opacity: 0.85; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.02em; }
+.tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.045); border-color: rgba(255, 255, 255, 0.11); }
+.tab[aria-selected="true"] {
+  color: var(--text); border-color: rgba(255, 158, 187, 0.42);
+  background: linear-gradient(180deg, rgba(255, 158, 187, 0.16), rgba(255, 158, 187, 0.04));
+  box-shadow: 0 10px 26px -18px rgba(255, 126, 166, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
 .tab[aria-selected="true"] .icon { color: var(--rose); opacity: 1; }
 .tab[aria-selected="true"] .tab__hint { color: var(--text-2); }
 .tab[aria-selected="true"]::after {
@@ -1201,7 +1207,8 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
 }
 @media (max-width: 760px) {
   .tab__hint { display: none; }
-  .tab { padding: 0.82rem 0.9rem 0.92rem; }
+  .tab { min-height: 2.9rem; padding: 0.6rem 0.75rem; font-size: 0.84rem; column-gap: 0.5rem; }
+  .tab .icon { grid-row: auto; }
   .footer__inner { align-items: flex-start; }
 }
 @media (max-width: 700px) {
@@ -1241,6 +1248,7 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
   .join-panel__actions .btn { width: 100%; }
   .home-links__actions { width: 100%; }
   .home-links__actions .btn { flex: 1 1 100%; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
   .pagination { gap: 0.45rem; }
   .page-info { min-width: 6rem; font-size: 0.68rem; }
   .page-btn { padding: 0.48rem 0.68rem; font-size: 0.76rem; }
@@ -1261,8 +1269,8 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
   .eyebrow { font-size: 0.62rem; padding: 0.38rem 0.68rem; letter-spacing: 0.08em; }
   .hero-status__stats { grid-template-columns: 1fr; }
   .hero-status__value { font-size: 3.3rem; }
-  .tabs { padding-inline: 0.4rem; gap: 0.1rem; }
-  .tab { padding: 0.76rem 0.68rem 0.86rem; font-size: 0.8rem; gap: 0.35rem; }
+  .tabs { padding: 0.5rem; gap: 0.35rem; }
+  .tab { min-height: 2.7rem; padding: 0.52rem 0.62rem; font-size: 0.8rem; column-gap: 0.4rem; }
   .tab .icon { width: 0.95rem; height: 0.95rem; }
   .lb-panel { padding: 1.05rem 0.9rem; }
   .segmented { width: 100%; }
