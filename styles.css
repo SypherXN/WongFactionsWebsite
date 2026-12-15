@@ -231,7 +231,7 @@ body[data-page="home"] main > section {
 }
 .sky__rays {
   position: absolute; inset: 0; pointer-events: none;
-  background: conic-gradient(from 188deg at 82% 2%,
+  background: conic-gradient(from var(--rays-from, 188deg) at 82% 2%,
     transparent 0deg, rgba(255, 228, 238, 0.14) 7deg, transparent 16deg,
     transparent 21deg, rgba(255, 198, 220, 0.09) 27deg, transparent 37deg,
     transparent 43deg, rgba(255, 228, 238, 0.07) 48deg, transparent 57deg,
@@ -360,12 +360,16 @@ body[data-page="home"] main > section {
 .sky__moon { transform: translate3d(0, calc(var(--sky-p) * -1.6vh), 0); }
 .sky__branch--tr { transform-origin: 100% 0; transform: translate3d(calc(var(--sky-p) * 2.4vw), calc(var(--sky-p) * -2.2vh), 0) rotate(calc(var(--sky-p) * 1.5deg)); }
 .sky__branch--tl { transform-origin: 0 0; transform: translate3d(calc(var(--sky-p) * -2.4vw), calc(var(--sky-p) * -2.2vh), 0) scaleX(-1); }
-/* Generated backdrop (every page): one photo plate fills the scene once loaded (the original SVG scene remains the fallback). It moves around the gate with the same --sky-p value; the opaque SVG scenery is hidden while the plate is active so no second torii appears, while the translucent glow, rays, stars, mist and falling petals stay layered on top. */
+/* Generated backdrop (every page): one photo plate fills the scene once loaded (the original SVG scene remains the fallback). It moves around the gate with the same --sky-p value; the opaque SVG scenery is hidden while the plate is active so no second torii appears, while the translucent glow, rays, stars, mist and falling petals stay layered on top.
+   Camera path p 0 -> 1: pan from left-low to right-high (-2.2vw -> +3.2vw, +1.2vh -> -2.2vh), tilt -0.8deg -> +1.8deg, push in 1.13 -> 1.24 around the gate/path (origin 50% 58%). The base 1.13 scale keeps the rotated plate overscanned past every viewport edge (checked 320px phone up to 3440px ultrawide). */
 .sky__gen {
   position: absolute; inset: 0; pointer-events: none;
   background: url("assets/home-torii-generated.jpg") 50% 46% / cover no-repeat;
-  transform-origin: 50% 62%;
-  transform: translate3d(0, calc(var(--sky-p) * -1.8vh), 0) scale(calc(1.03 + var(--sky-p) * 0.11));
+  transform-origin: 50% 58%;
+  transform:
+    translate3d(calc(-2.2vw + var(--sky-p) * 5.4vw), calc(1.2vh - var(--sky-p) * 3.4vh), 0)
+    rotate(calc(-0.8deg + var(--sky-p) * 2.6deg))
+    scale(calc(1.13 + var(--sky-p) * 0.11));
   filter: brightness(0.9) saturate(0.95);
   will-change: transform;
 }
@@ -382,6 +386,13 @@ body[data-page="home"] main > section {
 .sky--generated .sky__torii,
 .sky--generated .sky__steps,
 .sky--generated .sky__branch { display: none; }
+/* Differential parallax on the translucent layers (generated backdrop only): near layers travel with and faster than the plate, far light and stars lag slightly. All are pure functions of --sky-p, so they reverse exactly. */
+.sky--generated .sky__glow { translate: calc(var(--sky-p) * -2vw) calc(var(--sky-p) * 1.2vh); }
+.sky--generated .sky__rays { --rays-from: calc(188deg + var(--sky-p) * 4deg); scale: calc(1 + var(--sky-p) * 0.04); }
+.sky--generated .sky__stars { background-position: calc(var(--sky-p) * -36px) calc(var(--sky-p) * 20px); }
+.sky--generated .sky__mist--far { translate: calc(var(--sky-p) * 1.6vw) calc(var(--sky-p) * -0.6vh); }
+.sky--generated .sky__mist--near { translate: calc(var(--sky-p) * 4.6vw) calc(var(--sky-p) * -1.8vh); scale: calc(1 + var(--sky-p) * 0.05); }
+.sky--generated .petals { translate: calc(var(--sky-p) * 4vw) calc(var(--sky-p) * -2vh); scale: calc(1 + var(--sky-p) * 0.06); }
 /* Generated backdrop only: lift the weakest hero and section-head text over the bright photo without moving anything. */
 body.art-generated .eyebrow {
   color: #eef2f8; background: rgba(10, 14, 24, 0.58); border-color: rgba(255, 255, 255, 0.2);
