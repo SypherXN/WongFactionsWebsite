@@ -574,7 +574,13 @@ function renderBanners(snapshot, now) {
   }
 }
 /* ---------- Leaderboards ---------- */
-const LB_TABS = ['ftop', 'baltop', 'mcmmo', 'coinflip'];
+const PLAYER_STAT_BOARDS = [
+  { tab: 'kd', key: 'kd', label: 'Overall K/D', ratio: true },
+  { tab: 'pvpkd', key: 'pvp_kd', label: 'PvP K/D', ratio: true },
+  { tab: 'mobs', key: 'mob_kills', label: 'Mob kills', ratio: false },
+  { tab: 'xp', key: 'xp_earned', label: 'XP earned', ratio: false },
+];
+const LB_TABS = ['ftop', 'baltop', 'mcmmo', 'coinflip', ...PLAYER_STAT_BOARDS.map(board => board.tab)];
 function setLeaderboardTab(tab, { focus = false } = {}) {
   if (!LB_TABS.includes(tab)) return;
   ui.lbTab = tab;
@@ -597,6 +603,7 @@ function renderLeaderboards(now) {
   renderBaltop(now);
   renderMcmmoList(now);
   renderCoinflip();
+  renderPlayerStats();
   setLeaderboardTab(ui.lbTab);
 }
 
@@ -891,6 +898,52 @@ function renderCoinflip() {
     );
     list.append(row);
   });
+}
+function renderPlayerStats() {
+  const snapshot = latestState?.snapshot;
+  const stats = isObject(snapshot?.player_stats) ? snapshot.player_stats : null;
+  const since = stats ? formatDateUTC(stats.tracking_since) : null;
+  for (const board of PLAYER_STAT_BOARDS) {
+    const list = $(`${board.tab}-list`);
+    const pill = $(`${board.tab}-since`);
+    if (!list) continue;
+    list.replaceChildren();
+    if (!stats) {
+      setText(pill, 'Tracking not started');
+      list.dataset.empty = 'Player stat tracking has not started or is unavailable right now.';
+      continue;
+    }
+    setText(pill, since ? `Tracked since ${since}` : 'Tracked since unavailable');
+    const rows = Array.isArray(stats[board.key]) ? stats[board.key].filter(isObject) : null;
+    if (!rows) {
+      list.dataset.empty = `${board.label} is unavailable right now.`;
+      continue;
+    }
+    if (!rows.length) {
+      list.dataset.empty = board.ratio
+        ? `Nobody has 10 player kills for ${board.label} yet.`
+        : `Nobody is ranked for ${board.label} yet.`;
+      continue;
+    }
+    rows.forEach((entry, index) => {
+      const rank = rankOf(entry, index + 1);
+      const name = textOf(entry.name);
+      const row = el('div', 'rank-row');
+      row.dataset.rank = String(rank);
+      const main = el('span', 'rank-row__main');
+      main.append(makeAvatar(name), el('span', 'rank-row__name', displayText(name)));
+      row.append(el('span', 'rank-row__pos', `#${rank}`), main);
+      if (board.ratio) {
+        row.append(
+          el('span', 'rank-row__detail', `${formatInteger(entry.kills)} K · ${formatInteger(entry.deaths)} D`),
+          el('span', 'rank-row__score', displayText(entry.ratio)),
+        );
+      } else {
+        row.append(el('span', 'rank-row__score', formatInteger(entry.value)));
+      }
+      list.append(row);
+    });
+  }
 }
 /* ---------- Factions roster & profiles ---------- */
 function getFactionEntries() {

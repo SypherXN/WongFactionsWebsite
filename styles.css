@@ -809,6 +809,9 @@ button.rank-row:active { transform: scale(0.995); }
 .rank-row__name { min-width: 0; color: var(--text); font-size: 0.88rem; font-weight: 550; line-height: 1.35; overflow-wrap: anywhere; }
 .rank-row__score { flex: 0 1 auto; max-width: 62%; margin-left: auto; color: var(--text); font-family: var(--font-mono); font-size: 0.83rem; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
 .rank-row__score--gain { color: var(--mint); }
+.rank-row__detail { flex: none; color: var(--text-2); font-family: var(--font-mono); font-size: 0.72rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank-row__detail + .rank-row__score { margin-left: 0; min-width: 4.5ch; }
+@media (max-width: 480px) { .rank-row__detail { font-size: 0.66rem; } }
 .avatar {
   display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px;
   background: linear-gradient(150deg, rgba(255, 158, 187, 0.2), rgba(255, 158, 187, 0.05));
