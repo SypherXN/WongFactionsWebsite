@@ -360,7 +360,7 @@ body[data-page="home"] main > section {
 .sky__moon { transform: translate3d(0, calc(var(--sky-p) * -1.6vh), 0); }
 .sky__branch--tr { transform-origin: 100% 0; transform: translate3d(calc(var(--sky-p) * 2.4vw), calc(var(--sky-p) * -2.2vh), 0) rotate(calc(var(--sky-p) * 1.5deg)); }
 .sky__branch--tl { transform-origin: 0 0; transform: translate3d(calc(var(--sky-p) * -2.4vw), calc(var(--sky-p) * -2.2vh), 0) scaleX(-1); }
-/* Home generated backdrop: one photo plate fills the scene once loaded (the original SVG scene remains the fallback). It moves around the gate with the same --sky-p value; the opaque SVG scenery is hidden while the plate is active so no second torii appears, while the translucent glow, rays, stars, mist and falling petals stay layered on top. */
+/* Generated backdrop (every page): one photo plate fills the scene once loaded (the original SVG scene remains the fallback). It moves around the gate with the same --sky-p value; the opaque SVG scenery is hidden while the plate is active so no second torii appears, while the translucent glow, rays, stars, mist and falling petals stay layered on top. */
 .sky__gen {
   position: absolute; inset: 0; pointer-events: none;
   background: url("assets/home-torii-generated.jpg") 50% 46% / cover no-repeat;
@@ -382,7 +382,7 @@ body[data-page="home"] main > section {
 .sky--generated .sky__torii,
 .sky--generated .sky__steps,
 .sky--generated .sky__branch { display: none; }
-/* Generated backdrop only: lift the weakest hero text over the bright photo without moving anything. */
+/* Generated backdrop only: lift the weakest hero and section-head text over the bright photo without moving anything. */
 body.art-generated .eyebrow {
   color: #eef2f8; background: rgba(10, 14, 24, 0.58); border-color: rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -395,6 +395,11 @@ body.art-generated .btn--ghost {
 body.art-generated .btn--ghost:hover { color: #fff; background: rgba(255, 158, 187, 0.16); border-color: var(--rose-line); }
 body.art-generated .hero__facts { color: #e2e8f0; text-shadow: 0 1px 10px rgba(6, 9, 18, 0.75); }
 body.art-generated .kicker { text-shadow: 0 1px 10px rgba(6, 9, 18, 0.85), 0 0 4px rgba(6, 9, 18, 0.7); }
+body.art-generated .section-head__lede { color: #edf1f7; text-shadow: 0 1px 12px rgba(6, 9, 18, 0.75); }
+body.art-generated[data-freshness] .freshness-pill {
+  background: rgba(10, 14, 24, 0.55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
 .petals { position: absolute; inset: 0; }
 .petal {
   position: absolute; top: -12vh; left: var(--x, 50%);

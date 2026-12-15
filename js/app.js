@@ -1742,29 +1742,29 @@ function tick() {
     renderEvents(state, now);
   }
 }
-/* ---------- Home only: scroll-linked approach to the torii ---------- */
-const GENERATED_HOME_ART_URL = './assets/home-torii-generated.jpg';
+/* ---------- Sky backdrop: generated plate with scroll-linked approach (all pages) ---------- */
+const GENERATED_ART_URL = './assets/home-torii-generated.jpg';
 
-// Home backdrop: probe the generated plate; on error the original SVG scene stays. Only called from the Home-only scroll setup.
-function initGeneratedHomeArt(sky) {
+// Probe the generated plate; on error the page's original SVG scene stays. Every page has the shared .sky markup.
+function initGeneratedSkyArt(sky) {
   const probe = new Image();
   probe.onload = () => {
     const plate = el('div', 'sky__gen');
     plate.setAttribute('aria-hidden', 'true');
     sky.prepend(plate);
     sky.classList.add('sky--generated');
-    document.body.classList.add('art-generated'); // generated-only contrast tweaks for the hero
+    document.body.classList.add('art-generated'); // generated-only contrast tweaks for hero and section-head text
   };
   probe.onerror = () => {
     // Keep the original SVG artwork when the generated image cannot load.
   };
-  probe.src = GENERATED_HOME_ART_URL;
+  probe.src = GENERATED_ART_URL;
 }
 
-function initHomeSkyScroll() {
+function initSkyScroll() {
   const sky = document.querySelector('.sky');
-  if (!sky || document.body?.dataset.page !== 'home') return;
-  initGeneratedHomeArt(sky);
+  if (!sky) return;
+  initGeneratedSkyArt(sky);
   let frame = 0;
   const update = () => {
     frame = 0;
@@ -1779,8 +1779,8 @@ function initHomeSkyScroll() {
   const requestUpdate = () => {
     if (!frame) frame = window.requestAnimationFrame(update);
   };
-  // Live Home panels and banners change the page height while scrollY stays put:
-  // observing body (main + footer) re-runs the same queued update so --sky-p never goes stale.
+  // Live panels, banners and tabs change the page height while scrollY stays put:
+  // observing body (header + main + footer) re-runs the same queued update so --sky-p never goes stale.
   if (typeof ResizeObserver === 'function') {
     new ResizeObserver(requestUpdate).observe(document.body);
   }
@@ -1892,7 +1892,7 @@ function startLiveUpdates() {
 
 function init() {
   if (hasGuide) void loadGuideArticles(); // guide articles load only on guide.html; never blocks other pages
-  initHomeSkyScroll(); // home only; every other page keeps the static backdrop
+  initSkyScroll(); // generated backdrop + scroll approach on every page
   bindEvents();
   if (hasLeaderboards) setLeaderboardTab(ui.lbTab);
   startLiveUpdates();
