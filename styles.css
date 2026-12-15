@@ -957,6 +957,15 @@ button.rank-row:active { transform: scale(0.995); }
 .relation-group--truces .chip { color: var(--violet); background: rgba(196, 181, 253, 0.1); border-color: rgba(196, 181, 253, 0.24); }
 .relation-group--enemies .chip { color: #fca5a5; background: var(--danger-soft); border-color: rgba(248, 113, 113, 0.24); }
 .profile-note { color: var(--text-2); font-size: 0.8rem; line-height: 1.55; }
+.member-list { display: grid; gap: 0.32rem; margin: 0 0 0.5rem; padding: 0; list-style: none; }
+.member-row {
+  display: flex; align-items: center; gap: 0.55rem; min-width: 0; padding: 0.42rem 0.62rem;
+  border-radius: 11px; background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.055);
+}
+.member-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.member-dot.is-online { background: var(--mint); box-shadow: 0 0 8px rgba(94, 234, 212, 0.65); }
+.member-name { flex: 1; min-width: 0; color: var(--text); font-size: 0.84rem; line-height: 1.4; overflow-wrap: anywhere; }
+.member-role { flex: none; color: var(--text-2); font-family: var(--font-mono); font-size: 0.64rem; line-height: 1.4; }
 /* ---------- On-site server guide ---------- */
 .guide-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
 .guide-card {

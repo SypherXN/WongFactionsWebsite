@@ -1177,6 +1177,46 @@ function renderFactionProfile() {
     else upgradesSection.append(el('p', 'profile-note', 'No upgrades purchased yet.'));
   }
   profile.append(upgradesSection);
+
+  // Members: omitted when rosters are off/unreadable, [] is an empty roster.
+  if (Array.isArray(selected.members)) {
+    const membersSection = el('div', 'profile-section');
+    membersSection.append(el('p', 'profile-section__label', 'Members'));
+    const list = el('ul', 'member-list');
+    for (const member of selected.members) {
+      if (!isObject(member)) continue;
+      const online = member.online === true;
+      const row = el('li', 'member-row');
+      const dot = el('span', 'member-dot');
+      dot.classList.toggle('is-online', online);
+      dot.setAttribute('role', 'img');
+      dot.setAttribute('aria-label', online ? 'Online' : 'Offline');
+      const role = memberRoleLabel(member.role);
+      row.append(
+        dot,
+        el('span', 'member-name', textOf(member.name) || '—'),
+        el('span', 'member-role', role || '—'),
+      );
+      list.append(row);
+    }
+    if (list.childElementCount) membersSection.append(list);
+    else membersSection.append(el('p', 'profile-note', 'No members.'));
+    const total = finiteNumber(selected.members_total) ? Math.trunc(selected.members_total) : null;
+    if (total !== null && list.childElementCount < total) {
+      membersSection.append(el('p', 'profile-note', `Showing ${list.childElementCount} of ${total} members`));
+    }
+    profile.append(membersSection);
+  }
+}
+
+const MEMBER_ROLE_LABELS = {
+  leader: 'Leader', coleader: 'Co-leader', moderator: 'Moderator', normal: 'Member', recruit: 'Recruit',
+};
+function memberRoleLabel(role) {
+  if (typeof role !== 'string') return '';
+  const key = role.trim();
+  if (!key) return '';
+  return MEMBER_ROLE_LABELS[key.toLowerCase()] ?? key;
 }
 /* ---------- Server guide cards + on-site reading ---------- */
 const guideCardsByCategory = new Map();
