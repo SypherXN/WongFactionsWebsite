@@ -361,12 +361,12 @@ body[data-page="home"] main > section {
 .sky__branch--tr { transform-origin: 100% 0; transform: translate3d(calc(var(--sky-p) * 2.4vw), calc(var(--sky-p) * -2.2vh), 0) rotate(calc(var(--sky-p) * 1.5deg)); }
 .sky__branch--tl { transform-origin: 0 0; transform: translate3d(calc(var(--sky-p) * -2.4vw), calc(var(--sky-p) * -2.2vh), 0) scaleX(-1); }
 /* Generated backdrop (every page): one photo plate fills the scene once loaded (the original SVG scene remains the fallback). It moves around the gate with the same --sky-p value; the opaque SVG scenery is hidden while the plate is active so no second torii appears, while the translucent glow, rays, stars, mist and falling petals stay layered on top.
-   Walk-up path p 0 -> 1: centered push-in toward the gate (scale 1.06 -> 1.28, origin at the gate/path) with no pan, tilt, or rotation; the translucent layers move at their own rates for forward depth. */
+   Walk-up path p 0 -> 1: centered push-in toward the gate (scale 1.06 -> 3.0, origin at the gate base) with no pan, tilt, or rotation, ending right at the foot of the torii with its pillars towering overhead; the translucent layers move at their own rates for forward depth. */
 .sky__gen {
   position: absolute; inset: 0; pointer-events: none;
   background: url("assets/home-torii-generated.jpg") 50% 46% / cover no-repeat;
-  transform-origin: 50% 58%;
-  transform: scale(calc(1.06 + var(--sky-p) * 0.22));
+  transform-origin: 50% 72%;
+  transform: scale(calc(1.06 + var(--sky-p) * 1.94));
   filter: brightness(0.9) saturate(0.95);
   will-change: transform;
 }
