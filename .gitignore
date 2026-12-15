@@ -3,3 +3,5 @@ opencode-usage.json
 plans/
 .DS_Store
 Thumbs.db
+
+.openchamber/

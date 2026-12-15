@@ -299,14 +299,9 @@ function renderBosses(snapshot, now) {
     const groupId = textOf(boss.group_id).trim();
     const phase = typeof boss.phase === 'string' ? boss.phase.trim()
       : (finiteNumber(boss.phase) ? String(boss.phase) : '');
-    if (groupId || phase) {
+    if (phase) {
       const chips = el('div', 'chip-row');
-      if (groupId) {
-        const groupChip = el('span', 'chip chip--group', `Group · ${groupId}`);
-        groupChip.title = 'Spawn group ID';
-        chips.append(groupChip);
-      }
-      if (phase) chips.append(el('span', 'chip', `Phase ${phase}`));
+      chips.append(el('span', 'chip', `Phase ${phase}`));
       block.append(chips);
     }
     if (finiteNumber(boss.health_percent) && boss.health_percent >= 0 && boss.health_percent <= 100) {
@@ -324,8 +319,25 @@ function renderBosses(snapshot, now) {
       bar.append(fill);
       block.append(row, bar);
     }
-    return block;
-  });
+    return { groupId, block };
+  }).reduce((out, item) => {
+    if (!item.groupId) { out.push(item.block); return out; }
+    let wrap = out.find(n => n.dataset && n.dataset.groupId === item.groupId);
+    if (!wrap) {
+      wrap = el('div', 'event-block boss-group');
+      wrap.dataset.groupId = item.groupId;
+      const head = el('div', 'event-block__head');
+      const headMain = el('span', 'event-block__head-main');
+      headMain.append(el('strong', 'event-block__title', prettyId(item.groupId) || 'Boss Group'),
+        el('span', 'chip chip--group', 'Group'));
+      head.append(headMain, el('span', 'live-flag', 'Live'));
+      wrap.append(head, el('div', 'boss-group__members'));
+      out.push(wrap);
+    }
+    wrap.lastElementChild.append(item.block);
+    return out;
+  }, []);
+  const liveBossCount = active.length;
 
   // Missing spawns (adapter failed) is distinct from an empty spawns array (none enabled).
   const spawnsRaw = Array.isArray(bosses.spawns) ? bosses.spawns.filter(isObject) : null;
@@ -404,7 +416,7 @@ function renderBosses(snapshot, now) {
 
   const waiting = scheduleRows.some(item => item.state === 'waiting');
   const eligible = scheduleRows.some(item => item.state === 'eligible');
-  if (activeBlocks.length) setBadge(badge, `Live · ${activeBlocks.length}`, 'live');
+  if (activeBlocks.length) setBadge(badge, `Live · ${liveBossCount}`, 'live');
   else if (activeScheduleCount) setBadge(badge, 'Live', 'live');
   else if (waiting) setBadge(badge, 'Scheduled', 'soon');
   else if (eligible) setBadge(badge, 'Eligible', 'soon');

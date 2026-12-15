@@ -123,6 +123,29 @@ html { scrollbar-color: rgba(255, 158, 187, 0.35) var(--bg-deep); }
 main { flex: 1 0 auto; }
 .section { position: relative; padding-block: var(--section-y); }
 
+/* Home: center each scene, but let live content grow beyond one screen. */
+body[data-page="home"] main > section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav-h) - 1px);
+}
+@media (max-width: 1040px) {
+  body[data-page="home"] main > section { min-height: calc(100svh - 8.5rem); }
+}
+/* Only snap while the navigation and event cards fit in one row. */
+@media (min-width: 1041px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  html:has(> body[data-page="home"]) {
+    scroll-padding-top: calc(var(--nav-h) + 1px);
+    scroll-snap-type: y mandatory;
+  }
+  body[data-page="home"] main > section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  body[data-page="home"] .site-footer { scroll-snap-align: end; }
+}
+
 /* ---------- Shared type ---------- */
 .kicker {
   display: inline-flex; align-items: center; gap: 0.6rem;
@@ -1279,3 +1302,6 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
   .hero__copy > *, .hero-status { animation: none !important; opacity: 1 !important; transform: none !important; }
   .refresh-btn.is-loading .icon, .refresh-btn[aria-busy="true"] .icon { animation: none !important; }
 }
+
+.boss-group__members{display:grid;gap:.6rem;margin-top:.7rem;padding-left:.9rem;border-left:2px solid rgba(255,158,187,.45)}
+.boss-group__members .event-block{margin:0}
