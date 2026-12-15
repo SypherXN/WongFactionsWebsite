@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   computeFreshness, createLivePoller, filterActiveBanners, formatBigIntScore,
   formatCountdown, formatDecimalMoney, formatRelativeAge, joinFactionsWithTop,
+  stripMinecraftFormatting,
 } from '../js/live-client.js';
 
 const now = Date.parse('2026-01-01T00:00:00Z');
@@ -16,6 +17,14 @@ test('integer scores and decimal balances preserve precision and sign', () => {
   assert.equal(formatDecimalMoney('12345678901234567.89'), '$12,345,678,901,234,567.89');
   assert.equal(formatDecimalMoney('-42.5'), '-$42.5');
   assert.equal(formatDecimalMoney('1000.000', ''), '1,000.000');
+});
+
+test('player names drop Minecraft formatting codes', () => {
+  assert.equal(stripMinecraftFormatting('§6§lGolden§r'), 'Golden');
+  assert.equal(stripMinecraftFormatting('  &aAlice &e&l '), 'Alice');
+  assert.equal(stripMinecraftFormatting('&#ff66ccPink&r'), 'Pink');
+  assert.equal(stripMinecraftFormatting('§x§f§f§a§a§0§0Hex'), 'Hex');
+  assert.equal(stripMinecraftFormatting(null), '');
 });
 
 test('freshness uses generated_at, inclusive thresholds and failed attempts', () => {

@@ -1,7 +1,7 @@
 import { CONFIG } from './config.js';
 import {
   createLivePoller, filterActiveBanners, formatBigIntScore, formatCountdown,
-  formatDecimalMoney, formatRelativeAge, joinFactionsWithTop,
+  formatDecimalMoney, formatRelativeAge, joinFactionsWithTop, stripMinecraftFormatting,
 } from './live-client.js';
 
 const GUIDE_ARTICLES_URL = './js/guide-articles.json';
@@ -72,6 +72,9 @@ function textOf(value) {
 }
 function displayText(value) {
   return typeof value === 'string' && value.trim() ? value : '—';
+}
+function playerName(value) {
+  return stripMinecraftFormatting(textOf(value));
 }
 function finiteNumber(value) {
   return typeof value === 'number' && Number.isFinite(value);
@@ -712,7 +715,7 @@ function renderBaltop(now) {
   const start = (ui.baltopPage - 1) * pageSize;
   entries.slice(start, start + pageSize).forEach((entry, index) => {
     const rank = start + index + 1;
-    const name = isObject(entry) ? textOf(entry.name) : '';
+    const name = isObject(entry) ? playerName(entry.name) : '';
     const row = el('div', 'rank-row');
     row.dataset.rank = String(rank);
     const main = el('span', 'rank-row__main');
@@ -848,7 +851,7 @@ function renderMcmmoList() {
   }
   entries.forEach((entry, index) => {
     const rank = rankOf(entry, index + 1);
-    const name = textOf(entry.name);
+    const name = playerName(entry.name);
     const row = el('div', 'rank-row');
     row.dataset.rank = String(rank);
     const main = el('span', 'rank-row__main');
@@ -879,7 +882,7 @@ function renderCoinflip() {
   }
   entries.forEach((entry, index) => {
     const rank = rankOf(entry, index + 1);
-    const name = textOf(entry.name);
+    const name = playerName(entry.name);
     const row = el('div', 'rank-row');
     row.dataset.rank = String(rank);
     const main = el('span', 'rank-row__main');
@@ -921,7 +924,7 @@ function renderPlayerStats() {
     }
     rows.forEach((entry, index) => {
       const rank = rankOf(entry, index + 1);
-      const name = textOf(entry.name);
+      const name = playerName(entry.name);
       const row = el('div', 'rank-row');
       row.dataset.rank = String(rank);
       const main = el('span', 'rank-row__main');
@@ -1241,7 +1244,7 @@ function renderFactionProfile() {
       const role = memberRoleLabel(member.role);
       row.append(
         dot,
-        el('span', 'member-name', textOf(member.name) || '—'),
+        el('span', 'member-name', playerName(member.name) || '—'),
         el('span', 'member-role', role || '—'),
       );
       list.append(row);

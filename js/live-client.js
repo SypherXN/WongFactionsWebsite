@@ -188,3 +188,8 @@ export function joinFactionsWithTop(snapshot) {
     wealth: wealth?.find(row => row.tag === profile.tag) ?? null,
   }));
 }
+
+export function stripMinecraftFormatting(value) {
+  if (typeof value !== 'string') return '';
+  return value.replace(/(?:§|&)(?:#[0-9a-f]{6}|[0-9a-fk-orx])/gi, '').trim();
+}
