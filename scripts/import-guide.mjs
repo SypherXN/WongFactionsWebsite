@@ -4,6 +4,7 @@
 //   id       stable slug of the wiki filename, e.g. "factions-land-and-claims"
 //   title    plain text
 //   category one of the site's guide categories
+//   topic    original wiki sidebar section (or "Getting Started")
 //   text     plain text (no markdown, no URLs, no coordinates)
 //   links    [{ type: 'article', label, id, anchor? }  -> another imported article
 //             { type: 'external', label, url }]       -> vetted HTTPS destination
@@ -277,7 +278,7 @@ export function buildArticle({ section, filename, source }, knownIds, slugsById)
       return line;
     }).join('\n')).trim();
   if (!text) throw new Error(`Empty article: ${filename}`);
-  return { id, title, category: categories[section] ?? section, text, links };
+  return { id, title, category: categories[section] ?? section, topic: section === 'How to Join' ? 'Getting Started' : section, text, links };
 }
 
 async function main() {

@@ -12,11 +12,32 @@ test('imports all 84 articles with stable unique ids and the documented schema',
   assert.equal(articles.length, 84);
   assert.equal(byId.size, 84);
   for (const a of articles) {
-    assert.deepEqual(Object.keys(a), ['id', 'title', 'category', 'text', 'links']);
+    assert.deepEqual(Object.keys(a), ['id', 'title', 'category', 'topic', 'text', 'links']);
     assert.match(a.id, /^[a-z0-9-]+$/);
     assert.ok(a.title && a.text);
     assert.ok(Array.isArray(a.links));
   }
+});
+
+test('article topics cover the wiki sidebar exactly', () => {
+  const groups = {
+    'Getting Started': 'how-to-join modpack',
+    Rules: 'rules base-building-rules raiding-rules',
+    'Server Basics': 'general worlds general-teleportation utility general-economy general-pvp',
+    Chat: 'chat chat-simple-voice-chat chat-interactivechat chat-lpc',
+    Factions: 'factions factions-commands factions-land-and-claims factions-power factions-fly factions-ranks-and-upgrades factions-money factions-relations factions-faction-top factions-tnt-bank',
+    'Base Building': 'base-building base-building-basics factions-defending',
+    'Making Money': 'making-money making-money-shop making-money-spawners making-money-farms making-money-mining making-money-auction-house making-money-withdraw making-money-additional-tools',
+    'Special Shop': 'special-shop special-shop-basebuilding special-shop-farming special-shop-spawners special-shop-enchanting special-shop-miscellaneous special-shop-crate-keys',
+    Gear: 'gear gear-crazy-enchantments gear-enchantments-simple gear-enchantments-unique gear-enchantments-elite gear-enchantments-ultimate gear-enchantments-legendary gear-overcap-scrolls gear-sets',
+    'mcMMO Skills': 'mcmmo mcmmo-mining mcmmo-excavation mcmmo-woodcutting mcmmo-herbalism mcmmo-fishing mcmmo-swords mcmmo-axes mcmmo-unarmed mcmmo-maces mcmmo-spears mcmmo-archery mcmmo-crossbows mcmmo-tridents mcmmo-acrobatics mcmmo-taming mcmmo-repair mcmmo-salvage mcmmo-smelting mcmmo-alchemy',
+    Raiding: 'raiding raiding-cannons raiding-creeper-eggs raiding-sand-stacking factions-explosions',
+    Events: 'events events-koth events-bosses events-envoys',
+    Gambling: 'gambling gambling-crates gambling-coin-flip',
+  };
+  const expected = Object.entries(groups).flatMap(([topic, ids]) => ids.split(' ').map(id => [id, topic]));
+  assert.deepEqual(articles.map(({ id, topic }) => [id, topic]), expected);
+  for (const id of groups['Getting Started'].split(' ')) assert.equal(byId.get(id).category, 'How to Join');
 });
 
 test('committed articles carry no coordinates, addresses or URLs in text', () => {

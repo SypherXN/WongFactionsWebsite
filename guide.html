@@ -450,99 +450,32 @@
           <div class="section-head__copy">
             <p class="kicker">Field manual</p>
             <h1 id="guide-title">Server guide</h1>
-            <p class="section-head__lede">The essentials in six cards. Open any card's on-site library for the full articles.</p>
+            <p class="section-head__lede">Search every article by title, or pick a topic to start reading the wiki.</p>
+          </div>
+          <div class="section-head__meta">
+            <span class="freshness-pill" id="guide-count-pill" role="status" aria-live="polite">Loading guide…</span>
           </div>
         </header>
 
-        <div class="guide-grid" id="guide-grid">
-          <article class="guide-card guide-card--join glass-card" data-guide-category="How to Join">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-key"></use></svg></span>
-              <span class="guide-card__badge">Whitelist</span>
-              <span class="guide-card__index" aria-hidden="true">01</span>
-            </header>
-            <h3>How to Join</h3>
-            <p class="guide-card__summary">Message Wong, get whitelisted, and meet the realm at spawn — the modpack is optional.</p>
-            <ul class="guide-list">
-              <li>Message Wong with your Minecraft username for the server IP and a spot on the whitelist.</li>
-              <li>The modpack is optional. Import wong-factions-1.0.0.mrpack into the Modrinth App, then add the server in Minecraft Multiplayer (26.2).</li>
-              <li>You start at spawn on your first login.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--rules glass-card" data-guide-category="Rules">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
-              <span class="guide-card__badge">Essential</span>
-              <span class="guide-card__index" aria-hidden="true">02</span>
-            </header>
-            <h3>Rules</h3>
-            <p class="guide-card__summary">The short list that keeps the realm fair: no hacks, no alts, no insiding.</p>
-            <ul class="guide-list">
-              <li>No hacked clients, cheats, or X-ray. The server modpack, including Litematica Printer, is allowed.</li>
-              <li>Auto clickers are the only permitted automation. No other macros that play for you.</li>
-              <li>No block glitching, alternate accounts, teaming with non-allies, insiding, server disruption, or exploiting bugs. Report exploits privately to staff.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--factions glass-card" data-guide-category="Factions &amp; Raiding">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"></use></svg></span>
-              <span class="guide-card__badge">Core</span>
-              <span class="guide-card__index" aria-hidden="true">03</span>
-            </header>
-            <h3>Factions &amp; Raiding</h3>
-            <p class="guide-card__summary">Claim land, hold power, and learn how raiding works before the cannons come out.</p>
-            <ul class="guide-list">
-              <li>By default, 5 players share a faction tag, protected land, and a home. Use /f join &lt;faction&gt; or create one with /f create &lt;tag&gt; ($25,000).</li>
-              <li>Power is fixed at 500 per player. Claims protect land even when members are offline.</li>
-              <li>Use /f map and F3+G to check claim boundaries. TNT is blocked in claims when no faction members are online, and in WarZone and SafeZone.</li>
-            </ul>
-          </article>
-          <article class="guide-card guide-card--economy glass-card" data-guide-category="Economy &amp; Gear">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-coins"></use></svg></span>
-              <span class="guide-card__badge">Progression</span>
-              <span class="guide-card__index" aria-hidden="true">04</span>
-            </header>
-            <h3>Economy &amp; Gear</h3>
-            <p class="guide-card__summary">One shared balance for everything you earn, then custom gear to spend it on.</p>
-            <ul class="guide-list">
-              <li>/bal, /pay, /shop, and the faction bank share a balance.</li>
-              <li>Sell via /shop, /sellall inventory, /sellgui, and /ah, or scale up with spawners, farms, and mining.</li>
-              <li>Gear progression includes custom enchantments, overcap scrolls, and six 4-piece armor sets.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--basics glass-card" data-guide-category="Basics &amp; Chat">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"></use></svg></span>
-              <span class="guide-card__badge">Utilities</span>
-              <span class="guide-card__index" aria-hidden="true">05</span>
-            </header>
-            <h3>Basics &amp; Chat</h3>
-            <p class="guide-card__summary">Everyday commands and chat, from /enderchest to Simple Voice Chat.</p>
-            <ul class="guide-list">
-              <li>Utility commands include /enderchest, /fix, /feed, /disposal, and /afk.</li>
-              <li>Text chat works like vanilla Minecraft. The modpack includes optional Simple Voice Chat.</li>
-              <li>InteractiveChat supports item and inventory sharing and mentions. LPC powers chat formatting, emoji shortcuts, and held-item links.</li>
-            </ul>
-          </article>
-
-          <article class="guide-card guide-card--mcmmo glass-card" data-guide-category="mcMMO &amp; Events">
-            <header class="guide-card__top">
-              <span class="guide-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-bolt"></use></svg></span>
-              <span class="guide-card__badge">World</span>
-              <span class="guide-card__index" aria-hidden="true">06</span>
-            </header>
-            <h3>mcMMO &amp; Events</h3>
-            <p class="guide-card__summary">Level 19 skills as you play, then test yourself in KoTH, boss fights, and envoy drops.</p>
-            <ul class="guide-list">
-              <li>Level 19 mcMMO skills through play for passive bonuses and active abilities. Use /mcstats and /mcability.</li>
-              <li>World events include KoTH (capture-point control), Bosses (configured boss fights for drops), and Envoys (warzone supply crates).</li>
-            </ul>
+        <div class="guide-shell glass-card" id="guide-workspace" data-guide-state="loading" aria-busy="true">
+          <aside class="guide-rail" aria-label="Guide navigation">
+            <div class="guide-search">
+              <span class="guide-search__icon" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span>
+              <label class="sr-only" for="guide-search-input">Search articles by title</label>
+              <input class="guide-search__input" id="guide-search-input" type="search" placeholder="Search articles" autocomplete="off" spellcheck="false" disabled>
+              <button class="guide-search__clear" id="guide-search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+            </div>
+            <p class="guide-rail__label" id="guide-rail-label">Browse by topic</p>
+            <nav class="guide-topics" id="guide-topics" data-mode="topics" aria-labelledby="guide-rail-label"></nav>
+            <p class="guide-search-status" id="guide-search-status" role="status" aria-live="polite"></p>
+          </aside>
+          <article class="guide-reader" id="guide-reader">
+            <p class="guide-state__text">Loading the guide…</p>
           </article>
         </div>
+        <noscript>
+          <p class="guide-state__text">The server guide needs JavaScript to display its articles.</p>
+        </noscript>
       </div>
     </section>
   </main>

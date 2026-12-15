@@ -1,5 +1,4 @@
 import { CONFIG } from './config.js';
-import { GUIDE_CATEGORIES } from './guide-data.js';
 import {
   createLivePoller, filterActiveBanners, formatBigIntScore, formatCountdown,
   formatDecimalMoney, formatRelativeAge, joinFactionsWithTop,
@@ -34,7 +33,10 @@ const dom = {
   factionsUnavailable: $('factions-unavailable'), factionsContent: $('factions-content'),
   factionSearch: $('faction-search'), factionRosterCount: $('faction-roster-count'),
   factionRosterList: $('faction-roster-list'), factionProfile: $('faction-profile-card'),
-  guideGrid: $('guide-grid'),
+  guideWorkspace: $('guide-workspace'), guideSearch: $('guide-search-input'),
+  guideSearchClear: $('guide-search-clear'), guideRailLabel: $('guide-rail-label'),
+  guideTopics: $('guide-topics'), guideSearchStatus: $('guide-search-status'),
+  guideReader: $('guide-reader'), guideCountPill: $('guide-count-pill'),
   footerMeta: $('footer-snapshot-meta'), refreshBtn: $('refresh-snapshot-btn'),
 };
 
@@ -42,7 +44,7 @@ const dom = {
 const hasEvents = Boolean(dom.liveBanner || dom.eventsGrid || dom.kothBody || dom.bossesBody || dom.envoysBody);
 const hasLeaderboards = Boolean(dom.leaderboardsContent);
 const hasFactions = Boolean(dom.factionRosterList || dom.factionProfile);
-const hasGuide = Boolean(dom.guideGrid);
+const hasGuide = Boolean(dom.guideWorkspace);
 
 const ui = {
   lbTab: 'ftop',
@@ -197,14 +199,6 @@ function eventLabel(item) {
   return id ? prettyId(id) : 'Live event';
 }
 
-const GUIDE_META = {
-  'How to Join': { key: 'join', icon: 'key', summary: 'Message Wong, get whitelisted, and meet the realm at spawn — the modpack is optional.' },
-  Rules: { key: 'rules', icon: 'shield', summary: 'The short list that keeps the realm fair: no hacks, no alts, no insiding.' },
-  'Factions & Raiding': { key: 'factions', icon: 'flag', summary: 'Claim land, hold power, and learn how raiding works before the cannons come out.' },
-  'Economy & Gear': { key: 'economy', icon: 'coins', summary: 'One shared balance for everything you earn, then custom gear to spend it on.' },
-  'Basics & Chat': { key: 'basics', icon: 'chat', summary: 'Everyday commands and chat, from /enderchest to Simple Voice Chat.' },
-  'mcMMO & Events': { key: 'mcmmo', icon: 'bolt', summary: 'Level 19 skills as you play, then test yourself in KoTH, boss fights, and envoy drops.' },
-};
 /* ---------- Live events ---------- */
 function renderEvents(state, now) {
   if (!hasEvents) return;
@@ -1271,9 +1265,11 @@ function memberRoleLabel(role) {
   if (!key) return '';
   return MEMBER_ROLE_LABELS[key.toLowerCase()] ?? key;
 }
-/* ---------- Server guide cards + on-site reading ---------- */
-const guideCardsByCategory = new Map();
-const guideArticleNodes = new Map(); // stable article id -> native <details id="guide-<id>">
+/* ---------- Server guide: topic rail, title search, single-article reader ---------- */
+const guide = {
+  articles: [], byId: new Map(), topics: [], renderedIds: new Set(),
+  activeId: null, query: '', loaded: false,
+};
 
 // Must mirror scripts/import-guide.mjs EXTERNAL_RULES: only vetted HTTPS destinations.
 const EXTERNAL_LINK_RULES = [
@@ -1300,62 +1296,171 @@ function guideFragment(id) {
   return `guide-${String(id).replace(/[^A-Za-z0-9_-]/g, '-')}`;
 }
 
-function openGuideArticle(target) {
-  // Open the target article and every enclosing details (the reading library, plus any other wrapper).
-  let node = target;
-  while (node) {
-    if (node.tagName === 'DETAILS') node.open = true;
-    node = node.parentElement;
-  }
-}
-
-function openGuideArticleFromHash() {
+function guideIdFromHash() {
   const hash = location.hash.startsWith('#') ? location.hash.slice(1) : '';
-  if (!hash.startsWith('guide-')) return;
+  if (!hash.startsWith('guide-')) return '';
   let id = hash.slice('guide-'.length);
   try {
     id = decodeURIComponent(id);
   } catch (error) {
     // Keep the raw fragment when it is not valid percent-encoding.
   }
-  const target = guideArticleNodes.get(id);
+  return id;
+}
+
+function defaultGuideId() {
+  if (guide.byId.has('how-to-join')) return 'how-to-join';
+  return guide.articles[0]?.id ?? null;
+}
+
+function scrollGuideIntoView() {
+  dom.guideReader?.scrollIntoView?.({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+// On small screens the rail sits above the reader; bring the article into view only when it is off screen.
+function revealGuideReader() {
+  if (!dom.guideReader) return;
+  const rect = dom.guideReader.getBoundingClientRect();
+  if (rect.top < 80 || rect.top > window.innerHeight * 0.55) scrollGuideIntoView();
+}
+
+function selectGuideArticle(articleId, { push = false, scroll = false, focus = false } = {}) {
+  if (!guide.byId.has(articleId)) return;
+  renderGuideArticle(articleId, { focus });
+  if (push) {
+    const hash = `#${guideFragment(articleId)}`;
+    if (location.hash !== hash) {
+      try {
+        history.pushState(null, '', hash);
+      } catch (error) {
+        location.hash = hash;
+      }
+    }
+  }
+  if (scroll) scrollGuideIntoView();
+}
+
+function onGuideWorkspaceClick(event) {
+  const target = event.target instanceof Element ? event.target : null;
   if (!target) return;
-  openGuideArticle(target);
-  target.scrollIntoView?.({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+
+  // Chips and related links are real #guide-<id> anchors; plain clicks switch the reader in place.
+  const link = target.closest('a.guide-chip[data-guide-article], a.related-link[data-guide-article]');
+  if (link) {
+    if (event.defaultPrevented || (typeof event.button === 'number' && event.button !== 0)
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const articleId = link.dataset.guideArticle;
+    if (!articleId) return;
+    selectGuideArticle(articleId, { push: true, focus: true });
+    if (link.classList.contains('related-link')) scrollGuideIntoView();
+    return;
+  }
+
+  // Rail: a topic opens its first article; a search result opens that article.
+  const topicButton = target.closest('button[data-guide-topic]');
+  if (topicButton) {
+    const topic = guide.topics.find(item => item.name === topicButton.dataset.guideTopic);
+    const first = topic?.articles[0];
+    if (!first) return;
+    selectGuideArticle(first.id, { push: true, focus: true });
+    revealGuideReader();
+    return;
+  }
+  const resultButton = target.closest('button[data-guide-article]');
+  if (resultButton) {
+    const articleId = resultButton.dataset.guideArticle;
+    if (!articleId) return;
+    selectGuideArticle(articleId, { push: true, focus: true });
+    revealGuideReader();
+  }
 }
 
-function renderGuideCards() {
-  guideCardsByCategory.clear();
-  dom.guideGrid.replaceChildren();
-  GUIDE_CATEGORIES.forEach((category, index) => {
-    const title = textOf(category.title) || `Guide ${index + 1}`;
-    const meta = GUIDE_META[title] ?? { key: '', icon: 'book', summary: '' };
-    const card = el('article', `guide-card glass-card${meta.key ? ` guide-card--${meta.key}` : ''}`);
-    card.dataset.guideCategory = title;
-
-    const top = el('header', 'guide-card__top');
-    const iconWrap = el('span', 'guide-card__icon');
-    iconWrap.setAttribute('aria-hidden', 'true');
-    iconWrap.append(icon(meta.icon));
-    const number = el('span', 'guide-card__index', String(index + 1).padStart(2, '0'));
-    number.setAttribute('aria-hidden', 'true');
-    top.append(iconWrap, el('span', 'guide-card__badge', textOf(category.badge) || 'Guide'), number);
-    card.append(top, el('h3', '', title));
-
-    if (meta.summary) card.append(el('p', 'guide-card__summary', meta.summary));
-    const list = el('ul', 'guide-list');
-    const bullets = Array.isArray(category.bullets) ? category.bullets : [];
-    for (const bullet of bullets) list.append(el('li', '', String(bullet)));
-    card.append(list);
-
-    dom.guideGrid.append(card);
-    guideCardsByCategory.set(title, card);
-  });
+// Browser back/forward or a hand-edited #guide-<id> fragment.
+function onGuideLocationChange() {
+  if (!guide.loaded) return;
+  const raw = location.hash;
+  if (raw && raw !== '#' && !raw.startsWith('#guide-')) return; // e.g. the #main skip link
+  const id = guideIdFromHash();
+  const targetId = id ? (guide.byId.has(id) ? id : null) : defaultGuideId();
+  if (!targetId || targetId === guide.activeId) return;
+  renderGuideArticle(targetId, { focus: false });
+  scrollGuideIntoView();
 }
 
-function addGuideStatus(card, message) {
-  const note = el('p', 'guide-library-status', message);
-  card.append(note);
+function renderGuideRail() {
+  if (!dom.guideTopics) return;
+  const query = guide.query;
+  const active = guide.byId.get(guide.activeId);
+  const activeTopic = active ? (guideTopicOf(active) || 'General') : '';
+  dom.guideSearchClear.hidden = !query;
+  dom.guideTopics.replaceChildren();
+  if (!guide.loaded) return;
+
+  if (query) {
+    const needle = query.toLowerCase();
+    const results = guide.articles.filter(article => textOf(article.title).toLowerCase().includes(needle));
+    dom.guideRailLabel.textContent = 'Search results';
+    dom.guideTopics.dataset.mode = 'results';
+    for (const article of results) {
+      const button = el('button', 'guide-result');
+      button.type = 'button';
+      button.dataset.guideArticle = article.id;
+      if (article.id === guide.activeId) button.setAttribute('aria-current', 'true');
+      button.append(el('span', 'guide-result__title', article.title), el('span', 'guide-result__topic', guideTopicOf(article) || 'General'));
+      dom.guideTopics.append(button);
+    }
+    dom.guideSearchStatus.textContent = results.length
+      ? `${results.length} of ${guide.articles.length} articles match \u201c${query}\u201d.`
+      : `No article titles match \u201c${query}\u201d. Try another word or clear the search.`;
+    return;
+  }
+
+  dom.guideRailLabel.textContent = 'Browse by topic';
+  dom.guideTopics.dataset.mode = 'topics';
+  dom.guideSearchStatus.textContent = '';
+  for (const topic of guide.topics) {
+    const button = el('button', 'guide-topic');
+    button.type = 'button';
+    button.dataset.guideTopic = topic.name;
+    if (topic.name === activeTopic) button.setAttribute('aria-current', 'true');
+    button.append(el('span', 'guide-topic__name', topic.name), el('span', 'guide-topic__count', String(topic.articles.length)));
+    dom.guideTopics.append(button);
+  }
+}
+
+function renderGuideArticle(articleId, { focus = false } = {}) {
+  const article = guide.byId.get(articleId);
+  if (!article) return;
+  guide.activeId = articleId;
+  const topicName = guideTopicOf(article) || 'General';
+  const crumbs = el('div', 'guide-crumbs');
+  crumbs.append(el('span', '', article.category), el('span', 'guide-crumbs__sep', '\u203a'),
+    el('span', '', topicName), el('span', 'guide-crumbs__sep', '\u203a'), el('b', '', article.title));
+  const title = el('h2', 'guide-article__title', article.title);
+  title.id = guideFragment(articleId); // stable fragment, e.g. #guide-making-money-shop
+  title.tabIndex = -1;
+
+  const chips = el('nav', 'guide-chips');
+  chips.setAttribute('aria-label', `Articles in ${topicName}`);
+  const topic = guide.topics.find(item => item.name === topicName);
+  if (topic) {
+    for (const item of topic.articles) {
+      const chip = el('a', 'guide-chip', item.title);
+      chip.href = `#${guideFragment(item.id)}`;
+      chip.dataset.guideArticle = item.id;
+      if (item.id === articleId) chip.setAttribute('aria-current', 'page');
+      chips.append(chip);
+    }
+  }
+
+  const body = el('div', 'guide-article__body');
+  body.textContent = article.text; // full wiki text, readable pre-wrap, never markup
+  dom.guideReader.replaceChildren(crumbs, title, chips, body);
+  const links = buildArticleLinks(article, guide.renderedIds);
+  if (links) dom.guideReader.append(links);
+  renderGuideRail();
+  if (focus) title.focus({ preventScroll: true });
 }
 
 function buildArticleLinks(article, renderedArticleIds) {
@@ -1392,37 +1497,32 @@ function buildArticleLinks(article, renderedArticleIds) {
     }
   }
   if (!anchors.length) return null;
-  const wrap = el('div', 'article-item__links');
-  wrap.append(el('span', 'article-item__links-label', 'Related'), ...anchors);
+  const wrap = el('div', 'guide-related');
+  wrap.append(el('span', 'guide-related__label', 'Related'), ...anchors);
   return wrap;
 }
 
-function buildGuideLibrary(items, renderedArticleIds) {
-  const library = el('details', 'guide-library');
-  const summary = el('summary', 'guide-library__toggle');
-  const label = el('span', 'guide-library__label');
-  label.append(icon('book'), document.createTextNode('Full on-site reading'));
-  summary.append(label, el('span', 'guide-library__count', `${items.length} ${items.length === 1 ? 'article' : 'articles'}`));
+// Optional article.topic (original wiki sidebar section). Missing or blank falls back to a plain group.
+function guideTopicOf(article) {
+  return typeof article.topic === 'string' ? article.topic.trim() : '';
+}
 
-  const list = el('div', 'guide-library__list');
-  for (const article of items) {
-    const articleId = textOf(article.id).trim();
-    const item = el('details', 'article-item');
-    item.id = guideFragment(articleId); // stable fragment, e.g. #guide-modpack
-    item.dataset.guideArticleId = articleId;
-    guideArticleNodes.set(articleId, item);
-    const itemSummary = el('summary', '');
-    const title = el('span', 'article-item__title', article.title);
-    itemSummary.append(title, icon('chevron-down', 'icon article-item__chevron'));
-    const body = el('div', 'article-item__body');
-    body.textContent = article.text; // readable pre-wrap text, never markup
-    item.append(itemSummary, body);
-    const links = buildArticleLinks(article, renderedArticleIds);
-    if (links) item.append(links);
-    list.append(item);
-  }
-  library.append(summary, list);
-  return library;
+function showGuideUnavailable(title, message, pillText) {
+  dom.guideWorkspace.dataset.guideState = 'error';
+  dom.guideWorkspace.removeAttribute('aria-busy');
+  if (dom.guideSearch) dom.guideSearch.disabled = true;
+  if (dom.guideCountPill) dom.guideCountPill.textContent = pillText;
+  const state = el('div', 'guide-state');
+  state.append(el('p', 'guide-state__title', title), el('p', 'guide-state__text', message));
+  dom.guideReader.replaceChildren(state);
+}
+
+function clearGuideSearch() {
+  if (!dom.guideSearch) return;
+  dom.guideSearch.value = '';
+  guide.query = '';
+  renderGuideRail();
+  dom.guideSearch.focus();
 }
 
 async function loadGuideArticles() {
@@ -1433,42 +1533,54 @@ async function loadGuideArticles() {
     payload = await response.json();
     if (!Array.isArray(payload)) throw new Error('Guide articles: unexpected payload');
   } catch (error) {
-    // Quick summaries and bullets were already rendered; only the library is missing.
-    for (const card of guideCardsByCategory.values()) {
-      addGuideStatus(card, 'Full on-site reading could not load right now. Quick notes are still available.');
-    }
+    showGuideUnavailable(
+      'The guide articles could not load right now.',
+      'Check your connection, then refresh the page to try again.',
+      'Guide unavailable',
+    );
     return;
   }
 
-  // Group by category, keeping one article per stable id and preserving payload order.
+  // Keep one article per stable id, preserving payload order.
   const byId = new Map();
   for (const article of payload) {
     if (!isObject(article) || typeof article.id !== 'string' || !article.id.trim()
       || typeof article.title !== 'string' || typeof article.text !== 'string' || typeof article.category !== 'string') continue;
     const id = article.id.trim();
-    if (!byId.has(id)) byId.set(id, article);
-  }
-  const grouped = new Map(GUIDE_CATEGORIES.map(category => [textOf(category.title), []]));
-  for (const article of byId.values()) {
-    const bucket = grouped.get(article.category);
-    if (bucket) bucket.push(article);
-  }
-  const renderedArticleIds = new Set();
-  for (const items of grouped.values()) {
-    for (const article of items) renderedArticleIds.add(article.id.trim());
-  }
-  guideArticleNodes.clear();
-  for (const [categoryTitle, items] of grouped) {
-    const card = guideCardsByCategory.get(categoryTitle);
-    if (!card) continue;
-    if (!items.length) {
-      addGuideStatus(card, 'No full on-site articles are available for this card yet. Check back soon.');
-      continue;
+    if (!byId.has(id)) {
+      byId.set(id, {
+        id, title: article.title, category: article.category, text: article.text,
+        topic: guideTopicOf(article), links: article.links,
+      });
     }
-    const library = buildGuideLibrary(items, renderedArticleIds);
-    card.append(library);
   }
-  openGuideArticleFromHash();
+  if (!byId.size) {
+    showGuideUnavailable('No guide articles are available right now.', 'Please check back soon.', 'Guide empty');
+    return;
+  }
+
+  // Topics follow first appearance in the wiki data so reading order stays familiar.
+  const topicMap = new Map();
+  for (const article of byId.values()) {
+    const name = article.topic || 'General';
+    if (!topicMap.has(name)) topicMap.set(name, { name, articles: [] });
+    topicMap.get(name).articles.push(article);
+  }
+  guide.articles = [...byId.values()];
+  guide.byId = byId;
+  guide.renderedIds = new Set(byId.keys());
+  guide.topics = [...topicMap.values()];
+  guide.loaded = true;
+  guide.query = '';
+  dom.guideWorkspace.dataset.guideState = 'ready';
+  dom.guideWorkspace.removeAttribute('aria-busy');
+  if (dom.guideSearch) dom.guideSearch.disabled = false;
+  if (dom.guideCountPill) dom.guideCountPill.textContent = `${guide.articles.length} articles · ${guide.topics.length} topics`;
+
+  const initialId = guideIdFromHash();
+  const startId = initialId && byId.has(initialId) ? initialId : defaultGuideId();
+  if (startId) renderGuideArticle(startId, { focus: Boolean(initialId) });
+  if (initialId && byId.has(initialId)) scrollGuideIntoView();
 }
 /* ---------- Freshness, ticker & state application ---------- */
 function updateCacheAges(state, now) {
@@ -1630,6 +1742,54 @@ function tick() {
     renderEvents(state, now);
   }
 }
+/* ---------- Home only: scroll-linked approach to the torii ---------- */
+const GENERATED_HOME_ART_URL = './assets/home-torii-generated.jpg';
+
+// Home backdrop: probe the generated plate; on error the original SVG scene stays. Only called from the Home-only scroll setup.
+function initGeneratedHomeArt(sky) {
+  const probe = new Image();
+  probe.onload = () => {
+    const plate = el('div', 'sky__gen');
+    plate.setAttribute('aria-hidden', 'true');
+    sky.prepend(plate);
+    sky.classList.add('sky--generated');
+    document.body.classList.add('art-generated'); // generated-only contrast tweaks for the hero
+  };
+  probe.onerror = () => {
+    // Keep the original SVG artwork when the generated image cannot load.
+  };
+  probe.src = GENERATED_HOME_ART_URL;
+}
+
+function initHomeSkyScroll() {
+  const sky = document.querySelector('.sky');
+  if (!sky || document.body?.dataset.page !== 'home') return;
+  initGeneratedHomeArt(sky);
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    if (reducedMotion.matches) {
+      sky.style.setProperty('--sky-p', '0'); // static baseline, same as scroll position 0
+      return;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    sky.style.setProperty('--sky-p', progress.toFixed(4));
+  };
+  const requestUpdate = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+  // Live Home panels and banners change the page height while scrollY stays put:
+  // observing body (main + footer) re-runs the same queued update so --sky-p never goes stale.
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(requestUpdate).observe(document.body);
+  }
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  reducedMotion.addEventListener?.('change', requestUpdate);
+  update();
+}
+
 /* ---------- Interactions & startup ---------- */
 async function manualRefresh() {
   if (!poller || refreshing || !dom.refreshBtn) return;
@@ -1700,25 +1860,23 @@ function bindEvents() {
     renderRoster();
   });
 
-  // Internal article links open the enclosing library + target article, then navigate to the stable #guide-<id> fragment.
-  dom.guideGrid?.addEventListener('click', event => {
-    if (event.defaultPrevented || (typeof event.button === 'number' && event.button !== 0)
-      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element ? event.target.closest('a.related-link[data-guide-article]') : null;
-    if (!link) return;
-    const target = guideArticleNodes.get(link.dataset.guideArticle);
-    if (!target) return;
-    event.preventDefault();
-    openGuideArticle(target);
-    const hash = `#${target.id}`;
-    if (location.hash === hash) {
-      // Re-selecting the current fragment does not scroll natively; do it here.
-      target.scrollIntoView?.({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-    } else {
-      location.hash = hash; // native fragment navigation, now that the target is open
-    }
-  });
-  if (hasGuide) window.addEventListener('hashchange', openGuideArticleFromHash);
+  if (hasGuide) {
+    dom.guideWorkspace.addEventListener('click', onGuideWorkspaceClick);
+    dom.guideSearch?.addEventListener('input', () => {
+      guide.query = dom.guideSearch.value.trim();
+      renderGuideRail();
+    });
+    dom.guideSearch?.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dom.guideSearch.value) {
+        event.preventDefault();
+        clearGuideSearch();
+      }
+    });
+    dom.guideSearchClear?.addEventListener('click', clearGuideSearch);
+    // Back/forward between selected articles (hashchange and popstate both fire for fragment history).
+    window.addEventListener('hashchange', onGuideLocationChange);
+    window.addEventListener('popstate', onGuideLocationChange);
+  }
   if (hasFactions) window.addEventListener('hashchange', applyFactionHash);
 
   dom.refreshBtn?.addEventListener('click', () => { void manualRefresh(); });
@@ -1733,10 +1891,8 @@ function startLiveUpdates() {
 }
 
 function init() {
-  if (hasGuide) {
-    renderGuideCards(); // quick summaries render immediately, independent of the snapshot
-    void loadGuideArticles(); // full on-site reading loads only on guide.html; never blocks the dashboard
-  }
+  if (hasGuide) void loadGuideArticles(); // guide articles load only on guide.html; never blocks other pages
+  initHomeSkyScroll(); // home only; every other page keeps the static backdrop
   bindEvents();
   if (hasLeaderboards) setLeaderboardTab(ui.lbTab);
   startLiveUpdates();
