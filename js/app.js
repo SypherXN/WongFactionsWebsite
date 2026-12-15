@@ -1767,6 +1767,7 @@ function initGeneratedSkyArt(sky) {
 function initSkyScroll() {
   const sky = document.querySelector('.sky');
   if (!sky) return;
+  const TRAVEL_PX = 2400; // fixed scroll distance for a full 0 -> 1 camera move, independent of page or viewport height
   initGeneratedSkyArt(sky);
   let frame = 0;
   const update = () => {
@@ -1775,20 +1776,14 @@ function initSkyScroll() {
       sky.style.setProperty('--sky-p', '0'); // static baseline, same as scroll position 0
       return;
     }
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    // Short pages simply stop partway along the same path; long pages reach the end at 2400px and hold there.
+    const progress = Math.min(1, Math.max(0, window.scrollY / TRAVEL_PX));
     sky.style.setProperty('--sky-p', progress.toFixed(4));
   };
   const requestUpdate = () => {
     if (!frame) frame = window.requestAnimationFrame(update);
   };
-  // Live panels, banners and tabs change the page height while scrollY stays put:
-  // observing body (header + main + footer) re-runs the same queued update so --sky-p never goes stale.
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(requestUpdate).observe(document.body);
-  }
   window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate, { passive: true });
   reducedMotion.addEventListener?.('change', requestUpdate);
   update();
 }
