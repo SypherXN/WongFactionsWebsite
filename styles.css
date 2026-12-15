@@ -1305,3 +1305,9 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
 
 .boss-group__members{display:grid;gap:.6rem;margin-top:.7rem;padding-left:.9rem;border-left:2px solid rgba(255,158,187,.45)}
 .boss-group__members .event-block{margin:0}
+
+.boss-group{border-color:rgba(255,158,187,.5)}
+.boss-group__count{margin:.5rem 0 0}
+.boss-group__members{position:relative}
+.boss-group__member{position:relative}
+.boss-group__member::before{content:'';position:absolute;left:-.9rem;top:1.2rem;width:.9rem;border-top:2px solid rgba(255,158,187,.45)}

@@ -334,7 +334,18 @@ function renderBosses(snapshot, now) {
       wrap.append(head, el('div', 'boss-group__members'));
       out.push(wrap);
     }
-    wrap.lastElementChild.append(item.block);
+    const members = wrap.lastElementChild;
+    const groupName = prettyId(item.groupId) || 'Boss Group';
+    item.block.classList.add('boss-group__member');
+    item.block.querySelector('.event-block__head')
+      ?.append(el('span', 'chip chip--muted', `In ${groupName}`));
+    members.append(item.block);
+    let count = wrap.querySelector('.boss-group__count');
+    if (!count) {
+      count = el('p', 'event-block__meta boss-group__count');
+      wrap.insertBefore(count, members);
+    }
+    count.textContent = `${members.children.length} ${members.children.length === 1 ? 'boss' : 'bosses'} in this group:`;
     return out;
   }, []);
   const liveBossCount = active.length;
