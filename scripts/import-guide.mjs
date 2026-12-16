@@ -13,8 +13,9 @@
 // (docs/pages-integration.md, "Privacy invariants"): no claim/base/map
 // coordinates and no addresses. Coordinates are redacted here and the import
 // aborts if anything coordinate-like or address-like survives.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { GUIDE_ALIASES } from '../js/guide-aliases.js';
 
 // One-time import source: the retired public wiki. Only this tool fetches it;
 // the site itself has no runtime dependency on it.
@@ -254,6 +255,32 @@ export function assertSafe(articles) {
 
 // --------------------------------------------------------------------- build
 
+// New /ftop spawner points supplied by the server owner (repricing; these intentionally differ
+// from the older FactionTop config), next to each spawner's shop price, in shop order.
+// The header avoids a slash so the guide formatter recognises it as a table header.
+export const FTOP_SPAWNER_ROWS = [
+  ['Pig', '$30,000', '60'],
+  ['Creeper', '$45,000', '90'],
+  ['Cow', '$50,000', '100'],
+  ['Chicken', '$55,000', '110'],
+  ['Sheep', '$80,000', '160'],
+  ['Witch', '$90,000', '180'],
+  ['Skeleton', '$150,000', '300'],
+  ['Spider', '$150,000', '300'],
+  ['Zombie', '$200,000', '400'],
+  ['Enderman', '$600,000', '1,200'],
+  ['Guardian', '$1,200,000', '2,400'],
+  ['Breeze', '$3,000,000', '6,000'],
+  ['Wither Skeleton', '$5,000,000', '10,000'],
+  ['Iron Golem', '$6,000,000', '12,000'],
+  ['Blaze', '$6,000,000', '12,000'],
+];
+const FTOP_SPAWNER_TEXT = [
+  'F-Top point values for spawners you can buy with /spawnershop:\n',
+  ['Spawner', 'Shop buy price', 'F-Top points'],
+  ...FTOP_SPAWNER_ROWS,
+].map(row => (Array.isArray(row) ? row.join(' — ') : row)).join('\n');
+
 export function buildArticle({ section, filename, source }, knownIds, slugsById) {
   const id = articleId(filename);
   const rawLines = dropCoordinateColumns(source.split(/\r?\n/));
@@ -267,7 +294,7 @@ export function buildArticle({ section, filename, source }, knownIds, slugsById)
   }
   const body = rawLines.slice(1);
   const links = extractLinks(body, id, knownIds, slugsById);
-  const text = redactProse(body
+  let text = redactProse(body
     .filter(line => !/^\s*\|[\s:|-]+\|\s*$/.test(line))
     .map(line => {
       line = plainText(line).replace(/^\s*#{1,6}\s+/, '').replace(/^\s*>\s?/, '');
@@ -278,7 +305,246 @@ export function buildArticle({ section, filename, source }, knownIds, slugsById)
       return line;
     }).join('\n')).trim();
   if (!text) throw new Error(`Empty article: ${filename}`);
+  // Site policy added after the wiki was retired.
+  if (id === 'rules') {
+    text = text.replace(/^- Auto clickers are allowed\..*$/m,
+      "- Auto clickers are for mob grinding only. Don't use auto clickers in PvP. Other macros that play for you are not allowed.");
+    text += "\n- Keep modpack settings fair. Don't change settings in ways that give you an unfair advantage, such as showing other players' locations in Xaero's Minimap or enabling Litematica Printer to place blocks in midair.";
+  }
+  if (id === 'factions-explosions') {
+    text = `Primed TNT despawns without exploding if it goes above the sky limit.\n\n${text}`;
+  }
+  if (id === 'factions-land-and-claims') {
+    text = text.replace(
+      "/f unclaim releases the chunk you're standing in. /f unclaimall releases everything.",
+      "Command — What it does\n/f unclaim — Releases the chunk you're standing in\n/f unclaimall — Releases everything",
+    );
+  }
+  if (id === 'factions-faction-top') {
+    text = text.replace(/(?<=\n\nSpawners\n\n)[\s\S]*?(?=\n\nMember Wealth\n\n)/,
+      () => FTOP_SPAWNER_TEXT);
+  }
   return { id, title, category: categories[section] ?? section, topic: section === 'How to Join' ? 'Getting Started' : section, text, links };
+}
+
+// Navigation-only hub articles (see js/guide-aliases.js) are not published.
+// Links to them are retargeted at their replacement with an explicit label,
+// so nothing keeps a label that no longer describes the destination.
+const ALIAS_LABELS = { 'making-money': 'Shop', chat: 'InteractiveChat' };
+// The plugin is now CustomEnchantments. The article id (and so #guide-gear-crazy-enchantments)
+// and the wiki filename stay as they are; only player-facing names change.
+const RENAMED_TITLES = {
+  'gear-crazy-enchantments': 'Custom Enchantments',
+  'gear-enchantments-simple': 'Simple Enchantments',
+};
+const RENAMED_LABELS = { 'gear-crazy-enchantments': ['Crazy Enchantments', 'Custom Enchantments'] };
+// Commands as verified against the CustomEnchantments plugin source: /enchanter is an alias of
+// /customenchantments (/ce); /ce tinker and /ce blacksmith do not exist.
+const CUSTOM_ENCHANTMENTS_COMMANDS = [
+  'Command — What it does',
+  '/enchanter — Opens the Enchanter menu',
+  '/tinkerer — Opens the Tinkerer, which recycles enchanted items and books into XP bottles',
+  '/blacksmith — Opens the Blacksmith, where books and items are combined',
+  '/ce info [enchantment] — Opens the enchantment info menu, or shows the info for the enchantment you name',
+  '/ce limit — Shows the enchantment limit for the item in your hand',
+  '/ce help — Shows the command list',
+].join('\n');
+const SEE_CUSTOM_ENCHANTMENTS = [[/See Crazy Enchantments for/, 'See Custom Enchantments for']];
+const TEXT_FIXES = {
+  'gear-crazy-enchantments': [
+    [/^Crazy Enchantments adds 160 custom/, 'Custom Enchantments adds custom'],
+    // The overview names the tiers only; counts, odds and level ranges live in the tier pages.
+    ['Black Scrolls, the enchant limit and the tier tables only concern', 'Black Scrolls, the enchant limit and the tier pages only concern'],
+    [/\n\nTiers\n\nTier — Enchantments[^\n]*(?:\n(?:Simple|Unique|Elite|Ultimate|Legendary)[^\n]*)+/,
+      '\n\nTiers\n\n- Simple\n- Unique\n- Elite\n- Ultimate\n- Legendary'],
+    [/the rolls get harsher [^.\n]*\./, 'the rolls get harsher.'],
+    // Dust, as verified against the CustomEnchantments source (config.yml Dust section and
+    // DustControlListener): Angel/Fixing roll 1-10%, Mystery Dust fails 25% of the time, and a
+    // tinkered book's Mystery Dust (and the dust it opens into) carries that book's tier. The odds
+    // between Angel and Fixing Dust are deliberately not stated.
+    [/^Magical Angel Dust — [^\n]*$/m, "Magical Angel Dust — Raises a book's success rate by 1-10%."],
+    [/^Magical Fixing Dust — [^\n]*$/m, "Magical Fixing Dust — Lowers a book's destroy rate by 1-10%."],
+    [/^Mystery Dust — [^\n]*$/m, 'Mystery Dust — Right-click to open it. 25% of the time it fails and gives only useless Failed Dust. Otherwise it gives Magical Angel Dust or Magical Fixing Dust of the same tier.'],
+    [/^Drop enchanted items or books into the Tinkerer[^\n]*$/m,
+      "Drop enchanted items into the Tinkerer and accept the trade to get Recycled XP bottles back, worth the enchantments you gave up. Trade in an enchantment book to get one Mystery Dust of that book's tier. Whatever you trade in is consumed.\n\nOpen the Mystery Dust to find out what it holds: a 25% chance it fails and gives only useless Failed Dust, otherwise Magical Angel Dust (raises the success rate) or Magical Fixing Dust (lowers the destroy rate) of the same tier, with a 1-10% roll."],
+    [/\/ce also works as [^\n]*\n\nCommand [^\n]*\n(?:\/ce [^\n]*\n)*\/ce [^\n]*(?=\n\n)/, () => CUSTOM_ENCHANTMENTS_COMMANDS],
+  ],
+  'gear-enchantments-simple': SEE_CUSTOM_ENCHANTMENTS,
+  'gear-enchantments-unique': SEE_CUSTOM_ENCHANTMENTS,
+  'gear-enchantments-elite': SEE_CUSTOM_ENCHANTMENTS,
+  'gear-enchantments-ultimate': SEE_CUSTOM_ENCHANTMENTS,
+  'gear-enchantments-legendary': SEE_CUSTOM_ENCHANTMENTS,
+  'general-pvp': [['CrazyEnchantments Wings', 'CustomEnchantments Wings']],
+  'special-shop-enchanting': [[/CrazyEnchantments/g, 'CustomEnchantments']],
+  'general-economy': [['See Making Money for the full guide:', 'Start with the Shop guide, or use the related links below:']],
+  'special-shop': [['Money to spend here comes from Making Money.', 'Money to spend here comes from selling items in the Shop and the other ways to earn money.']],
+};
+
+// The Guide topic chips already list every article in a topic, so overview
+// pages must not repeat their sibling pages as an in-article contents block
+// or a footer link list. Each entry is explicit and per article: `text` are
+// [pattern, replacement] pairs (a missing block is skipped, so reapplying to
+// clean content is a no-op) and `links` are the redundant sibling link ids.
+// Targeted and cross-topic links stay.
+const mcmmoSkills = ['mining', 'excavation', 'woodcutting', 'herbalism', 'fishing', 'swords', 'axes', 'unarmed',
+  'archery', 'crossbows', 'tridents', 'maces', 'spears', 'acrobatics', 'taming', 'repair', 'salvage', 'smelting', 'alchemy']
+  .map(skill => `mcmmo-${skill}`);
+const specialShopCategories = ['basebuilding', 'farming', 'spawners', 'enchanting', 'miscellaneous', 'crate-keys']
+  .map(category => `special-shop-${category}`);
+const REDUNDANT_NAV = {
+  factions: {
+    // "Pages" contents list of all ten sibling pages plus Faction Top.
+    text: [[/\n\nPages\n\n(?:- [^\n]*\n?)+(?=\n\n|$)/, '']],
+    links: ['factions-commands', 'factions-land-and-claims', 'factions-power', 'factions-ranks-and-upgrades',
+      'factions-tnt-bank', 'factions-relations', 'factions-fly', 'factions-money', 'factions-faction-top'],
+    // factions-explosions (Raiding) and factions-defending (Base Building) are not
+    // Factions topic chips, so they stay as related links.
+  },
+  raiding: {
+    // "Guides" list; the Explosions link stays because step 2 rests on its territory rules.
+    text: [[/\n\nGuides\n\n(?:- [^\n]*\n?)+(?=\n\n|$)/, '']],
+    links: ['raiding-cannons', 'raiding-creeper-eggs', 'raiding-sand-stacking'],
+  },
+  mcmmo: { links: mcmmoSkills },
+  'special-shop': { links: specialShopCategories },
+  'special-shop-miscellaneous': {
+    text: [[/\n\nEverything else in the shop is in the other categories:[^\n]*(?=\n\n|$)/, '']],
+    links: specialShopCategories.filter(id => id !== 'special-shop-miscellaneous'),
+  },
+  'gear-crazy-enchantments': {
+    links: ['simple', 'unique', 'elite', 'ultimate', 'legendary'].map(tier => `gear-enchantments-${tier}`),
+  },
+};
+
+export function dropAliasedArticles(articles) {
+  const kept = articles.filter(article => !Object.hasOwn(GUIDE_ALIASES, article.id));
+  const ids = new Set(kept.map(article => article.id));
+  for (const [from, to] of Object.entries(GUIDE_ALIASES)) {
+    if (!ids.has(to)) throw new Error(`Alias ${from} -> ${to}: replacement article is missing`);
+  }
+  return kept.map(article => {
+    const seen = new Set();
+    const links = [];
+    for (const link of article.links) {
+      let next = link;
+      if (link.type === 'article' && Object.hasOwn(GUIDE_ALIASES, link.id)) {
+        const label = ALIAS_LABELS[link.id];
+        if (!label) throw new Error(`${article.id}: link to removed article ${link.id} needs an explicit label in ALIAS_LABELS`);
+        const { anchor, ...rest } = link; // anchors belong to the removed article
+        next = { ...rest, label, id: GUIDE_ALIASES[link.id] };
+      }
+      const renamed = next.type === 'article' ? RENAMED_LABELS[next.id] : undefined;
+      if (renamed && next.label === renamed[0]) next = { ...next, label: renamed[1] };
+      if (next.type === 'article' && next.id === article.id) continue;
+      const key = `${next.type}|${next.id ?? next.url}|${next.anchor ?? ''}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      links.push(next);
+    }
+    let text = article.text;
+    for (const [before, after] of TEXT_FIXES[article.id] ?? []) text = text.replace(before, after);
+    const nav = REDUNDANT_NAV[article.id];
+    if (nav) {
+      for (const [block, replacement] of nav.text ?? []) text = text.replace(block, () => replacement).trim();
+      const drop = new Set(nav.links);
+      return { ...article, title: RENAMED_TITLES[article.id] ?? article.title, text, links: links.filter(link => !(link.type === 'article' && drop.has(link.id))) };
+    }
+    return { ...article, title: RENAMED_TITLES[article.id] ?? article.title, text, links };
+  });
+}
+
+// The five tier pages are maintained from the plugin's own Enchantments.yml, not from the
+// wiki (which lags it). scripts/guide-enchantments.json is the snapshot; the wiki pages for
+// these ids are replaced wholesale so an older import can never put stale tiers back.
+const ENCHANTMENT_TIERS = ['Simple', 'Unique', 'Elite', 'Ultimate', 'Legendary'];
+const ENCHANTMENT_FOOTER = 'See Custom Enchantments for how to get books, apply them and change success rates.';
+
+export function applyEnchantmentTiers(articles, data) {
+  const seen = new Map();
+  const texts = new Map();
+  for (const tier of ENCHANTMENT_TIERS) {
+    const rows = data.tiers?.[tier];
+    if (!Array.isArray(rows) || !rows.length) throw new Error(`Enchantment snapshot has no ${tier} tier`);
+    const lines = rows.map(row => {
+      const cells = [row.name, String(row.max), row.item, row.text];
+      if (cells.some(cell => !cell || /\n| — /.test(cell))) throw new Error(`Bad enchantment row: ${JSON.stringify(row)}`);
+      if (seen.has(row.name)) throw new Error(`Enchantment ${row.name} is listed in ${seen.get(row.name)} and ${tier}`);
+      seen.set(row.name, tier);
+      return cells.join(' — ');
+    });
+    texts.set(`gear-enchantments-${tier.toLowerCase()}`, [
+      `The ${tier} tier: ${rows.length} enchantments. Some enchantments can also appear in books from other tiers.`,
+      ['Enchantment — Max level — Item — What it does', ...lines].join('\n'),
+      ENCHANTMENT_FOOTER,
+    ].join('\n\n'));
+  }
+  const ids = new Set(articles.map(article => article.id));
+  for (const id of texts.keys()) if (!ids.has(id)) throw new Error(`Tier article ${id} is missing`);
+  return articles.map(article => (texts.has(article.id) ? { ...article, text: texts.get(article.id) } : article));
+}
+
+// The Gear Sets page is maintained from the plugin's own sets.yml (default values) and the
+// gearsets code, so a wiki import must not overwrite it. Stats: ItemFactory full-set armour
+// 24 / toughness 16 / knockback resistance 0.6 against netherite's 20 / 12 / 0.4.
+const GEAR_SETS_TEXT = [
+  'Six armour sets, four pieces each. They look like dyed leather, but a full set protects better than netherite. A set only does anything while you wear all four of its pieces.',
+  `The sets
+
+${[
+    'Set — Colour — Damage dealt — Damage taken — Extra',
+    'Yeti — Ice blue — +10% — -10% — -',
+    'Phantom — Red — +25% — - — Speed IV',
+    'Yijki — Gold — - — -20% — -',
+    'Traveller — Purple — +35% — - — -',
+    'Grinder — Orange — - — - — +25% damage to mobs, 2× mob XP, 2× common mob drops',
+    'Ranger — Green — - — -5% — +40% bow damage, Speed IV',
+  ].join('\n')}`,
+  `- Damage dealt is extra damage against other players (PvP only).
+- Damage taken is less damage from hits by other entities, meaning players and mobs. It does not reduce environmental damage.
+- Speed IV is applied while the full set is on and can linger for a moment after you take a piece off.
+- Grinder only helps against mobs. It adds +25% damage to mobs for your melee hits and the projectiles you fire, never against players. Mobs you get credit for killing give 2× XP and 2× of their eligible common vanilla drops. Rare and custom loot is not multiplied.
+- Ranger's +40% applies to arrows you fire from a bow, against both players and mobs. Crossbows, tridents and dispensers do not count.`,
+  `Armour stats
+
+A full set gives 24 armour, 16 armour toughness and 0.6 knockback resistance. A full netherite set gives 20, 12 and 0.4.`,
+  `The pieces
+
+Every set uses the same four slots, named in the set's theme:
+
+${[
+    'Set — Head — Chest — Legs — Feet',
+    'Yeti — Yeti Hood — Yeti Coat — Yeti Leggings — Yeti Boots',
+    'Phantom — Phantom Mask — Phantom Vest — Phantom Trousers — Phantom Steps',
+    'Yijki — Yijki Crown — Yijki Robe — Yijki Wraps — Yijki Sandals',
+    'Traveller — Traveller Hat — Traveller Coat — Traveller Trousers — Traveller Boots',
+    'Grinder — Grinder Hood — Grinder Coat — Grinder Leggings — Grinder Boots',
+    'Ranger — Ranger Hood — Ranger Coat — Ranger Trousers — Ranger Boots',
+  ].join('\n')}
+
+You do not have to own the whole set to start it - pieces drop individually from crate keys and envoys, so sets get built up over time. A set is active the moment the fourth matching piece goes on.`,
+  `The look
+
+The pieces are tinted and named in the set colour. While you wear the full set, matching particles drift around you. The aura stops as soon as a piece comes off.`,
+  `Commands
+
+${[
+    'Command — What it does',
+    '/gearsets — Lists every set',
+    '/gearsets info — Lists every set',
+    '/gearsets info <set> — Shows the set you name',
+  ].join('\n')}
+
+/gs works in place of /gearsets. You never need a command to use a set: wearing it is enough.`,
+  `Good to know
+
+- All four pieces must be the same set, in their own slot and made of the set's material. A diamond chestplate in place of the set chest, or a piece from another set, breaks the set. Weapons are not part of any set.
+- Effects apply to the wearer, not the faction. Two members wearing Grinder both get their own doubling.
+- The numbers on this page are the set defaults.`,
+].join('\n\n');
+
+export function applyGearSets(articles) {
+  if (!articles.some(article => article.id === 'gear-sets')) throw new Error('gear-sets article is missing');
+  return articles.map(article => (article.id === 'gear-sets' ? { ...article, text: GEAR_SETS_TEXT } : article));
 }
 
 async function main() {
@@ -307,7 +573,9 @@ async function main() {
       .map(l => headingSlug(l.replace(/^#{1,6}\s+/, '')))),
   ]));
 
-  const articles = sources.map(page => buildArticle(page, knownIds, slugsById));
+  const enchantments = JSON.parse(await readFile(new URL('./guide-enchantments.json', import.meta.url), 'utf8'));
+  const articles = applyGearSets(applyEnchantmentTiers(
+    dropAliasedArticles(sources.map(page => buildArticle(page, knownIds, slugsById))), enchantments));
   assertSafe(articles);
   await writeFile(new URL('../js/guide-articles.json', import.meta.url), JSON.stringify(articles, null, 2) + '\n');
   console.log(`Imported ${articles.length} articles.`);

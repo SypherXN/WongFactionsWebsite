@@ -57,7 +57,7 @@
     "title": "General Rules",
     "category": "Rules",
     "topic": "Rules",
-    "text": "- No hacking. Don't use hacked clients, cheats, or X-ray. The server modpack is allowed, including the Litematica Printer.\n- Auto clickers are allowed. Auto clickers are the only automation permitted. Other macros that play for you are not.\n- No block glitching. Don't glitch through, into, or out of blocks, including to get past claims or defences.\n- No alt accounts. Play on one Minecraft account only.\n- No teaming with non-allies. Only team up with your own faction or a faction you're officially allied with in-game.\n- No insiding. While you're a member of a faction, don't do anything that causes or helps a raid against it, such as opening a way into the base or disabling its defences for raiders.\n- Don't disrupt the server. Don't intentionally lag, crash, or otherwise disrupt the server.\n- No exploiting bugs. If you find an exploit, stop using it and report it privately to staff. Don't share instructions for abusing it.",
+    "text": "- No hacking. Don't use hacked clients, cheats, or X-ray. The server modpack is allowed, including the Litematica Printer.\n- Auto clickers are for mob grinding only. Don't use auto clickers in PvP. Other macros that play for you are not allowed.\n- No block glitching. Don't glitch through, into, or out of blocks, including to get past claims or defences.\n- No alt accounts. Play on one Minecraft account only.\n- No teaming with non-allies. Only team up with your own faction or a faction you're officially allied with in-game.\n- No insiding. While you're a member of a faction, don't do anything that causes or helps a raid against it, such as opening a way into the base or disabling its defences for raiders.\n- Don't disrupt the server. Don't intentionally lag, crash, or otherwise disrupt the server.\n- No exploiting bugs. If you find an exploit, stop using it and report it privately to staff. Don't share instructions for abusing it.\n- Keep modpack settings fair. Don't change settings in ways that give you an unfair advantage, such as showing other players' locations in Xaero's Minimap or enabling Litematica Printer to place blocks in midair.",
     "links": [
       {
         "type": "article",
@@ -81,40 +81,6 @@
     "topic": "Rules",
     "text": "- Five seconds between shots. Wait at least five seconds between shots from the same cannon.\n- No automatic cannons. Each shot must be triggered manually.\n- No third-party cannoning. During a raid, only the raiding faction, the defending faction, and their official in-game allies may fire cannons. Other players may still PvP, but they must follow the no-teaming rule.\n- No lag machines. Don't build or run contraptions designed to lag the server.\n- Cannon box walls: Walls may extend at most two chunks out from the cannon box on each side.\n- Raid claims: Claim only the chunks occupied by the cannon box and its walls.\n- Shot path: You may also claim the path the cannon's shots travel through.\n- Report bugs, don't use them. If a shot ignores claim or offline protection, stop and tell staff. Using it counts as an exploit.\n- 48-hour limit: Raid claims can stay for at most 48 hours. Unclaim them once that time is up.",
     "links": []
-  },
-  {
-    "id": "general",
-    "title": "General",
-    "category": "Basics & Chat",
-    "topic": "Server Basics",
-    "text": "The basics every player needs: getting around, fighting other players, and handling money.\n\nPage — What it covers\nWorlds — Overworld and Nether borders, 1:1 portals, Spawn, WarZone and build height\nTeleportation — Homes, spawn, warps, random teleport, /tpa and /back\nUtility Commands — Portable stations, /enderchest, /fix, /feed, /disposal and /afk\nEconomy — Your balance, paying players and where money comes from\nPvP — The PvP toggle, combat tag and what it blocks",
-    "links": [
-      {
-        "type": "article",
-        "label": "Worlds",
-        "id": "worlds"
-      },
-      {
-        "type": "article",
-        "label": "Teleportation",
-        "id": "general-teleportation"
-      },
-      {
-        "type": "article",
-        "label": "Utility Commands",
-        "id": "utility"
-      },
-      {
-        "type": "article",
-        "label": "Economy",
-        "id": "general-economy"
-      },
-      {
-        "type": "article",
-        "label": "PvP",
-        "id": "general-pvp"
-      }
-    ]
   },
   {
     "id": "worlds",
@@ -173,13 +139,8 @@
     "title": "Economy",
     "category": "Basics & Chat",
     "topic": "Server Basics",
-    "text": "Money is shared across everything: your balance, /shop, the Auction House and the faction bank. It comes from EssentialsX through Vault. New players start with $5,000.\n\nCommands\n\nCommand — What it does\n/bal — Show your own balance\n/pay <player> <amount> — Send money to a player\n/baltop — The richest players\n\nEarning money\n\nSee Making Money for the full guide:\n\n- Shop: sell what you gather with /sellall inventory\n- Spawners, Farms and Mining\n- Auction House: sell to other players\n- Notes, Bottles & Credits: turn money into tradable notes\n\nSpending money\n\n- Special Shop: tools, spawners and crate keys\n- Faction bank: shared money for claims, homes and upgrades",
+    "text": "Money is shared across everything: your balance, /shop, the Auction House and the faction bank. It comes from EssentialsX through Vault. New players start with $5,000.\n\nCommands\n\nCommand — What it does\n/bal — Show your own balance\n/pay <player> <amount> — Send money to a player\n/baltop — The richest players\n\nEarning money\n\nStart with the Shop guide, or use the related links below:\n\n- Shop: sell what you gather with /sellall inventory\n- Spawners, Farms and Mining\n- Auction House: sell to other players\n- Notes, Bottles & Credits: turn money into tradable notes\n\nSpending money\n\n- Special Shop: tools, spawners and crate keys\n- Faction bank: shared money for claims, homes and upgrades",
     "links": [
-      {
-        "type": "article",
-        "label": "Making Money",
-        "id": "making-money"
-      },
       {
         "type": "article",
         "label": "Shop",
@@ -227,7 +188,7 @@
     "title": "PvP",
     "category": "Basics & Chat",
     "topic": "Server Basics",
-    "text": "PvP is handled by PvPManager. Players can fight each other by default, subject to land rules in Defending Your Base and Worlds.\n\nCommands\n\nCommand — What it does\n/pvp — Toggle your PvP on or off (15 second cooldown)\n/pvpstatus [player] — Check someone's PvP status\n/pvptag — See how long your combat tag has left\n\nPvP is forced on in the spawn warzone, whatever your toggle says.\n\nCombat tag\n\nHitting another player or being hit by one tags you for 25 seconds, shown on your action bar. CombatGuard also tags you when a Zoryth boss damages you. While tagged:\n\n- Teleport commands are blocked, including /home, /spawn, /warp, /tpa, /back and /f home\n- Ender pearls, chorus fruit and totems are blocked\n- Elytra gliding and fireworks are blocked\n- You can't open your inventory\n- CombatGuard keeps flight disabled, including flight from the CrazyEnchantments Wings enchantment\n- You can't run into a safe zone: you're pushed back\n\nWind charges and tridents renew your combat tag.\n\nLogging out\n\nIf you log out while tagged you are killed and drop your inventory, armour and XP.\n\nCooldowns\n\nItem — Cooldown\nWind charge (in combat) — 5 seconds\nGolden apple — 30 seconds\nEnchanted golden apple — 5 minutes\n\nArmour durability\n\nDurabilityModifier slows wear on equipped armour. Each piece is handled separately and can lose at most 1 durability point per damage event. This changes item wear, not the damage you take. Shields and elytra are unaffected.\n\nExplosion damage\n\nBlastGuard prevents end crystals and respawn anchors from damaging players. It does not stop those explosions from breaking blocks or change beds, TNT or creeper damage. Normal claim and world rules still apply.",
+    "text": "PvP is handled by PvPManager. Players can fight each other by default, subject to land rules in Defending Your Base and Worlds.\n\nCommands\n\nCommand — What it does\n/pvp — Toggle your PvP on or off (15 second cooldown)\n/pvpstatus [player] — Check someone's PvP status\n/pvptag — See how long your combat tag has left\n\nPvP is forced on in the spawn warzone, whatever your toggle says.\n\nCombat tag\n\nHitting another player or being hit by one tags you for 25 seconds, shown on your action bar. CombatGuard also tags you when a Zoryth boss damages you. While tagged:\n\n- Teleport commands are blocked, including /home, /spawn, /warp, /tpa, /back and /f home\n- Ender pearls, chorus fruit and totems are blocked\n- Elytra gliding and fireworks are blocked\n- You can't open your inventory\n- CombatGuard keeps flight disabled, including flight from the CustomEnchantments Wings enchantment\n- You can't run into a safe zone: you're pushed back\n\nWind charges and tridents renew your combat tag.\n\nLogging out\n\nIf you log out while tagged you are killed and drop your inventory, armour and XP.\n\nCooldowns\n\nItem — Cooldown\nWind charge (in combat) — 5 seconds\nGolden apple — 30 seconds\nEnchanted golden apple — 5 minutes\n\nArmour durability\n\nDurabilityModifier slows wear on equipped armour. Each piece is handled separately and can lose at most 1 durability point per damage event. This changes item wear, not the damage you take. Shields and elytra are unaffected.\n\nExplosion damage\n\nBlastGuard prevents end crystals and respawn anchors from damaging players. It does not stop those explosions from breaking blocks or change beds, TNT or creeper damage. Normal claim and world rules still apply.",
     "links": [
       {
         "type": "article",
@@ -238,36 +199,6 @@
         "type": "article",
         "label": "Worlds",
         "id": "worlds"
-      }
-    ]
-  },
-  {
-    "id": "chat",
-    "title": "Chat",
-    "category": "Basics & Chat",
-    "topic": "Chat",
-    "text": "Text chat works without mods. Voice chat is optional, and the mod is included in the server modpack.\n\n- InteractiveChat — share items and inventories, mention players, and use clickable player names.\n- LPC — understand your public chat name, use emoji shortcuts, and link the item you're holding.\n- Simple Voice Chat — set up your mic, talk to nearby players, or start a group call.\n\nFor faction and ally chat, see Faction Commands.",
-    "links": [
-      {
-        "type": "article",
-        "label": "InteractiveChat",
-        "id": "chat-interactivechat"
-      },
-      {
-        "type": "article",
-        "label": "LPC",
-        "id": "chat-lpc"
-      },
-      {
-        "type": "article",
-        "label": "Simple Voice Chat",
-        "id": "chat-simple-voice-chat"
-      },
-      {
-        "type": "article",
-        "label": "Faction Commands",
-        "id": "factions-commands",
-        "anchor": "chat"
       }
     ]
   },
@@ -324,33 +255,8 @@
     "title": "Factions",
     "category": "Factions & Raiding",
     "topic": "Factions",
-    "text": "A faction is your team. By default 5 players share a tag, a patch of protected land and a home.\n\nThe short version\n\n- Join one — /f join <faction>, and it's how most players start.\n- Create one - /f create <tag> costs $25,000. You start with $5,000, so founding is something you save up for.\n- Tag — 3 to 10 characters, shown next to your name.\n- Claim land — your claims are protected from everyone outside the faction, even while you're offline.\n- Power — 500 each, fixed. You don't gain it and you can't lose it. Power is what lets you hold land.\n- Top — /ftop spawners ranks factions by spawner value, /ftop wealth by member wealth.\n\nPages\n\n- Commands - every faction command, grouped by what you're trying to do.\n- Land & Claims - claiming, unclaiming, checkpoints, who can build where.\n- Power - how power works and why it matters.\n- Ranks & Upgrades - roles, promotions, titles and /f upgrades.\n- TNT Bank - the faction TNT bank, /f tnt and /f tntfill.\n- Explosions & TNT - where TNT goes off and what water can't break.\n- Relations - allies, enemies and who can hit or open what.\n- Fly & Stealth - faction flight, when it cuts out, and stealth.\n- Defending Your Base - /f check, the faction chest, the audit log, offline protection and focus.\n- Money & Bank - the faction bank and what things cost.\n- Faction Top - the leaderboards.\n\nWhich plugin does what\n\nEverything under /f on these pages is SaberFactions, except where a page names another plugin:\n\nFeature — Plugin\nAll /f commands, claims, power, relations, /f fly, /f perm, /f upgrades, /f money, /f chest, /f tnt — SaberFactions (SaberFactions.jar)\n/ftop spawners, /ftop wealth — FactionTop (FactionTop-1.0.0.jar, written for this server)\nMoney in your personal balance, /bal, /pay — EssentialsX economy through Vault\n/shop — EconomyShopGUI",
+    "text": "A faction is your team. By default 5 players share a tag, a patch of protected land and a home.\n\nThe short version\n\n- Join one — /f join <faction>, and it's how most players start.\n- Create one - /f create <tag> costs $25,000. You start with $5,000, so founding is something you save up for.\n- Tag — 3 to 10 characters, shown next to your name.\n- Claim land — your claims are protected from everyone outside the faction, even while you're offline.\n- Power — 500 each, fixed. You don't gain it and you can't lose it. Power is what lets you hold land.\n- Top — /ftop spawners ranks factions by spawner value, /ftop wealth by member wealth.\n\nWhich plugin does what\n\nEverything under /f on these pages is SaberFactions, except where a page names another plugin:\n\nFeature — Plugin\nAll /f commands, claims, power, relations, /f fly, /f perm, /f upgrades, /f money, /f chest, /f tnt — SaberFactions (SaberFactions.jar)\n/ftop spawners, /ftop wealth — FactionTop (FactionTop-1.0.0.jar, written for this server)\nMoney in your personal balance, /bal, /pay — EssentialsX economy through Vault\n/shop — EconomyShopGUI",
     "links": [
-      {
-        "type": "article",
-        "label": "Commands",
-        "id": "factions-commands"
-      },
-      {
-        "type": "article",
-        "label": "Land & Claims",
-        "id": "factions-land-and-claims"
-      },
-      {
-        "type": "article",
-        "label": "Power",
-        "id": "factions-power"
-      },
-      {
-        "type": "article",
-        "label": "Ranks & Upgrades",
-        "id": "factions-ranks-and-upgrades"
-      },
-      {
-        "type": "article",
-        "label": "TNT Bank",
-        "id": "factions-tnt-bank"
-      },
       {
         "type": "article",
         "label": "Explosions & TNT",
@@ -358,28 +264,8 @@
       },
       {
         "type": "article",
-        "label": "Relations",
-        "id": "factions-relations"
-      },
-      {
-        "type": "article",
-        "label": "Fly & Stealth",
-        "id": "factions-fly"
-      },
-      {
-        "type": "article",
         "label": "Defending Your Base",
         "id": "factions-defending"
-      },
-      {
-        "type": "article",
-        "label": "Money & Bank",
-        "id": "factions-money"
-      },
-      {
-        "type": "article",
-        "label": "Faction Top",
-        "id": "factions-faction-top"
       }
     ]
   },
@@ -435,7 +321,7 @@
     "title": "Land & Claims",
     "category": "Factions & Raiding",
     "topic": "Factions",
-    "text": "Claiming a chunk protects it from outsiders building or breaking blocks. Who can use things in your claims depends on their permissions.\n\nClaiming\n\nCommand — What it does\n/f claim — Claims the chunk you're standing in\n/f claimline <n> — Claims a line of chunks in front of you, up to 5\n/f claim radius <r> — Claims a square of chunks around you, r chunks out in every direction (up to 4)\n/f claimfill — Fills in gaps next to your land, up to 25 chunks\n/f autoclaim — Toggles claiming every chunk you walk into\n/f map — Shows the map — you can also click to claim\n\nA chunk is a 16×16 block square of the world. Press F3+G in game to draw chunk borders, so you can see exactly which chunk you are standing in.\n\n/f claim radius fills a square of chunks centred on you, r chunks out in every direction:\n\nRadius — Area claimed\n1 — just the chunk you're standing in\n2 — 5×5 chunks (25)\n3 — 7×7 chunks (49)\n4 — 9×9 chunks (81)\n\nClaims don't have to touch each other.\n\nHow much land a faction can hold is limited by its power, at one chunk per point of power. A player starts with 500 power, so a faction of one can claim up to 500 chunks. Once you have two or more members the faction hits the 1,000-chunk cap long before power runs out. See Power.\n\nUnclaiming\n\n/f unclaim releases the chunk you're standing in. /f unclaimall releases everything.\n\nSeeing your land\n\nCommand — What it does\n/f seechunk — Draws the chunk borders around you and shows who owns them\n/f showclaims — Lists your faction's claimed chunks\n/f lookup <faction> — Counts how many chunks a faction has claimed — Found 42 Claimed Chunk(s) for <faction>\n/f near — Lists the factions whose land is closest to you\n/f map — Shows nearby claims on a map grid\n/f map on / /f map off — Turns the auto-updating map on or off as you walk\n\nHomes and warps\n\nCommand — What it does\n/f sethome — Sets the faction home where you're standing. It must be inside your own claims. Costs $500.\n/f home — Teleports you to the faction home. Free.\n/f delhome — Removes the faction home.\n/f warp — Opens the faction warp menu.\n/f warp <name> — Teleports to one of your faction's warps.\n/f setwarp <name> — Creates a warp where you're standing.\n/f delwarp <name> — Deletes a warp.\n\nThe home is your base: one per faction, and it can only be set inside land you've claimed. Warps are extra named teleport points for things like a farm or a cannon bay. You get 5 per faction, they're free to set and use, and the Warps upgrade in /f upgrades raises the limit to 6, 8 or 10.\n\nTeleporting has a warmup: 15 seconds for /f home, 10 seconds for warps. A warp can have a password (/f setwarp <name> password=<password>). Leaders decide which ranks can set and use homes and warps with /f perm. See Relations for the /f home enemy check and for using an ally's warps.\n\nCheckpoints\n\nCommand — What it does\n/f checkpoint set — Sets a faction checkpoint where you're standing, in your own claims or in the wilderness\n/f checkpoint — Teleports you back to the checkpoint, after a 10-second warmup\n\nThe faction leader can set a checkpoint. For other members, setting it also checks the Set Warp permission in /f perm.\n\nWho can build where\n\nWho — Can they build or use things in your land?\nYour own faction — Yes, if their role allows it (see Ranks & Upgrades)\nAllies — Only doors, buttons and containers\nTruce, neutral, enemies — Only containers\n\nContainers are open to anyone in a faction — chests, barrels, hoppers, furnaces, dispensers, shulkers and the like can be opened by any player who belongs to a faction, including enemies. Players with no faction can't open them. If a faction would rather keep theirs shut, its leader can turn the container permission off in /f perm.\n\nClaims stay protected while you're offline. If nobody from the faction is online, other players still can't break in and raid. Being logged off never costs you your base.\n\nSpawners\n\nSpawners can only be placed inside claimed land, not in the wilderness.\n\nSafeZone and WarZone\n\nTwo areas of the map belong to the server instead of a faction:\n\n- SafeZone (gold on the map) — PvP is off.\n- WarZone (red on the map) — PvP is on.\n\nYou can't claim either of them.",
+    "text": "Claiming a chunk protects it from outsiders building or breaking blocks. Who can use things in your claims depends on their permissions.\n\nClaiming\n\nCommand — What it does\n/f claim — Claims the chunk you're standing in\n/f claimline <n> — Claims a line of chunks in front of you, up to 5\n/f claim radius <r> — Claims a square of chunks around you, r chunks out in every direction (up to 4)\n/f claimfill — Fills in gaps next to your land, up to 25 chunks\n/f autoclaim — Toggles claiming every chunk you walk into\n/f map — Shows the map — you can also click to claim\n\nA chunk is a 16×16 block square of the world. Press F3+G in game to draw chunk borders, so you can see exactly which chunk you are standing in.\n\n/f claim radius fills a square of chunks centred on you, r chunks out in every direction:\n\nRadius — Area claimed\n1 — just the chunk you're standing in\n2 — 5×5 chunks (25)\n3 — 7×7 chunks (49)\n4 — 9×9 chunks (81)\n\nClaims don't have to touch each other.\n\nHow much land a faction can hold is limited by its power, at one chunk per point of power. A player starts with 500 power, so a faction of one can claim up to 500 chunks. Once you have two or more members the faction hits the 1,000-chunk cap long before power runs out. See Power.\n\nUnclaiming\n\nCommand — What it does\n/f unclaim — Releases the chunk you're standing in\n/f unclaimall — Releases everything\n\nSeeing your land\n\nCommand — What it does\n/f seechunk — Draws the chunk borders around you and shows who owns them\n/f showclaims — Lists your faction's claimed chunks\n/f lookup <faction> — Counts how many chunks a faction has claimed — Found 42 Claimed Chunk(s) for <faction>\n/f near — Lists the factions whose land is closest to you\n/f map — Shows nearby claims on a map grid\n/f map on / /f map off — Turns the auto-updating map on or off as you walk\n\nHomes and warps\n\nCommand — What it does\n/f sethome — Sets the faction home where you're standing. It must be inside your own claims. Costs $500.\n/f home — Teleports you to the faction home. Free.\n/f delhome — Removes the faction home.\n/f warp — Opens the faction warp menu.\n/f warp <name> — Teleports to one of your faction's warps.\n/f setwarp <name> — Creates a warp where you're standing.\n/f delwarp <name> — Deletes a warp.\n\nThe home is your base: one per faction, and it can only be set inside land you've claimed. Warps are extra named teleport points for things like a farm or a cannon bay. You get 5 per faction, they're free to set and use, and the Warps upgrade in /f upgrades raises the limit to 6, 8 or 10.\n\nTeleporting has a warmup: 15 seconds for /f home, 10 seconds for warps. A warp can have a password (/f setwarp <name> password=<password>). Leaders decide which ranks can set and use homes and warps with /f perm. See Relations for the /f home enemy check and for using an ally's warps.\n\nCheckpoints\n\nCommand — What it does\n/f checkpoint set — Sets a faction checkpoint where you're standing, in your own claims or in the wilderness\n/f checkpoint — Teleports you back to the checkpoint, after a 10-second warmup\n\nThe faction leader can set a checkpoint. For other members, setting it also checks the Set Warp permission in /f perm.\n\nWho can build where\n\nWho — Can they build or use things in your land?\nYour own faction — Yes, if their role allows it (see Ranks & Upgrades)\nAllies — Only doors, buttons and containers\nTruce, neutral, enemies — Only containers\n\nContainers are open to anyone in a faction — chests, barrels, hoppers, furnaces, dispensers, shulkers and the like can be opened by any player who belongs to a faction, including enemies. Players with no faction can't open them. If a faction would rather keep theirs shut, its leader can turn the container permission off in /f perm.\n\nClaims stay protected while you're offline. If nobody from the faction is online, other players still can't break in and raid. Being logged off never costs you your base.\n\nSpawners\n\nSpawners can only be placed inside claimed land, not in the wilderness.\n\nSafeZone and WarZone\n\nTwo areas of the map belong to the server instead of a faction:\n\n- SafeZone (gold on the map) — PvP is off.\n- WarZone (red on the map) — PvP is on.\n\nYou can't claim either of them.",
     "links": [
       {
         "type": "article",
@@ -527,7 +413,7 @@
     "title": "Faction Top",
     "category": "Factions & Raiding",
     "topic": "Factions",
-    "text": "There are two leaderboards, one for spawner value and one for member wealth.\n\nBoard — Command\nSpawner value — /ftop spawners\nMember wealth — /ftop wealth\n\nTen factions fit on a page, so add a page number to see further down the list - /ftop spawners 2, /ftop wealth 2. /factiontop works as well.\n\n/f top is a different command, and a different plugin. It comes from SaberFactions and ranks factions on Factions' own stats - power, land, members, or who is online - with /f top power, /f top land, /f top members and /f top online.\n\nThe /ftop boards come from FactionTop, which is this server's own plugin and does the spawner-value and wealth scoring.\n\nSpawners\n\nCounts every spawner in the faction's claims, weighted by what it spawns:\n\nSpawner — Value\nChicken, Pig, Cow, Sheep — 170\nCreeper — 300\nZombie, Skeleton, Spider, Cave Spider — 350\nWitch, Enderman — 1,100\nBlaze, Breeze — 2,400\nGuardian — 2,400\nWither Skeleton — 2,400\nVillager — 2,400\nZombified Piglin — 2,400\nIron Golem — 12,000\n\nMember Wealth\n\nThe total balance of every member added together. It's the honest measure of a faction's bank accounts, so it changes the moment anyone deposits, spends or dies.",
+    "text": "There are two leaderboards, one for spawner value and one for member wealth.\n\nBoard — Command\nSpawner value — /ftop spawners\nMember wealth — /ftop wealth\n\nTen factions fit on a page, so add a page number to see further down the list - /ftop spawners 2, /ftop wealth 2. /factiontop works as well.\n\n/f top is a different command, and a different plugin. It comes from SaberFactions and ranks factions on Factions' own stats - power, land, members, or who is online - with /f top power, /f top land, /f top members and /f top online.\n\nThe /ftop boards come from FactionTop, which is this server's own plugin and does the spawner-value and wealth scoring.\n\nSpawners\n\nF-Top point values for spawners you can buy with /spawnershop:\n\nSpawner — Shop buy price — F-Top points\nPig — $30,000 — 60\nCreeper — $45,000 — 90\nCow — $50,000 — 100\nChicken — $55,000 — 110\nSheep — $80,000 — 160\nWitch — $90,000 — 180\nSkeleton — $150,000 — 300\nSpider — $150,000 — 300\nZombie — $200,000 — 400\nEnderman — $600,000 — 1,200\nGuardian — $1,200,000 — 2,400\nBreeze — $3,000,000 — 6,000\nWither Skeleton — $5,000,000 — 10,000\nIron Golem — $6,000,000 — 12,000\nBlaze — $6,000,000 — 12,000\n\nMember Wealth\n\nThe total balance of every member added together. It's the honest measure of a faction's bank accounts, so it changes the moment anyone deposits, spends or dies.",
     "links": []
   },
   {
@@ -663,50 +549,6 @@
         "type": "article",
         "label": "Relations",
         "id": "factions-relations"
-      }
-    ]
-  },
-  {
-    "id": "making-money",
-    "title": "Making Money",
-    "category": "Economy & Gear",
-    "topic": "Making Money",
-    "text": "Ways to earn money on the server. Money is shared across everything: what you earn here is the same balance you use for /bal, /pay, /shop and the faction bank.\n\nPage — What it covers\nShop — Selling items to the server with /shop, /sellall inventory and /sellgui\nSpawners — Stacked spawners and the mob drops they produce\nFarms — Crop and mob farms you can sell from\nMining — Ores and ingots to sell\nAuction House — Selling to other players with /ah\nNotes, Bottles & Credits — Bottling XP, making bank notes, and redeeming mcMMO credits\nAdditional Tools — Harvester Hoe, Chunk Loader, Sell Chest, and both Chunk Collectors",
-    "links": [
-      {
-        "type": "article",
-        "label": "Shop",
-        "id": "making-money-shop"
-      },
-      {
-        "type": "article",
-        "label": "Spawners",
-        "id": "making-money-spawners"
-      },
-      {
-        "type": "article",
-        "label": "Farms",
-        "id": "making-money-farms"
-      },
-      {
-        "type": "article",
-        "label": "Mining",
-        "id": "making-money-mining"
-      },
-      {
-        "type": "article",
-        "label": "Auction House",
-        "id": "making-money-auction-house"
-      },
-      {
-        "type": "article",
-        "label": "Notes, Bottles & Credits",
-        "id": "making-money-withdraw"
-      },
-      {
-        "type": "article",
-        "label": "Additional Tools",
-        "id": "making-money-additional-tools"
       }
     ]
   },
@@ -852,7 +694,7 @@
     "title": "Special Shop",
     "category": "Economy & Gear",
     "topic": "Special Shop",
-    "text": "/specialshop opens a menu of items you can buy with your own money: building tools, farm machines, spawners, enchantment scrolls and crate keys. It is a DeluxeMenus menu, not the /shop you sell to — the Shop pays you, the Special Shop charges you.\n\nCategories\n\nCategory — What's in it\nBasebuilding — GenBuckets, builder and tray tools, wands, infinite water\nFarming — Harvester hoe, auto crafter, sell chest, storage, chunk collectors, chunk loader\nSpawners — 15 mob spawners, from Pig up to Iron Golem\nEnchanting — Black, White and Transmog scrolls, and a name tag\nMiscellaneous — Sand wand and lightning wand\nCrate Keys — Five crate keys and the Envoy Flare\n\nHow buying works\n\n- Prices come out of your own balance, the same one as /bal and /pay. The faction bank is not used.\n- Click an item to buy it. If your inventory is full, the item drops at your feet.\n- Everything is bought as an item you then place or use. Nothing is applied to you automatically.\n- Most tools have a limited number of uses, which is shown on the item.\n- GenBuckets are the exception: you take them for free and the money is charged when you place one.\n\nMoney to spend here comes from Making Money.",
+    "text": "/specialshop opens a menu of items you can buy with your own money: building tools, farm machines, spawners, enchantment scrolls and crate keys. It is a DeluxeMenus menu, not the /shop you sell to — the Shop pays you, the Special Shop charges you.\n\nCategories\n\nCategory — What's in it\nBasebuilding — GenBuckets, builder and tray tools, wands, infinite water\nFarming — Harvester hoe, auto crafter, sell chest, storage, chunk collectors, chunk loader\nSpawners — 15 mob spawners, from Pig up to Iron Golem\nEnchanting — Black, White and Transmog scrolls, and a name tag\nMiscellaneous — Sand wand and lightning wand\nCrate Keys — Five crate keys and the Envoy Flare\n\nHow buying works\n\n- Prices come out of your own balance, the same one as /bal and /pay. The faction bank is not used.\n- Click an item to buy it. If your inventory is full, the item drops at your feet.\n- Everything is bought as an item you then place or use. Nothing is applied to you automatically.\n- Most tools have a limited number of uses, which is shown on the item.\n- GenBuckets are the exception: you take them for free and the money is charged when you place one.\n\nMoney to spend here comes from selling items in the Shop and the other ways to earn money.",
     "links": [
       {
         "type": "article",
@@ -861,43 +703,8 @@
       },
       {
         "type": "article",
-        "label": "Basebuilding",
-        "id": "special-shop-basebuilding"
-      },
-      {
-        "type": "article",
-        "label": "Farming",
-        "id": "special-shop-farming"
-      },
-      {
-        "type": "article",
-        "label": "Spawners",
-        "id": "special-shop-spawners"
-      },
-      {
-        "type": "article",
-        "label": "Enchanting",
-        "id": "special-shop-enchanting"
-      },
-      {
-        "type": "article",
-        "label": "Miscellaneous",
-        "id": "special-shop-miscellaneous"
-      },
-      {
-        "type": "article",
-        "label": "Crate Keys",
-        "id": "special-shop-crate-keys"
-      },
-      {
-        "type": "article",
         "label": "faction bank",
         "id": "factions-money"
-      },
-      {
-        "type": "article",
-        "label": "Making Money",
-        "id": "making-money"
       }
     ]
   },
@@ -962,7 +769,7 @@
     "title": "Special Shop: Enchanting",
     "category": "Economy & Gear",
     "topic": "Special Shop",
-    "text": "Scrolls that change items you already own. All prices are paid from your own balance, and each scroll is used up when you apply it.\n\nItem — Price — What it does\nTransmog Scroll — $100,000 — Sorts an enchanted item's lore and adds the enchantment count to the end of its name\nName Tag — $100,000 — Renames one weapon, tool or armour piece. Colour codes allowed.\nBlack Scroll — $250,000 — Removes a random custom enchantment from an item and turns it into a book\nWhite Scroll — $1,000,000 — Marks a weapon, tool or armour piece as PROTECTED so it survives one enchantment loss\n\nUsing them\n\nYou drag a scroll onto the item in your inventory. The scroll is consumed, the item is changed.\n\n- Black Scroll works on custom enchantments only — the ones from CrazyEnchantments that show in an item's lore. It does nothing to vanilla enchantments. You don't choose which one comes off; the scroll picks one at random and hands it back as a book you can sell or apply elsewhere.\n- White Scroll is insurance. Custom enchantments on this server can be destroyed when they fire; a white scroll means the item survives that once and the protection is spent. One scroll saves one item one time.\n- Transmog Scroll is cosmetic. It tidies lore order and appends the enchantment count to the name.\n- Name Tag renames one item and spends one tag per rename, colour codes included.\n\nEnchanting itself comes from CrazyEnchantments. The scrolls sold here don't add enchantments — they move, protect and tidy the ones you already have.",
+    "text": "Scrolls that change items you already own. All prices are paid from your own balance, and each scroll is used up when you apply it.\n\nItem — Price — What it does\nTransmog Scroll — $100,000 — Sorts an enchanted item's lore and adds the enchantment count to the end of its name\nName Tag — $100,000 — Renames one weapon, tool or armour piece. Colour codes allowed.\nBlack Scroll — $250,000 — Removes a random custom enchantment from an item and turns it into a book\nWhite Scroll — $1,000,000 — Marks a weapon, tool or armour piece as PROTECTED so it survives one enchantment loss\n\nUsing them\n\nYou drag a scroll onto the item in your inventory. The scroll is consumed, the item is changed.\n\n- Black Scroll works on custom enchantments only — the ones from CustomEnchantments that show in an item's lore. It does nothing to vanilla enchantments. You don't choose which one comes off; the scroll picks one at random and hands it back as a book you can sell or apply elsewhere.\n- White Scroll is insurance. Custom enchantments on this server can be destroyed when they fire; a white scroll means the item survives that once and the protection is spent. One scroll saves one item one time.\n- Transmog Scroll is cosmetic. It tidies lore order and appends the enchantment count to the name.\n- Name Tag renames one item and spends one tag per rename, colour codes included.\n\nEnchanting itself comes from CustomEnchantments. The scrolls sold here don't add enchantments — they move, protect and tidy the ones you already have.",
     "links": []
   },
   {
@@ -970,34 +777,8 @@
     "title": "Special Shop: Miscellaneous",
     "category": "Economy & Gear",
     "topic": "Special Shop",
-    "text": "The two odd items in the shop, both $50,000 and both from your own balance.\n\nItem — Price — What it does\nSand Wand — $50,000 — Breaks a pillar of sand. 500 uses.\nLightning Wand — $50,000 — Strikes lightning to charge creepers. 5 uses.\n\n- Sand Wand is for clearing sand columns quickly — sand that would otherwise fall on you as you dig it. It breaks the pillar instead of you mining it block by block.\n- Lightning Wand is a creeper tool: a charged creeper's explosion is what you need for mob heads, and this gives you five charged creepers per wand. Lure a creeper somewhere safe first.\n\nEverything else in the shop is in the other categories: Basebuilding, Farming, Spawners, Enchanting and Crate Keys.",
-    "links": [
-      {
-        "type": "article",
-        "label": "Basebuilding",
-        "id": "special-shop-basebuilding"
-      },
-      {
-        "type": "article",
-        "label": "Farming",
-        "id": "special-shop-farming"
-      },
-      {
-        "type": "article",
-        "label": "Spawners",
-        "id": "special-shop-spawners"
-      },
-      {
-        "type": "article",
-        "label": "Enchanting",
-        "id": "special-shop-enchanting"
-      },
-      {
-        "type": "article",
-        "label": "Crate Keys",
-        "id": "special-shop-crate-keys"
-      }
-    ]
+    "text": "The two odd items in the shop, both $50,000 and both from your own balance.\n\nItem — Price — What it does\nSand Wand — $50,000 — Breaks a pillar of sand. 500 uses.\nLightning Wand — $50,000 — Strikes lightning to charge creepers. 5 uses.\n\n- Sand Wand is for clearing sand columns quickly — sand that would otherwise fall on you as you dig it. It breaks the pillar instead of you mining it block by block.\n- Lightning Wand is a creeper tool: a charged creeper's explosion is what you need for mob heads, and this gives you five charged creepers per wand. Lure a creeper somewhere safe first.",
+    "links": []
   },
   {
     "id": "special-shop-crate-keys",
@@ -1024,61 +805,12 @@
     ]
   },
   {
-    "id": "gear",
-    "title": "Gear",
-    "category": "Economy & Gear",
-    "topic": "Gear",
-    "text": "Everything that makes your kit stronger beyond vanilla enchanting: custom enchantments, overcap scrolls and armour sets.\n\nPage — What it covers\nCrazy Enchantments — Custom enchantment books, how to apply them, and the Blacksmith and Tinkerer\nOvercap Scrolls — Taking a vanilla enchantment past its normal maximum\nGear Sets — The six four-piece armour sets and what each one does",
-    "links": [
-      {
-        "type": "article",
-        "label": "Crazy Enchantments",
-        "id": "gear-crazy-enchantments"
-      },
-      {
-        "type": "article",
-        "label": "Overcap Scrolls",
-        "id": "gear-overcap-scrolls"
-      },
-      {
-        "type": "article",
-        "label": "Gear Sets",
-        "id": "gear-sets"
-      }
-    ]
-  },
-  {
     "id": "gear-crazy-enchantments",
-    "title": "Crazy Enchantments",
+    "title": "Custom Enchantments",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "Crazy Enchantments adds 160 custom enchantments on top of vanilla enchanting, in five tiers. They go on gear as books, exactly like an enchanted book, and they can be removed, upgraded, protected and recycled.\n\nTiers\n\nTier — Enchantments — Book success — Book destroy — Book level\nSimple (Common) — 18 — 40-90% — 0-10% — I-II\nUnique — 28 — 35-70% — 10-25% — II-III\nElite — 42 — 25-50% — 15-35% — III-V\nUltimate — 38 — 1-20% — 15-90% — I-VIII\nLegendary — 34 — 1-15% — 20-95% — I-X\n\nEvery book is rolled when it is made: a success rate, a destroy rate and the level it will apply. Higher tiers are worth more but the rolls get harsher - a Legendary book can fail 80% of the time, and if it does there is up to a 95% chance your item is destroyed instead of just losing the book. Check both numbers with right-click before you use it.\n\nGetting books\n\n- Crates and envoys - Lost books drop from both. A lost book cleans off when you right-click it and turns into a real book of its tier.\n- Blacksmith - two books of the same enchantment and level can be fused into a higher level.\n\nApplying a book\n\nDrag the book onto the item and drop it. The book rolls its success rate:\n\n- Success - the enchantment is added to the item.\n- Failure - the book is used up, and the destroy rate decides whether the item survives.\n\nAn item holds 9 custom enchantments. /ce limit tells you how many the item in your hand has and how many are left.\n\nScrolls and dusts\n\nItem — What it does\nWhite Scroll — Marks an item PROTECTED. The next destroy rate that would break it is spent instead, and the item survives. One scroll, one save.\nBlack Scroll — Removes a random custom enchantment from the item. Vanilla enchantments are untouched.\nTransmog Scroll — Sorts the item's lore and adds its enchantment count to the end of the name.\nMagical Angel Dust — Raises a book's success rate by 2-30%.\nMagical Fixing Dust — Lowers a book's destroy rate by 2-10%.\nMystery Dust — Turns into a random dust when opened.\n\nScrolls and dusts come from crates and envoys, and the Black and White Scrolls can be bought in the Special Shop.\n\nCommands\n\n/ce also works as /crazyenchantments and /enchanter.\n\nCommand — What it does\n/ce help — Shows the command list\n/ce tinker — Opens the Tinkerer, which recycles enchanted items and books into XP bottles\n/ce blacksmith — Opens the Blacksmith, where books and items are combined\n/ce limit — Shows the enchantment limit for the item in your hand\n\nBlacksmith\n\nYou put in — You get — Cost\nTwo books of the same enchantment and level — One book of that enchantment, one level higher — 5 XP levels\nTwo enchanted items — One item carrying both sets of enchantments — 3 XP levels\n\nTinkerer\n\nDrop enchanted items or books into the Tinkerer and accept the trade to get Recycled XP bottles back. The bottles are worth the enchantments you gave up, so the Tinkerer is how you turn a bad book into experience instead of throwing it away. The item is consumed.\n\nGood to know\n\n- Every enchantment states where it works - main hand, one armour slot, or every worn piece - in its description. Copies of the same enchantment on one item do not stack unless the description says they do.\n- Custom enchantments and vanilla enchantments are separate. Black Scrolls, the enchant limit and the tier tables only concern the custom ones.",
+    "text": "Custom Enchantments adds custom enchantments on top of vanilla enchanting, in five tiers. They go on gear as books, exactly like an enchanted book, and they can be removed, upgraded, protected and recycled.\n\nTiers\n\n- Simple\n- Unique\n- Elite\n- Ultimate\n- Legendary\n\nEvery book is rolled when it is made: a success rate, a destroy rate and the level it will apply. Higher tiers are worth more but the rolls get harsher. Check both numbers with right-click before you use it.\n\nGetting books\n\n- Crates and envoys - Lost books drop from both. A lost book cleans off when you right-click it and turns into a real book of its tier.\n- Blacksmith - two books of the same enchantment and level can be fused into a higher level.\n\nApplying a book\n\nDrag the book onto the item and drop it. The book rolls its success rate:\n\n- Success - the enchantment is added to the item.\n- Failure - the book is used up, and the destroy rate decides whether the item survives.\n\nAn item holds 9 custom enchantments. /ce limit tells you how many the item in your hand has and how many are left.\n\nScrolls and dusts\n\nItem — What it does\nWhite Scroll — Marks an item PROTECTED. The next destroy rate that would break it is spent instead, and the item survives. One scroll, one save.\nBlack Scroll — Removes a random custom enchantment from the item. Vanilla enchantments are untouched.\nTransmog Scroll — Sorts the item's lore and adds its enchantment count to the end of the name.\nMagical Angel Dust — Raises a book's success rate by 1-10%.\nMagical Fixing Dust — Lowers a book's destroy rate by 1-10%.\nMystery Dust — Right-click to open it. 25% of the time it fails and gives only useless Failed Dust. Otherwise it gives Magical Angel Dust or Magical Fixing Dust of the same tier.\n\nScrolls and dusts come from crates and envoys, and the Black and White Scrolls can be bought in the Special Shop.\n\nCommands\n\nCommand — What it does\n/enchanter — Opens the Enchanter menu\n/tinkerer — Opens the Tinkerer, which recycles enchanted items and books into XP bottles\n/blacksmith — Opens the Blacksmith, where books and items are combined\n/ce info [enchantment] — Opens the enchantment info menu, or shows the info for the enchantment you name\n/ce limit — Shows the enchantment limit for the item in your hand\n/ce help — Shows the command list\n\nBlacksmith\n\nYou put in — You get — Cost\nTwo books of the same enchantment and level — One book of that enchantment, one level higher — 5 XP levels\nTwo enchanted items — One item carrying both sets of enchantments — 3 XP levels\n\nTinkerer\n\nDrop enchanted items into the Tinkerer and accept the trade to get Recycled XP bottles back, worth the enchantments you gave up. Trade in an enchantment book to get one Mystery Dust of that book's tier. Whatever you trade in is consumed.\n\nOpen the Mystery Dust to find out what it holds: a 25% chance it fails and gives only useless Failed Dust, otherwise Magical Angel Dust (raises the success rate) or Magical Fixing Dust (lowers the destroy rate) of the same tier, with a 1-10% roll.\n\nGood to know\n\n- Every enchantment states where it works - main hand, one armour slot, or every worn piece - in its description. Copies of the same enchantment on one item do not stack unless the description says they do.\n- Custom enchantments and vanilla enchantments are separate. Black Scrolls, the enchant limit and the tier pages only concern the custom ones.",
     "links": [
-      {
-        "type": "article",
-        "label": "Simple (Common)",
-        "id": "gear-enchantments-simple"
-      },
-      {
-        "type": "article",
-        "label": "Unique",
-        "id": "gear-enchantments-unique"
-      },
-      {
-        "type": "article",
-        "label": "Elite",
-        "id": "gear-enchantments-elite"
-      },
-      {
-        "type": "article",
-        "label": "Ultimate",
-        "id": "gear-enchantments-ultimate"
-      },
-      {
-        "type": "article",
-        "label": "Legendary",
-        "id": "gear-enchantments-legendary"
-      },
       {
         "type": "article",
         "label": "Special Shop",
@@ -1088,14 +820,14 @@
   },
   {
     "id": "gear-enchantments-simple",
-    "title": "Simple (Common) Enchantments",
+    "title": "Simple Enchantments",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "The Simple (Common) tier: 18 enchantments.\n\nEnchantment — Max level — Item — What it does\nAquatic — 1 — Helmets — Gives you water breathing when you put it on.\nAuto Smelt — 5 — Pickaxes — Mining ore can turn raw metal drops into ingots and grant extra drops. Higher levels can give more items.\nConfusion — 3 — Axes — Hits have a chance to give your enemy Nausea for 9 seconds plus 1 second per level by default.\nDecapitation — 5 — Axes — Kills credited to you can drop a player or eligible mob head while this axe is held.\nExperience — 3 — Pickaxes — Blocks that drop XP can give extra XP. Higher levels give more bonus XP.\nGlowing — 1 — Helmets — Night Vision while worn.\nHarvester — 1 — Hoe — Currently does not harvest nearby crops.\nHaste — 3 — Tools — Click with this tool in your main hand for 5 seconds of Haste. Higher levels grant stronger Haste.\nHeadless — 5 — Swords — Kills credited to you can drop a player or eligible mob head while this sword is held.\nHealing — 3 — Bows — Arrow hits restore health to allies. Higher levels heal more; the arrow can still deal damage.\nInsomnia — 1 — Sword — Hits have a chance to give an enemy player Slowness II, Mining Fatigue II and Nausea for 3 seconds.\nLightning — 1 — Bows — Arrow impacts can call down lightning that damages nearby enemies, but not the enemy hit directly by the arrow.\nObliterate — 3 — Swords — Hits can launch your target up and in the direction you face, unless Shackle prevents the knockback.\nOxygenate — 1 — Tools — Click with this tool in your main hand for 5 seconds of Water Breathing.\nPlanter — 1 — Hoe — Right-click farmland or soul sand to plant, or plant while tilling. Uses the off-hand first, then hotbar left to right.\nRecover — 1 — Armor — When a player kills you in a combat area, the killer gains Absorption III for 8s and Regeneration II for 5s. (One piece is enough; copies do not add)\nThundering Blow — 3 — Sword — On a proc, a visual lightning effect strikes your target and the hit deals 1 HP more damage per level by default.\nTiller — 1 — Hoe — Right-click soil to till eligible dirt and grass in a 3x3 area.\n\nSee Crazy Enchantments for how to get books, apply them and change success rates.",
+    "text": "The Simple tier: 33 enchantments. Some enchantments can also appear in books from other tiers.\n\nEnchantment — Max level — Item — What it does\nAquatic — 1 — Helmets — Gives you water breathing when you put it on. Stacking: One eligible armor slot; copies do not stack.\nAuto Smelt — 5 — Pickaxes — Mining ore can turn raw metal drops into ingots and grant extra drops. Higher levels can give more items. Stacking: Main hand only; copies do not stack.\nBee Keeper — 2 — Armor — A direct melee hit you land, or take from any attacker, can summon 1 bee per level for 60s. 2m cooldown for this enchant. Stacking: Each piece can summon its own allies on the same hit.\nBlizzard — 1 — Armor — When you or a nearby enemy player crosses a block edge, that enemy gets Slow I for 5s by default. Range: 3 blocks per axis by default. Stacking: Pieces share one aura cooldown; one trigger at a time.\nCactus — 3 — Armor — A direct enemy hit can deal 1 HP per level back to the attacker. Stacking: Each piece can trigger its own retaliation.\nConfusion — 3 — Axes — Hits have a chance to give your enemy Nausea for 9 seconds plus 1 second per level by default. Stacking: Main hand only; copies do not stack.\nDecapitation — 5 — Axes — Kills credited to you can drop a player or eligible mob head while this axe is held. Stacking: Main hand only; copies do not stack.\nExperience — 3 — Pickaxes — Blocks that drop XP can give extra XP. Higher levels give more bonus XP. Stacking: Main hand only; copies do not stack.\nExplosive — 5 — Bows — Arrow impacts can explode and damage nearby enemies. Higher levels deal more blast damage. Stacking: Fired bow only; these three can add to the same blast.\nFamished — 3 — Swords — Hits have a chance to give your enemy Hunger II for 10 seconds by default. Stacking: Main hand only; copies do not stack.\nGlowing — 1 — Helmets — Night Vision while worn. Stacking: One eligible armor slot; copies do not stack.\nHarvester — 1 — Hoes — Currently does not harvest nearby crops. Stacking: Main hand only; copies do not stack.\nHaste — 3 — Axes, Pickaxes, and Shovels — Click with this tool in your main hand for 5 seconds of Haste. Higher levels grant stronger Haste. Stacking: Main hand only; copies do not stack.\nHeadless — 5 — Swords — Kills credited to you can drop a player or eligible mob head while this sword is held. Stacking: Main hand only; copies do not stack.\nHealing — 3 — Bows — Arrow hits restore health to allies. Higher levels heal more; the arrow can still deal damage. Stacking: Fired bow only; copies do not stack.\nInfernal — 3 — Bows — Arrow impacts can damage and ignite nearby enemies. Higher levels make them burn longer. Stacking: Fired bow only; these three can add to the same blast.\nInfestation — 2 — Armor — A direct melee hit you land, or take from any attacker, can summon 3 endermites and 3 silverfish per level for 60s. 2m cooldown for this enchant. Stacking: Each piece can summon its own allies on the same hit.\nInsomnia — 1 — Swords — Hits have a chance to give an enemy player Slowness II, Mining Fatigue II and Nausea for 3 seconds. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack.\nIntimidate — 2 — Armor — When you or a nearby enemy player crosses a block edge, the enemy gets Weakness I (stronger with level) for 3s by default. Stacking: Pieces share one aura cooldown; one trigger at a time.\nLightning — 1 — Bows — Arrow impacts can call down lightning that damages nearby enemies, but not the enemy hit directly by the arrow. Stacking: Fired bow only; copies do not stack.\nMolten — 5 — Armor — A direct enemy hit can ignite the attacker for 2 seconds per level. Stacking: The latest proc sets burn time; burns do not add.\nNursery — 5 — Armor — Crossing into another block horizontally can heal you. Default: 1 HP, at most once per second. Stacking: Pieces share one cooldown; only one proc at a time.\nNutrition — 3 — Swords — Hits can raise your saturation. They do not add hunger points. Stacking: Main hand only; copies do not stack.\nObliterate — 3 — Swords — Hits can launch your target up and in the direction you face, unless Shackle prevents the knockback. Stacking: Main hand only; copies do not stack.\nOxygenate — 1 — Axes, Pickaxes, and Shovels — Click with this tool in your main hand for 5 seconds of Water Breathing. Stacking: Main hand only; copies do not stack.\nPlanter — 1 — Hoes — Right-click farmland or soul sand to plant, or plant while tilling. Uses the off-hand first, then hotbar left to right. Stacking: Main hand only; copies do not stack.\nRadiant — 3 — Armor — When you or a nearby enemy player crosses a block edge, the enemy ignites for 5s by default. Stacking: Pieces share one aura cooldown; one trigger at a time.\nRecover — 1 — Armor — When a player kills you in a combat area, the killer gains Absorption III for 8s and Regeneration II for 5s. Stacking: One piece is enough; copies do not add.\nSelf Destruct — 5 — Armor — When a player kills you in a combat area, your death blast damages and knocks back enemies and destroys unprotected drops. Stacking: Each worn piece triggers a separate blast.\nThundering Blow — 3 — Swords — On a proc, a visual lightning effect strikes your target and the hit deals 1 HP more damage per level by default. Stacking: Main hand only; copies do not stack.\nTiller — 1 — Hoes — Right-click soil to till eligible dirt and grass in a 3x3 area. Stacking: Main hand only; copies do not stack.\nTree Feller — 5 — Axes — Breaking a log can fell logs linked by logs or leaves. Higher levels cut more: up to 5 extra logs per level + 1 by default, within a limited reach. Stacking: Main hand only; copies do not stack.\nUnfocus — 5 — Bows — Arrow hits can weaken the target's bow and crossbow damage. Higher levels weaken it more and last longer. Stacking: Fired bow only; repeat hits extend the effect, not add copies.\n\nSee Custom Enchantments for how to get books, apply them and change success rates.",
     "links": [
       {
         "type": "article",
-        "label": "Crazy Enchantments",
+        "label": "Custom Enchantments",
         "id": "gear-crazy-enchantments"
       }
     ]
@@ -1105,11 +837,11 @@
     "title": "Unique Enchantments",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "The Unique tier: 28 enchantments.\n\nEnchantment — Max level — Item — What it does\nBee Keeper — 2 — Armor — A direct melee hit you land, or take from any attacker, can summon 1 bee per level for 60s. 2m cooldown for this enchant. (Each piece can summon its own allies on the same hit)\nBerserk — 3 — Axes — Hits have a chance to grant you Strength and Mining Fatigue at the same level, I-III, for 5s plus 1s per level.\nCharge — 5 — Sword — Killing a player grants you and nearby allies Speed II for 10 seconds. The range grows with the level.\nCommander — 5 — Helmets — Moving can give you and nearby allies Haste II for 3s. Range: 4 blocks plus level, at most once per second.\nCurse — 5 — Chestplate — At low health, fills in missing Strength I, Slowness I and Resistance I; II at V. Briefly lingers after recovery, then re-arms.\nDeep Wounds — 3 — Axes — While this axe is in your main hand, your Bleed chance is multiplied by 1.25 (1.5, 1.75) by level.\nEnder Shift — 3 — Helmets, Boots — At low health you gain max hearts and Speed. The highest worn level counts and it ends once you recover. (Highest level across helmet and boots; no added boost)\nExplosive — 5 — Bow — Arrow impacts can explode and damage nearby enemies. Higher levels deal more blast damage. (Fired bow only; these three can add to the same blast)\nFeatherweight — 3 — Swords — Your hits can grant you Haste for 5 seconds. Higher levels grant stronger Haste.\nHell Forged — 4 — Armor, Weapons, Tools, Fishing Rods, and Shears — Moving can repair an enchanted held or worn item, 1 durability per level, at most once per second. (Held and worn items share one repair cooldown)\nInfestation — 2 — Armor — A direct melee hit you land, or take from any attacker, can summon 3 endermites and 3 silverfish per level for 60s. 2m cooldown for this enchant. (Each piece can summon its own allies on the same hit)\nIntimidate — 2 — Armor — When you or a nearby enemy player crosses a block edge, the enemy gets Weakness I (stronger with level) for 3s by default. (Pieces share one aura cooldown; one trigger at a time)\nLifebloom — 5 — Leggings — On death, can fully heal allies within 8 blocks.\nMolten — 5 — Armor — A direct enemy hit can ignite the attacker for 2 seconds per level. (The latest proc sets burn time; burns do not add)\nNutrition — 3 — Swords — Hits can raise your saturation. They do not add hunger points.\nObsidian Destroyer — 5 — Pickaxe — Has a chance to instantly break plain obsidian.\nPlague Carrier — 8 — Leggings — At low health, poisons unpoisoned enemies around you and may summon creepers that blast enemies after a delay. More at higher levels; re-arms after recovery or timeout.\nRadiant — 3 — Armor — When you or a nearby enemy player crosses a block edge, the enemy ignites for 5s by default. (Pieces share one aura cooldown; one trigger at a time)\nRagdoll — 4 — Armor — A landed enemy melee hit pushes you away from the attacker. The highest worn level pushes harder. Not arrows or hazards. (Highest worn level counts; copies do not add)\nRavenous — 5 — Axes — Your hits while not full restore 2 hunger per level, up to a full bar. It never lowers your hunger.\nRevenge — 1 — Sword — When an ally dies near you while you hold this, you gain Speed II, Regeneration I and Haste II for 5 seconds. Radius: 10 blocks.\nSelf Destruct — 5 — Armor — When a player kills you in a combat area, your death blast damages and knocks back enemies and destroys unprotected drops. (Each worn piece triggers a separate blast)\nSkill Swipe — 5 — Swords — Hits on players can steal up to 4 XP points plus 1 per enchantment level, limited by the target's XP.\nSkilling — 10 — All Tools, never swords — Gain +3% mcMMO gathering XP per level by default while held, up to +30%. Covers Mining, Woodcutting, Herbalism, Excavation and Fishing. Requires mcMMO. (Higher level between hands; copies do not add)\nTelepathy — 1 — Tools — Block drops go straight to your inventory. Anything that does not fit drops at your feet.\nTraining — 10 — Weapons — Gain +3% mcMMO combat XP per level by default while held, up to +30%. Covers Swords, Axes, Archery, Unarmed and Taming. Requires mcMMO. (Higher level between hands; copies do not add)\nTree Feller — 5 — Axes — Breaking a log can fell logs linked by logs or leaves. Higher levels cut more: up to 5 extra logs per level + 1 by default, within a limited reach.\nVirus — 4 — Bow — Arrow hits can extend active Poison and Wither and remove Regeneration. At least one timed debuff must be active. Higher levels add more time.\n\nSee Crazy Enchantments for how to get books, apply them and change success rates.",
+    "text": "The Unique tier: 35 enchantments. Some enchantments can also appear in books from other tiers.\n\nEnchantment — Max level — Item — What it does\nAcid Rain — 3 — Armor — When you or a nearby enemy player crosses a block edge, a chance to poison them (Poison II for 4s by default). Stacking: Pieces share one aura cooldown; one trigger at a time.\nBerserk — 3 — Axes — Hits have a chance to grant you Strength and Mining Fatigue at the same level, I-III, for 5s plus 1s per level. Stacking: Main hand only; copies do not stack.\nCharge — 5 — Swords — Killing a player grants you and nearby allies Speed II for 10 seconds. The range grows with the level. Stacking: Main hand only; copies do not stack.\nCommander — 5 — Helmets — Moving can give you and nearby allies Haste II for 3s. Range: 4 blocks plus level, at most once per second. Stacking: One eligible armor slot; copies do not stack.\nCreeper Armor — 3 — Armor — Explosion protection stacks across pieces (default 33%/67%/100% at I-III). A level III piece blocks blast knockback and can heal 1 HP per 3s when an explosion hits you. Stacking: Blast reduction adds up; highest level sets the other effects.\nCurse — 5 — Chestplates — At low health, fills in missing Strength I, Slowness I and Resistance I; II at V. Briefly lingers after recovery, then re-arms. Stacking: One eligible armor slot; copies do not stack.\nDeep Wounds — 3 — Axes — While this axe is in your main hand, your Bleed chance is multiplied by 1.25 (1.5, 1.75) by level. Stacking: Needs Bleed on the same weapon; copies do not stack.\nEnder Shift — 3 — Helmets, Boots — At low health you gain max hearts and Speed. The highest worn level counts and it ends once you recover. Stacking: Highest level across helmet and boots; no added boost.\nFarcast — 5 — Bows — With this bow in your main hand, melee hits can push attackers away. Triggers more often at low health. Default: 40% health or less, 3s cooldown. Stacking: Main hand only; copies do not stack.\nFeatherweight — 3 — Swords — Your hits can grant you Haste for 5 seconds. Higher levels grant stronger Haste. Stacking: Main hand only; copies do not stack.\nFrozen — 2 — Armor — A direct enemy hit can give the attacker Slowness III, or IV at level II, for 3 seconds. Cooldown: 6 seconds. Stacking: Worn pieces share one cooldown.\nGreatsword — 5 — Swords — Deals 4% more melee damage per level to enemies holding a bow or crossbow by default. Stacking: Main hand only; copies do not stack.\nHeavy — 5 — Armor — Reduces incoming arrow damage by 2% per level on every worn piece. Stacking: Applicable pieces add up to the shared damage reduction cap.\nHell Forged — 4 — Armor, Swords, Bows, Axes, Pickaxes, and Shovels — Moving can repair an enchanted held or worn item, 1 durability per level, at most once per second. Stacking: Held and worn items share one repair cooldown.\nLifebloom — 5 — Leggings — On death, can fully heal allies within 8 blocks. Stacking: One eligible armor slot; copies do not stack.\nObsidian Destroyer — 5 — Pickaxes — Has a chance to instantly break plain obsidian. Stacking: Main hand only; copies do not stack.\nPacify — 4 — Bows — Arrow hits can stop enemy players from building Rage. Higher levels keep them from building it longer. Stacking: Fired bow only; repeat hits extend the effect, not add copies.\nPlague Carrier — 8 — Leggings — At low health, poisons unpoisoned enemies around you and may summon creepers that blast enemies after a delay. More at higher levels; re-arms after recovery or timeout. Stacking: One eligible armor slot; copies do not stack.\nPoisoned — 4 — Armor — A direct enemy hit can poison the attacker for 3 seconds. Poison II at I, stronger with level. Stacking: Each piece can roll; the same debuff does not add up.\nPull — 3 — Bows — Arrow hits can pull enemies toward you. Stacking: Fired bow only; copies do not stack.\nRagdoll — 4 — Armor — A landed enemy melee hit pushes you away from the attacker. The highest worn level pushes harder. Not arrows or hazards. Stacking: Highest worn level counts; copies do not add.\nRavenous — 5 — Axes — Your hits while not full restore 2 hunger per level, up to a full bar. It never lowers your hunger. Stacking: Main hand only; copies do not stack.\nRevenge — 1 — Swords — When an ally dies near you while you hold this, you gain Speed II, Regeneration I and Haste II for 5 seconds. Radius: 10 blocks. Stacking: Main hand only; copies do not stack.\nSand Storm — 1 — Armor — When you or a nearby enemy player crosses a block edge, a chance to blind them for 10s by default. Stacking: Pieces share one aura cooldown; one trigger at a time.\nSkill Swipe — 5 — Swords — Hits on players can steal up to 4 XP points plus 1 per enchantment level, limited by the target's XP. Stacking: Main hand only; copies do not stack.\nSkilling — 10 — Axes, Pickaxes, and Shovels — Gain +3% mcMMO gathering XP per level by default while held, up to +30%. Covers Mining, Woodcutting, Herbalism, Excavation and Fishing. Requires mcMMO. Stacking: Higher level between hands; copies do not add.\nSmoke Bomb — 3 — Armor — A direct enemy hit can give the attacker Blindness I and Slowness II for 3 seconds. Cooldown: 6 seconds. Stacking: Worn pieces share one cooldown.\nStripper — 3 — Axes — Right-click a log to strip up to 4 connected logs, +2 per level. Costs 1 durability by default. Stacking: Main hand only; copies do not stack.\nTamer — 5 — Armor — A direct melee hit you land, or take from any attacker, can summon 1 wolf per level for 60s. 2m cooldown for this enchant. Stacking: Each piece can summon its own allies on the same hit.\nTelepathy — 1 — Axes, Pickaxes, and Shovels — Block drops go straight to your inventory. Anything that does not fit drops at your feet. Stacking: Main hand only; copies do not stack.\nTeleportation — 5 — Bows — An arrow hit on a nearby ally can teleport you to a safe spot beside them. Default: 30-block range, 10s cooldown. Stacking: Fired bow only; copies do not stack.\nTraining — 10 — Swords, Axes and Bows — Gain +3% mcMMO combat XP per level by default while held, up to +30%. Covers Swords, Axes, Archery, Unarmed and Taming. Requires mcMMO. Stacking: Higher level between hands; copies do not add.\nVampire — 3 — Swords — A strike has a chance to heal you 1 HP per level after 3 seconds. By default, only one heal can be pending. Stacking: Main hand only; copies do not stack.\nVirus — 4 — Bows — Arrow hits can extend active Poison and Wither and remove Regeneration. At least one timed debuff must be active. Higher levels add more time. Stacking: Fired bow only; copies do not stack.\nVoodoo — 3 — Armor — A direct enemy hit can give the attacker Weakness for 5 seconds. Weakness II at I, stronger with level. Stacking: Each piece can roll; the same debuff does not add up.\n\nSee Custom Enchantments for how to get books, apply them and change success rates.",
     "links": [
       {
         "type": "article",
-        "label": "Crazy Enchantments",
+        "label": "Custom Enchantments",
         "id": "gear-crazy-enchantments"
       }
     ]
@@ -1119,11 +851,11 @@
     "title": "Elite Enchantments",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "The Elite tier: 42 enchantments.\n\nEnchantment — Max level — Item — What it does\nAcid Rain — 3 — Armor — When you or a nearby enemy player crosses a block edge, a chance to poison them (Poison II for 4s by default). (Pieces share one aura cooldown; one trigger at a time)\nAnti Gravity — 3 — Boots — Grants Jump Boost III, IV, or V while worn, depending on rank. (Boots only; the strongest worn Jump Boost wins)\nBattle Cry — 5 — Axe — Hits can fling nearby non-allied entities away from you, with a small upward push.\nBlind — 2 — Swords — Hits have a chance to blind your enemy for 3 seconds.\nBlizzard — 1 — Armor — When you or a nearby enemy player crosses a block edge, that enemy gets Slow I for 5s by default. Range: 3 blocks per axis by default. (Pieces share one aura cooldown; one trigger at a time)\nCactus — 3 — Armor — A direct enemy hit can deal 1 HP per level back to the attacker. (Each piece can trigger its own retaliation)\nCursed — 3 — Axes — Hits have a chance to give your enemy Mining Fatigue II for 9 seconds plus 1 second per level by default.\nCyborg — 1 — Armor — Worn: Speed, Strength and Jump Boost. (One piece is enough; copies do not add)\nDemon Forged — 4 — Swords, Axes — Hits on players can wear durability from one random armor piece that can take damage.\nExecute — 7 — Swords — Deals 3% more damage per level to an enemy at or below 30% health.\nFamished — 3 — Sword — Hits have a chance to give your enemy Hunger II for 10 seconds by default.\nFarcast — 5 — Bow — With this bow in your main hand, melee hits can push attackers away. Triggers more often at low health. Default: 40% health or less, 3s cooldown.\nFrozen — 2 — Armor — A direct enemy hit can give the attacker Slowness III, or IV at level II, for 3 seconds. (Each piece can roll; the same debuff does not add up)\nGreatsword — 5 — Sword — Deals 4% more melee damage per level to enemies holding a bow or crossbow by default.\nGreen Thumb — 3 — Hoe — Right-clicking a young crop can wear down the hoe without growing the crop.\nHardened — 3 — Armor — Each durability point this piece would lose is skipped with 10% chance per level, rolled separately for each point. (Each piece protects only itself)\nInfernal — 3 — Bow — Arrow impacts can damage and ignite nearby enemies. Higher levels make them burn longer. (Fired bow only; these three can add to the same blast)\nNursery — 5 — Armor — Crossing into another block horizontally can heal you. Default: 1 HP, at most once per second. (Pieces share one cooldown; only one proc at a time)\nParalyze — 3 — Swords — Hits can flash lightning and give your target Slowness III and Mining Fatigue III for 3 seconds, and damage enemies near you.\nPoison — 3 — Swords — Hits have a chance to poison your enemy with Poison II-IV for 5 seconds.\nPoisoned — 4 — Armor — A direct enemy hit can poison the attacker for 3 seconds. Poison II at I, stronger with level. (Each piece can roll; the same debuff does not add up)\nPull — 3 — Bows — Arrow hits can pull enemies toward you.\nPummel — 3 — Axes — On a proc, slows your target and up to 31 other enemies within 3 blocks with Slowness II for 3-5 seconds by level.\nReforged — 10 — Weapons and Tools — Has a chance to prevent durability loss on the held weapon or tool. (Only the item losing durability counts)\nRocket Escape — 3 — Boots — A direct hit at low health launches you up before damage. Higher levels launch higher, cool down faster and resist falls.\nSand Storm — 1 — Armor — When you or a nearby enemy player crosses a block edge, a chance to blind them for 10s by default. (Pieces share one aura cooldown; one trigger at a time)\nShackle — 3 — Weapons — Hits have a chance not to knock back mobs spawned by spawners. Supported ranged hits count too. (Only the attacking weapon counts)\nShockwave — 3 — Armor — A direct enemy hit can fling the attacker up and in the direction you face. (Each piece can roll; pushes do not add together)\nSmoke Bomb — 3 — Armor — A direct enemy hit can give the attacker Blindness I and Slowness II for 3 seconds. (Each piece can roll; the same debuff does not add up)\nSnare — 1 — Bows — Arrow hits can inflict Slowness II for 5 seconds.\nSpirit Link — 5 — Chestplate — Enemy hits can heal allies within 6 blocks for 1 HP plus 0.25 HP per level after I. Does not heal you. Cooldown: 2 seconds.\nSprings — 5 — Boots — Jump Boost equal to the level while worn. (Boots only; the strongest worn Jump Boost wins)\nSticky Shot — 3 — Bow — Arrow impacts can leave a cobweb for 5 seconds. Hitting an entity can leave a 3x3 patch instead.\nStormcaller — 5 — Armor — A direct enemy hit can call lightning on the attacker and damage enemies near you. (Each piece can trigger its own retaliation)\nTamer — 5 — Armor — A direct melee hit you land, or take from any attacker, can summon 1 wolf per level for 60s. 2m cooldown for this enchant. (Each piece can summon its own allies on the same hit)\nTeleportation — 5 — Bow — An arrow hit on a nearby ally can teleport you to a safe spot beside them. Default: 30-block range, 10s cooldown.\nTrap — 2 — Swords — Hits have a chance to give your enemy Slowness III for 3 seconds.\nUndead Ruse — 3 — Armor — A direct melee hit you land, or take from any attacker, can summon 2 zombies per level for 60s. 2m cooldown for this enchant. (Each piece can summon its own allies on the same hit)\nVampire — 3 — Swords — A strike has a chance to heal you 1 HP per level after 3 seconds. By default, only one heal can be pending.\nVenom — 5 — Bows — Arrow hits can briefly poison enemies. Higher levels apply stronger Poison.\nVoodoo — 3 — Armor — A direct enemy hit can give the attacker Weakness for 5 seconds. Weakness II at I, stronger with level. (Each piece can roll; the same debuff does not add up)\nWither — 5 — Armor — A direct enemy hit can give the attacker Wither III for 2 seconds by default. (Each piece can roll; the same debuff does not add up)\n\nSee Crazy Enchantments for how to get books, apply them and change success rates.",
+    "text": "The Elite tier: 36 enchantments. Some enchantments can also appear in books from other tiers.\n\nEnchantment — Max level — Item — What it does\nAnti Gravity — 3 — Boots — Grants Jump Boost III, IV, or V while worn, depending on rank. Stacking: Boots only; the strongest worn Jump Boost wins.\nArrow Break — 6 — Axes — While held in your main hand, has a chance to break an arrow that hits you: no damage, arrow removed. Stacking: Main hand only; copies do not stack.\nBattle Cry — 5 — Axes — Hits can fling nearby non-allied entities away from you, with a small upward push. Stacking: Main hand only; copies do not stack.\nBlind — 2 — Swords — Hits have a chance to blind your enemy for 3 seconds. Stacking: Main hand only; copies do not stack.\nBulwark — 3 — Chestplates — The first hit after a 9 second cooldown is 30% absorbed. Higher levels absorb more. Stacking: Chestplate only; copies do not stack.\nClarity — 3 — Armor — Blocks Blindness at or below the highest worn Clarity level. Stacking: Highest worn level counts; copies do not add.\nCursed — 3 — Axes — Hits have a chance to give your enemy Mining Fatigue II for 9 seconds plus 1 second per level by default. Stacking: Main hand only; copies do not stack.\nCyborg — 1 — Armor — Worn: Speed, Strength and Jump Boost. Stacking: One piece is enough; copies do not add.\nDemon Forged — 4 — Axes — Landed axe hits on players can inflict an armor vulnerability debuff that scales with damage, increasing durability wear. Stacking: Main hand only; copies do not stack.\nEnrage — 3 — Swords — The more health you are missing, the harder you hit: up to 10% more damage per level, and 5% per level at half health, by default. Stacking: Main hand only; copies do not stack.\nExecute — 7 — Swords — Deals 3% more damage per level to an enemy at or below 30% health. Stacking: Main hand only; copies do not stack.\nGreen Thumb — 3 — Hoes — Right-clicking a young crop can wear down the hoe without growing the crop. Stacking: Main hand only; copies do not stack.\nHardened — 3 — Armor — Each durability point this piece would lose is skipped with 10% chance per level, rolled separately for each point. Stacking: Each piece protects only itself.\nHellfire — 5 — Bows — Arrow impacts blast nearby enemies and set the direct target on fire. Higher levels deal more blast damage. Up to 5 blasts per second per shooter. Stacking: Fired bow only; these three can add to the same blast.\nMagnet — 1 — Axes, Pickaxes, and Shovels — While this tool is in your main hand, nearby dropped items and XP orbs are pulled toward you once per second. Stacking: Main hand only; copies do not stack.\nNinja — 2 — Armor — Speed by level and +2 max hearts per level while worn. Stacking: Strongest worn Health Boost wins; extra hearts do not add.\nObsidianshield — 1 — Armor — Gives fire resistance when you put it on. Stacking: One piece is enough; copies do not add.\nParalyze — 3 — Swords — Hits can flash lightning and give your target Slowness III and Mining Fatigue III for 3 seconds, and damage enemies near you. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack.\nPoison — 3 — Swords — Hits have a chance to poison your enemy with Poison II-IV for 5 seconds. Stacking: Main hand only; copies do not stack.\nPoison Shot — 3 — Bows — Arrow hits can inflict Poison I-III for 5 seconds. Stacking: Fired bow only; copies do not stack.\nPummel — 3 — Axes — On a proc, slows your target and up to 31 other enemies within 3 blocks with Slowness II for 3-5 seconds by level. Cooldown: twice the Slowness duration. Stacking: Main hand only; copies do not stack.\nReforged — 10 — Swords, Bows, Axes, Pickaxes, and Shovels — Has a chance to prevent durability loss on the held weapon or tool. Stacking: Only the item losing durability counts.\nRocket Escape — 3 — Boots — A direct hit at low health launches you up before damage. Higher levels launch higher, cool down faster and resist falls. Stacking: One eligible armor slot; copies do not stack.\nShackle — 3 — Swords — Hits have a chance not to knock back mobs spawned by spawners. Stacking: Only the attacking weapon counts.\nShockwave — 3 — Armor — A direct enemy hit can fling the attacker up and in the direction you face. Stacking: Each piece can roll; pushes do not add together.\nSnare — 1 — Bows — Arrow hits can inflict Slowness II for 5 seconds. Cooldown: 10 seconds. Stacking: Fired bow only; copies do not stack.\nSpirit Link — 5 — Chestplates — Enemy hits can heal allies within 6 blocks for 1 HP plus 0.25 HP per level after I. Does not heal you. Cooldown: 2 seconds. Stacking: One eligible armor slot; copies do not stack.\nSpirits — 10 — Armor — Damage from living enemies can summon healing blazes. Nearby allies and you heal near each. More at IV, VII and X. Default: 1 HP every 2s, 30s cooldown. Stacking: Pieces improve the odds of one proc; highest level sets the effect.\nSprings — 5 — Boots — Jump Boost equal to the level while worn. Stacking: Boots only; the strongest worn Jump Boost wins.\nSticky Shot — 3 — Bows — Block impacts can leave a cobweb for 5 seconds by default. A damaging enemy hit can leave a 3x3 patch instead. Cooldown: twice the web duration. Stacking: Fired bow only; copies do not stack.\nStormcaller — 5 — Armor — A direct enemy hit can call lightning on the attacker and damage enemies near you. Stacking: Each piece can trigger its own retaliation.\nStraight Shot — 1 — Bows — Arrows fly without gravity and are removed after 10 seconds in flight. Stacking: Fired bow only; copies do not stack.\nTrap — 2 — Swords — Hits have a chance to give your enemy Slowness III for 3 seconds. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack.\nUndead Ruse — 3 — Armor — A direct melee hit you land, or take from any attacker, can summon 2 zombies per level for 60s. 2m cooldown for this enchant. Stacking: Each piece can summon its own allies on the same hit.\nWade — 3 — Boots — Move more freely in water and over rough ground while worn. Higher levels add more. Stacking: Boots only; copies do not stack.\nWither — 5 — Armor — A direct enemy hit can give the attacker Wither III for 2 seconds by default. Stacking: Each piece can roll; the same debuff does not add up.\n\nSee Custom Enchantments for how to get books, apply them and change success rates.",
     "links": [
       {
         "type": "article",
-        "label": "Crazy Enchantments",
+        "label": "Custom Enchantments",
         "id": "gear-crazy-enchantments"
       }
     ]
@@ -1133,11 +865,11 @@
     "title": "Ultimate Enchantments",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "The Ultimate tier: 38 enchantments.\n\nEnchantment — Max level — Item — What it does\nAngelic — 5 — Armor — Enemy hits can heal you for 0.5 HP per second for 5 seconds. Cannot refresh while already healing. (Pieces improve the odds of one proc; highest level sets the effect)\nArrow Break — 6 — Axes — While held in your main hand, has a chance to break an arrow that hits you: no damage, arrow removed.\nArrow Deflect — 4 — Armor — After an enemy arrow damages you, briefly blocks further enemy arrows. Default: 0.75s per level on the highest worn piece. (Highest worn level counts; copies do not add)\nArrow Lifesteal — 5 — Bow — Hitting an enemy with an arrow can heal you for a share of the health it removes. Default: 20%, up to 3 HP per hit.\nAssassin — 5 — Sword — Melee hits from 2 blocks or closer deal 5% more damage per level. Hits from farther away lose the bonus and deal 10% less damage.\nBleed — 6 — Axes — Hits stack bleeding up to 5 stacks by default. Each deals 0.5 HP/s before armor and slows 5%. Stacks refresh and fade after 5 seconds without a hit. (Main hand only; hits can build Bleed stacks up to its cap)\nBlessed — 3 — Axes — Your hits can clear Blindness, Nausea, Hunger, Poison, Slowness, Mining Fatigue, Weakness and Wither, but not Bleed.\nBlock — 3 — Sword — While held, a proc cancels an incoming melee hit and reflects 25% (35%, 45%) of its damage before defenses by default.\nBoom — 3 — Bows — Arrow impacts can damage and knock back nearby enemies and clear drops.\nCleave — 7 — Axes — On a proc, splashes 35% of the hit to up to 4 other enemies near your target by default. Range grows with level and splash damage never chains.\nCreeper Armor — 3 — Armor — Explosion protection stacks across pieces (default 33%/67%/100% at I-III). A level III piece blocks blast knockback and can heal 1 HP per 3s when an explosion hits you. (Blast reduction adds up; highest level sets the other effects)\nDetonate — 3 — Pickaxes — Mining breaks eligible blocks in a 3x3 area, with 1 layer per enchant level.\nDisintegrate — 4 — Sword — Landed player hits can wear every worn armor piece. The amount scales with damage and is capped; the wear never breaks a piece.\nDodge — 3 — Armor — Each worn piece can cancel a direct enemy hit. Does not dodge arrows or hazards. (Each piece can roll; the first success is enough)\nEagle Eye — 5 — Bow — Arrow hits can wear down each piece of enemy armor. Longer shots cause more wear, up to 4 durability per piece.\nEnder Walker — 5 — Boots — Prevents Poison and Wither damage. At levels IV and V, a prevented tick heals 0.5 HP, at most once per second.\nEnrage — 3 — Sword — The more health you are missing, the harder you hit: up to 10% more damage per level, and 5% per level at half health, by default.\nFast Turn — 2 — Swords — Hits have a chance to deal extra damage: by default, an extra third of the hit.\nFuse — 1 — Pickaxe — Always smelts eligible drops from Detonate.\nGuardians — 3 — Armor — A direct melee hit you land, or take from any attacker, can summon 1 golem per level for 60s. 2m cooldown for this enchant. (Each piece can summon its own allies on the same hit)\nHeavy — 5 — Armor — Reduces incoming arrow damage by 2% per level on every worn piece. (Applicable pieces add up to the shared damage reduction cap)\nHellfire — 5 — Bow — Arrow impacts blast nearby enemies and set the direct target on fire. Higher levels deal more blast damage. Up to 5 blasts per second per shooter. (Fired bow only; these three can add to the same blast)\nIce Aspect — 3 — Swords — Hits have a chance to slow your enemy with Slowness II-IV for 3 seconds by default.\nImplants — 3 — Helmets — While worn, restores health and a food point at set intervals. Default: 6/5/4s at levels I-III.\nLongbow — 4 — Bow — Arrows deal more damage to enemies with a bow or crossbow in their main hand. Default: 5% more per level.\nMarksman — 4 — Armor — Increases your own arrow damage by 1.5% per level on every worn piece, up to 25%. (Bonuses from pieces add up to the cap)\nMetaphysical — 4 — Boots — Slowness from another source is ignored with 30%, 50%, 70% or 90% chance at levels I-IV. Other effects still apply.\nNinja — 2 — Armor — Speed by level and +2 max hearts per level while worn. (Strongest worn Health Boost wins; extra hearts do not add)\nObsidianshield — 1 — Armor — Gives fire resistance when you put it on. (One piece is enough; copies do not add)\nPacify — 4 — Bow — Arrow hits can stop enemy players from building Rage. Higher levels keep them from building it longer. (Fired bow only; repeat hits extend the effect, not add copies)\nPiercing — 3 — Bows — Has a chance to deal double damage to your enemy.\nPoison Shot — 2 — Bow — Arrow hits can inflict Poison II for 5 seconds.\nRekt — 3 — Axes — Has a chance to deal double the damage.\nSpirits — 10 — Armor — Damage from living enemies can summon healing blazes. Nearby allies and you heal near each. More at IV, VII and X. Default: 1 HP every 2s, 30s cooldown. (Pieces improve the odds of one proc; highest level sets the effect)\nSticky — 8 — Armor — Currently has no effect; armor can still be removed. (Inactive; more pieces have no effect)\nTank — 4 — Armor — Reduces incoming axe damage by 1.85% per level on every worn piece. (Applicable pieces add up to the shared damage reduction cap)\nUnfocus — 5 — Bow — Arrow hits can weaken the target's bow and crossbow damage. Higher levels weaken it more and last longer. (Fired bow only; repeat hits extend the effect, not add copies)\nValor — 5 — Armor — A sword in your main hand cuts damage from entity hits. Default: 1.125% per level per worn piece. (Applicable pieces add up to the shared damage reduction cap)\n\nSee Crazy Enchantments for how to get books, apply them and change success rates.",
+    "text": "The Ultimate tier: 36 enchantments. Some enchantments can also appear in books from other tiers.\n\nEnchantment — Max level — Item — What it does\nAegis — 6 — Armor — Distinct player melee attackers are counted over a 5s window by default. Past 8 minus level, further players deal 50% less melee damage by default, before armor. Stacking: Highest worn level counts; copies do not add.\nAngelic — 5 — Armor — Enemy hits can heal you for 0.5 HP per second for 5 seconds. Cannot refresh while already healing. Stacking: Pieces improve the odds of one proc; highest level sets the effect.\nArrow Deflect — 4 — Armor — After an enemy arrow damages you, briefly blocks further enemy arrows. Default: 0.75s per level on the highest worn piece. Stacking: Highest worn level counts; copies do not add.\nAssassin — 5 — Swords — Melee hits from 2 blocks or closer deal 5% more damage per level. Hits from farther away lose the bonus and deal 10% less damage. Stacking: Main hand only; copies do not stack.\nBarbarian — 4 — Axes — Deal 5% more damage per level to enemies holding an axe in their main hand. Stacking: Main hand only; copies do not stack.\nBleed — 6 — Axes — Hits stack bleeding up to 5 stacks by default. Each deals 0.5 HP/s before armor and slows 5%. Stacks refresh and fade after 5 seconds without a hit. Stacking: Main hand only; hits can build Bleed stacks up to its cap.\nBlessed — 3 — Axes — Your hits can clear Blindness, Nausea, Hunger, Poison, Slowness, Mining Fatigue, Weakness and Wither, but not Bleed. Stacking: Main hand only; copies do not stack.\nBlock — 3 — Swords — While held, a proc cancels an incoming melee hit and reflects 25% (35%, 45%) of its damage before defenses by default. Stacking: Main hand only; copies do not stack.\nBoom — 3 — Bows — Arrow impacts can damage and knock back nearby enemies and clear drops. Stacking: Fired bow only; copies do not stack.\nBounty — 3 — Swords — Killing a mob can pay out a small Vault reward. Player kills never pay. Default: $2-$8 per proc. Stacking: Main hand only; copies do not stack.\nCleave — 7 — Axes — On a proc, splashes 35% of the hit to up to 4 other enemies near your target by default. Range grows with level and splash damage never chains. Stacking: Main hand only; copies do not stack.\nCrouch — 3 — Armor — While sneaking, a direct enemy hit can be reduced. The reduction applies after armor, which then applies again. Stacking: Each successful piece applies another reduction.\nDetonate — 3 — Pickaxes — Mining breaks eligible blocks in a 3x3 area, with 1 layer per enchant level. Stacking: Main hand only; copies do not stack.\nDisintegrate — 4 — Swords — Landed player hits can inflict an armor vulnerability debuff that scales with damage, increasing durability wear. Stacking: Main hand only; copies do not stack.\nEagle Eye — 5 — Bows — Arrow hits can inflict an armor vulnerability debuff. Longer shots apply a stronger debuff, up to tier 4. Stacking: Fired bow only; copies do not stack.\nEnder Walker — 5 — Boots — Prevents Poison and Wither damage. At levels IV and V, a prevented tick heals 0.5 HP, at most once per second. Stacking: One eligible armor slot; copies do not stack.\nExcavator — 3 — Shovels — Digging dirt, sand, gravel, clay or soul sand also breaks the 3x3 around it, with one layer deeper per enchant level. Stacking: Main hand only; copies do not stack.\nFuse — 1 — Pickaxes — Always smelts eligible drops from Detonate. Stacking: Main hand only; copies do not stack.\nGuardians — 3 — Armor — A direct melee hit you land, or take from any attacker, can summon 1 golem per level for 60s. 2m cooldown for this enchant. Stacking: Each piece can summon its own allies on the same hit.\nIce Aspect — 3 — Swords — Hits have a chance to slow your enemy with Slowness II-IV for 3 seconds by default. Cooldown: 6 seconds by default. Stacking: Main hand only; copies do not stack.\nImplants — 3 — Helmets — While worn, restores health and a food point at set intervals. Default: 6/5/4s at levels I-III. Stacking: One eligible armor slot; copies do not stack.\nInversion — 4 — Swords — On a proc when hit in melee, negates the hit and heals 1 HP (2, 2, 3) by level, at most once every 2 seconds. Stacking: Main hand only; copies do not stack.\nLast Stand — 1 — Chestplates — When a hit would leave you at 20% health or below, briefly gain Absorption II and Resistance I. Default: 75s cooldown. Stacking: Chestplate only; copies do not stack.\nLeadership — 5 — Armor — On a direct hit against a player, each worn piece can deal +0.5 HP per nearby ally. Range grows with level. Stacking: Successful procs from several pieces add up.\nLongbow — 4 — Bows — Arrows deal more damage to enemies with a bow or crossbow in their main hand. Default: 5% more per level. Stacking: Fired bow only; copies do not stack.\nMarksman — 4 — Armor — Increases your own arrow damage by 1.5% per level on every worn piece, up to 25%. Stacking: Bonuses from pieces add up to the cap.\nMetaphysical — 4 — Boots — Slowness from another source is ignored with 30%, 50%, 70% or 90% chance at levels I-IV. Other effects still apply. Stacking: One eligible armor slot; copies do not stack.\nProspector — 3 — Pickaxes — Mining ores or stone can drop bonus XP and a small Vault reward. Default: 1-3 XP and $1-$3 per proc. Stacking: Main hand only; copies do not stack.\nProtection — 5 — Armor — Moving can give you and nearby allies Regeneration I for 3s. Range: 4 blocks plus level, at most once per second. Stacking: Pieces share one cooldown; only one proc at a time.\nQuickdraw — 3 — Bows — Release at 70% draw, less per level, to launch at full draw speed. Counts as fully drawn for Sniper. Overdraw still needs a real fully drawn hold. Stacking: Fired bow only; copies do not stack.\nRogue — 3 — Axes — Hits from behind your target deal 10% (15%, 20%) more damage by default, at most once every 2 seconds. Stacking: Main hand only; copies do not stack.\nTank — 4 — Armor — Reduces incoming axe damage by 1.85% per level on every worn piece. Stacking: Applicable pieces add up to the shared damage reduction cap.\nTenacity — 3 — Chestplates — Below 60% health, incoming damage is reduced, growing as health drops. Default: up to 10% per level, cap 35%. Stacking: Chestplate only; copies do not stack.\nTether — 2 — Bows — Arrow hits can stop a player sprinting for 1-2 seconds by level. Mobs receive Slowness instead. Cooldown: twice the effect duration. Stacking: Fired bow only; copies do not stack.\nValor — 5 — Armor — A sword in your main hand cuts damage from entity hits. Default: 1.125% per level per worn piece. Stacking: Applicable pieces add up to the shared damage reduction cap.\nVenom — 5 — Bows — Arrow hits can deal bonus damage and briefly poison enemies. Higher levels hit harder and poison more. Stacking: Fired bow only; copies do not stack.\n\nSee Custom Enchantments for how to get books, apply them and change success rates.",
     "links": [
       {
         "type": "article",
-        "label": "Crazy Enchantments",
+        "label": "Custom Enchantments",
         "id": "gear-crazy-enchantments"
       }
     ]
@@ -1147,11 +879,11 @@
     "title": "Legendary Enchantments",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "The Legendary tier: 34 enchantments.\n\nEnchantment — Max level — Item — What it does\nAegis — 6 — Armor — Distinct player melee attackers are counted over a 5s window by default. Past 8 minus level, further players deal 50% less melee damage by default, before armor. (Highest worn level counts; copies do not add)\nAnti Gank — 4 — Axes — When more than 6 minus level enemies (3 at IV) hit you within 5 seconds, your melee hits deal 10% more damage per extra enemy, up to 50% by default.\nArmored — 4 — Armor — Reduces incoming sword damage by 1.85% per level on every worn piece. (Applicable pieces add up to the shared damage reduction cap)\nAuto Sell — 1 — Pickaxe — Sells eligible mined drops at the shop price. Unsold drops stay. Needs EconomyShopGUI or Premium, plus a Vault-backed economy.\nBarbarian — 4 — Axes — Deal 5% more damage per level to enemies holding an axe in their main hand.\nBlacksmith — 5 — Axes — On a proc against a player, the hit deals 50% damage by default and repairs your most damaged worn armor piece by 1 (2 at IV and V) durability.\nBlood Lust — 6 — Chestplate — Your landed hits and Bleed ticks on nearby enemies can heal you 0.5 HP, at most once per second, within 3 blocks per axis.\nClarity — 3 — Armor — Blocks Blindness at or below the highest worn Clarity level. (Highest worn level counts; copies do not add)\nCrouch — 3 — Armor — While sneaking, a direct enemy hit can be reduced. The reduction applies after armor, which then applies again. (Each successful piece applies another reduction)\nDeath God — 3 — Armor — A direct enemy hit that would kill you can be cancelled and restore full health. (Each piece can roll; the first success is enough)\nDeathbringer — 3 — Armor — Each worn piece can boost your outgoing hit by 50%. At most one boost per hit. (Each piece can roll; the 50% bonus applies at most once)\nDestruction — 5 — Helmet — Every 3 seconds the helmet can hit one random enemy within 4 blocks for 1.5 HP. Enemies only, never you or your allies.\nDevour — 4 — Axes — Your hits deal extra damage to a bleeding enemy: +5% to +20% by level. Always active while the target bleeds.\nDiminish — 5 — Armor — Each worn piece can halve a direct enemy hit before armor. (Each successful piece applies another reduction)\nDouble Strike — 3 — Sword — On a proc, the same hit deals extra damage based on its damage before sword enchant bonuses. At most once per second by default.\nDrunk — 3 — Armor — Strength, Mining Fatigue and Slowness equal to the level while worn. (Highest worn copy counts; levels do not add)\nEnlightened — 5 — Armor — A direct enemy hit can heal you 1 HP per level before damage. (Each piece can heal separately)\nFeign Death — 4 — Armor — A direct hit that would leave you at 25% health or below can be cancelled, hiding you from other players. No heal or teleport. Ends after 1 hit per level on players. Default: 6s, 120s cooldown. (Pieces improve the odds of one proc; highest level sets the effect)\nGears — 3 — Boots — Speed equal to the level while worn. (Boots only; worn Speed effects do not add together)\nHulk — 2 — Armor — Strength, Resistance and Slowness equal to the level while worn. (Highest worn copy counts; levels do not add)\nInquisitive — 5 — Swords — Kills can multiply the XP they drop, from 2x at level I up to 6x at level V.\nInsanity — 8 — Axes — Deal 2.5% more damage per level to enemies holding a sword in their main hand.\nInversion — 4 — Sword — On a proc when hit in melee, negates the hit and heals 1 HP (2, 2, 3) by level, at most once every 2 seconds.\nKill Aura — 5 — Swords — While holding this sword, a stacked mob you hit within 5 seconds can lose up to 1 extra mob per level. Requires WildStacker.\nLeadership — 5 — Armor — On a direct hit against a player, each worn piece can deal +0.5 HP per nearby ally. Range grows with level. (Successful procs from several pieces add up)\nLifesteal — 5 — Swords — A hit has a chance to heal you 1 HP per level. It deals no extra damage to your enemy.\nMulti Arrow — 5 — Bows — Firing can launch 1 extra arrow per level, with a slight spread. (Fired bow only; extra arrows use its enchants separately)\nOverload — 5 — Armor — +2 max hearts per level while worn. (Strongest worn Health Boost wins; extra hearts do not add)\nProtection — 5 — Armor — Moving can give you and nearby allies Regeneration I for 3s. Range: 4 blocks plus level, at most once per second. (Pieces share one cooldown; only one proc at a time)\nRage — 3 — Swords — Follow-up hits build bonus damage, up to a limit. By default, +10% per level, and it resets after 2 seconds without a hit. (Main hand only; builds across hits, not from extra weapons)\nRogue — 3 — Axes — Hits from behind your target deal 10% (15%, 20%) more damage by default, at most once every 2 seconds.\nSniper — 5 — Bow — Headshots deal extra damage with a nearly full draw or better (90% by default). Higher levels deal more headshot damage.\nVein Miner — 6 — Pickaxes — Mining ore also breaks ore blocks that share a face. Higher levels reach farther along the vein.\nWings — 1 — Boots — Flight in any world that is not blacklisted. A visible nearby enemy can ground you.\n\nSee Crazy Enchantments for how to get books, apply them and change success rates.",
+    "text": "The Legendary tier: 34 enchantments. Some enchantments can also appear in books from other tiers.\n\nEnchantment — Max level — Item — What it does\nAnti Gank — 4 — Axes — When more than 6 minus level enemies (3 at IV) hit you within 5 seconds, your melee hits deal 10% more damage per extra enemy, up to 50% by default. Stacking: Main hand only; copies do not stack.\nArmored — 4 — Armor — Reduces incoming sword damage by 1.85% per level on every worn piece. Stacking: Applicable pieces add up to the shared damage reduction cap.\nArrow Lifesteal — 5 — Bows — Hitting an enemy with an arrow can heal you for a share of the health it removes. Default: 20%, up to 3 HP per hit. Stacking: Fired bow only; copies do not stack.\nAuto Sell — 1 — Pickaxes — Sells eligible mined drops at the shop price. Unsold drops stay. Needs EconomyShopGUI or Premium, plus a Vault-backed economy. Stacking: Main hand only; copies do not stack.\nBlacksmith — 5 — Axes — On a proc against a player, the hit deals 50% damage by default and repairs your most damaged worn armor piece by 1 (2 at IV and V) durability. Stacking: Main hand only; copies do not stack.\nBlight — 3 — Swords — Struck enemies heal 25% less for a few seconds. Higher levels last longer. Default: 25% for 3-5s. Stacking: Main hand only; repeat hits extend the window.\nBlood Lust — 6 — Chestplates — Your landed hits and Bleed ticks on nearby enemies can heal you 0.5 HP, at most once per second, within 3 blocks per axis. Stacking: One eligible armor slot; copies do not stack.\nDeath God — 3 — Armor — A direct enemy hit that would kill you can be cancelled and restore full health. Stacking: Each piece can roll; the first success is enough.\nDeathbringer — 3 — Armor — Each worn piece can boost your outgoing hit by 50%. At most one boost per hit. Stacking: Each piece can roll; the 50% bonus applies at most once.\nDestruction — 5 — Helmets — Every 3 seconds the helmet can hit one random enemy within 4 blocks for 1.5 HP. Enemies only, never you or your allies. Stacking: One eligible armor slot; copies do not stack.\nDevour — 4 — Axes — Your hits deal extra damage to a bleeding enemy: +5% to +20% by level. Always active while the target bleeds. Stacking: Main hand only; copies do not stack.\nDiminish — 5 — Armor — Each worn piece can halve a direct enemy hit before armor. Stacking: Each successful piece applies another reduction.\nDodge — 3 — Armor — Each worn piece can cancel a direct enemy hit. Does not dodge arrows or hazards. Stacking: Each piece can roll; the first success is enough.\nDouble Strike — 3 — Swords — On a proc, the same hit deals extra damage based on its damage before sword enchant bonuses. At most once per second by default. Stacking: Main hand only; copies do not stack.\nDrunk — 3 — Armor — Strength, Mining Fatigue and Slowness equal to the level while worn. Stacking: Highest worn copy counts; levels do not add.\nEnlightened — 5 — Armor — A direct enemy hit can heal you 1 HP per level before damage. Stacking: Each piece can heal separately.\nFast Turn — 2 — Swords — Hits have a chance to deal extra damage: by default, an extra third of the hit. Stacking: Main hand only; copies do not stack.\nFeign Death — 4 — Armor — A direct hit that would leave you at 25% health or below can be cancelled, hiding you from other players. No heal or teleport. Ends after 1 hit per level on players. Default: 6s, 120s cooldown. Stacking: Pieces improve the odds of one proc; highest level sets the effect.\nGears — 3 — Boots — Speed equal to the level while worn. Stacking: Boots only; worn Speed effects do not add together.\nHulk — 2 — Armor — Strength, Resistance and Slowness equal to the level while worn. Stacking: Highest worn copy counts; levels do not add.\nInquisitive — 5 — Swords — Kills can multiply the XP they drop, from 2x at level I up to 6x at level V. Stacking: Main hand only; copies do not stack.\nInsanity — 8 — Axes — Deal 2.5% more damage per level to enemies holding a sword in their main hand. Stacking: Main hand only; copies do not stack.\nKill Aura — 5 — Swords — While holding this sword, a stacked mob you hit within 5 seconds can lose up to 1 extra mob per level. Requires WildStacker. Stacking: Main hand only; copies do not stack.\nLifesteal — 5 — Swords — A hit has a chance to heal you 1 HP per level. It deals no extra damage to your enemy. Stacking: Main hand only; copies do not stack.\nMulti Arrow — 5 — Bows — Firing can launch 1 extra arrow per level, with a slight spread. Stacking: Fired bow only; extra arrows use its enchants separately.\nOverdraw — 3 — Bows — Hold a fully drawn bow to ramp arrow damage and speed over 3 seconds. Up to +25% damage per level (max 75%). Stacking: Fired bow only; copies do not stack.\nOverload — 5 — Armor — +2 max hearts per level while worn. Stacking: Strongest worn Health Boost wins; extra hearts do not add.\nPiercing — 3 — Bows — Has a chance to deal double damage to your enemy. Stacking: Fired bow only; copies do not stack.\nRage — 6 — Swords — Follow-up hits build bonus damage, up to a limit. By default, +10% per level, and it resets after 2 seconds without a hit. Stacking: Main hand only; builds across hits, not from extra weapons.\nRekt — 3 — Axes — Has a chance to deal double the damage. Stacking: Main hand only; copies do not stack.\nSniper — 5 — Bows — Headshots deal extra damage with a nearly full draw or better (90% by default). Higher levels deal more headshot damage. Stacking: Fired bow only; copies do not stack.\nUndying — 1 — Chestplates — A lethal hit leaves you at 1 HP instead of killing you, once every 90 seconds. If it saves you, a Totem of Undying is not consumed. Stacking: Chestplate only; copies do not stack.\nVein Miner — 6 — Pickaxes — Mining ore also breaks ore blocks that share a face. Higher levels reach farther along the vein. Stacking: Main hand only; copies do not stack.\nWings — 1 — Boots — Flight in any world that is not blacklisted. A visible nearby enemy can ground you. Stacking: One eligible armor slot; copies do not stack.\n\nSee Custom Enchantments for how to get books, apply them and change success rates.",
     "links": [
       {
         "type": "article",
-        "label": "Crazy Enchantments",
+        "label": "Custom Enchantments",
         "id": "gear-crazy-enchantments"
       }
     ]
@@ -1169,7 +901,7 @@
     "title": "Gear Sets",
     "category": "Economy & Gear",
     "topic": "Gear",
-    "text": "Six armour sets, four pieces each. They look like dyed leather but offer better protection than netherite. The set bonuses only activate when you wear all four matching pieces.\n\nThe sets\n\nSet — Colour — Damage dealt — Damage taken — Extra\nYeti — Ice blue — +10% — -10% — -\nPhantom — Red — +25% — - — Speed IV\nYijki — Gold — - — -20% — -\nTraveller — Purple — +35% — - — -\nGrinder — Orange — - — - — +25% damage to mobs, double mob XP, double common mob drops\nRanger — Green — - — -5% — +30% bow damage, Speed IV\n\n- Damage dealt is extra damage in PvP.\n- Damage taken is less damage from hits.\n- Grinder only helps against mobs: more melee and arrow damage, twice the XP, and twice the common drops from what you kill. Spawner-spawned mobs still take the +25% bonus damage, but their XP and drops are excluded from the 2× multipliers.\n- Ranger's bow bonus only applies to arrows you fire from a bow - not crossbows, tridents or dispensers.\n\nThe pieces\n\nEvery set uses the same four slots, with names in the set's theme: head, chest, legs and feet. A Phantom set is the Phantom Mask, Phantom Vest, Phantom Trousers and Phantom Steps; a Yeti set is the Yeti Hood, Coat, Leggings and Boots, and so on for the rest.\n\nYou do not have to own the whole set to start it - pieces drop individually from crate keys and envoys, so sets get built up over time. A set is active the moment the fourth matching piece goes on.\n\nThe look\n\nThe pieces are tinted and named in the set colour. While you wear the full set, matching particles drift around you. The aura stops as soon as a piece comes off.\n\nGood to know\n\n- All four pieces must be the set's own material and in the right slot. A diamond chestplate in place of the set chest breaks the set.\n- Effects apply to the wearer, not the faction. Two members wearing Grinder both get their own doubling.\n- The sets have no commands. They are worn, not configured.",
+    "text": "Six armour sets, four pieces each. They look like dyed leather, but a full set protects better than netherite. A set only does anything while you wear all four of its pieces.\n\nThe sets\n\nSet — Colour — Damage dealt — Damage taken — Extra\nYeti — Ice blue — +10% — -10% — -\nPhantom — Red — +25% — - — Speed IV\nYijki — Gold — - — -20% — -\nTraveller — Purple — +35% — - — -\nGrinder — Orange — - — - — +25% damage to mobs, 2× mob XP, 2× common mob drops\nRanger — Green — - — -5% — +40% bow damage, Speed IV\n\n- Damage dealt is extra damage against other players (PvP only).\n- Damage taken is less damage from hits by other entities, meaning players and mobs. It does not reduce environmental damage.\n- Speed IV is applied while the full set is on and can linger for a moment after you take a piece off.\n- Grinder only helps against mobs. It adds +25% damage to mobs for your melee hits and the projectiles you fire, never against players. Mobs you get credit for killing give 2× XP and 2× of their eligible common vanilla drops. Rare and custom loot is not multiplied.\n- Ranger's +40% applies to arrows you fire from a bow, against both players and mobs. Crossbows, tridents and dispensers do not count.\n\nArmour stats\n\nA full set gives 24 armour, 16 armour toughness and 0.6 knockback resistance. A full netherite set gives 20, 12 and 0.4.\n\nThe pieces\n\nEvery set uses the same four slots, named in the set's theme:\n\nSet — Head — Chest — Legs — Feet\nYeti — Yeti Hood — Yeti Coat — Yeti Leggings — Yeti Boots\nPhantom — Phantom Mask — Phantom Vest — Phantom Trousers — Phantom Steps\nYijki — Yijki Crown — Yijki Robe — Yijki Wraps — Yijki Sandals\nTraveller — Traveller Hat — Traveller Coat — Traveller Trousers — Traveller Boots\nGrinder — Grinder Hood — Grinder Coat — Grinder Leggings — Grinder Boots\nRanger — Ranger Hood — Ranger Coat — Ranger Trousers — Ranger Boots\n\nYou do not have to own the whole set to start it - pieces drop individually from crate keys and envoys, so sets get built up over time. A set is active the moment the fourth matching piece goes on.\n\nThe look\n\nThe pieces are tinted and named in the set colour. While you wear the full set, matching particles drift around you. The aura stops as soon as a piece comes off.\n\nCommands\n\nCommand — What it does\n/gearsets — Lists every set\n/gearsets info — Lists every set\n/gearsets info <set> — Shows the set you name\n\n/gs works in place of /gearsets. You never need a command to use a set: wearing it is enough.\n\nGood to know\n\n- All four pieces must be the same set, in their own slot and made of the set's material. A diamond chestplate in place of the set chest, or a piece from another set, breaks the set. Weapons are not part of any set.\n- Effects apply to the wearer, not the faction. Two members wearing Grinder both get their own doubling.\n- The numbers on this page are the set defaults.",
     "links": []
   },
   {
@@ -1179,101 +911,6 @@
     "topic": "mcMMO Skills",
     "text": "mcMMO turns the things you already do - mining, chopping, farming, fighting, fishing, brewing, repairing - into skills that level up and give you passive bonuses and active abilities. You do not do anything special to level: play normally and the skills rise.\n\nIt adds 19 skills. Each has its own level, its own unlocks, and a page here explaining its breakpoints and the maths behind them.\n\nThe skills\n\nSkill — What it does\nMining — Bonus drops from stone and ores, Super Breaker and Blast Mining\nExcavation — Bonus drops when digging, and Giga Drill Breaker\nWoodcutting — Bonus logs, Tree Feller and leaf clearing\nHerbalism — Bonus crops, Green Terra, auto-replanting\nFishing — Better catches, treasure and Shake\nSwords — Bleeding, counter-attacks, Serrated Strikes\nAxes — Armour damage and Skull Splitter\nUnarmed — Fist damage, disarm, Berserk\nArchery — Bow damage, daze, arrow retrieval\nCrossbows — Crossbow damage and bolts\nTridents — Trident damage and throwing\nMaces — Mace damage and armour breaking\nSpears — Spear damage and reach\nAcrobatics — Fall damage reduction and dodging\nTaming — Better pets and Call of the Wild\nRepair — Repair gear on an anvil with iron blocks\nSalvage — Break gear down into materials on an anvil\nSmelting — Longer fuel burn, double smelts and more XP\nAlchemy — Faster brewing and higher-tier ingredients\n\nThe level curve\n\nThe server uses Retro mode. Level 1,000 is a common unlock and comparison point, not a server-wide skill cap. For skills that level directly from XP, the XP needed to go up a level is:\n\nXP = 1020 + 20 × level\n\nLevel — XP for the next level\n0 — 1,020\n100 — 3,020\n500 — 11,020\n999 — 21,000\n\nGetting one skill to 1000 takes 11,010,000 XP. Power level is all 19 skills added together, and it has no cap.\n\nAbilities, bonus drops and every other unlock scale with the level, so the high-end numbers in the skill pages assume 1000. Where a config caps a bonus before 1000, the page says so.\n\nParties\n\nA party shares XP with everyone nearby.\n\nCommand — What it does\n/party create <name> — Start a party\n/party invite <player> — Invite someone\n/party accept — Accept the invite\n/party join <player> — Join a player's party\n/party quit — Leave\n/party chat — Toggle party chat (/pc)\n/party teleport <player> — Teleport to a party member\n\nParties hold 10 players, party members cannot hurt each other, and XP is shared with members within 75 blocks. The share is your XP / party size × 1.5, so a pair gets 75% each and a group of five 30% each - the party as a whole always earns 1.5× what one player would. Features unlock with the party's own level: chat at 1, teleport at 2, alliance at 5, item sharing at 8, XP sharing at 10.\n\nCommands\n\nCommand — What it does\n/mcstats — Your levels, XP and power level\n/mmopower — Your power level\n/mcrank [player] — A player's rank in each skill\n/mctop <skill> [page] — Top players for a skill\n/mcability — Toggle arming abilities on right-click\n/mccooldown — Show your ability cooldowns\n\nCredits\n\nCredits from Notes, Bottles & Credits can be spent on the skills in the redeem menu: one credit is one level in the selected skill. /mcmmocredits shows your balance and /mcmmoredeem opens the menu. Salvage, Smelting and Spears aren't listed.\n\nLevels themselves give no items or money - the unlock is the bonus or ability. There are no level-up rewards on this server.",
     "links": [
-      {
-        "type": "article",
-        "label": "Mining",
-        "id": "mcmmo-mining"
-      },
-      {
-        "type": "article",
-        "label": "Excavation",
-        "id": "mcmmo-excavation"
-      },
-      {
-        "type": "article",
-        "label": "Woodcutting",
-        "id": "mcmmo-woodcutting"
-      },
-      {
-        "type": "article",
-        "label": "Herbalism",
-        "id": "mcmmo-herbalism"
-      },
-      {
-        "type": "article",
-        "label": "Fishing",
-        "id": "mcmmo-fishing"
-      },
-      {
-        "type": "article",
-        "label": "Swords",
-        "id": "mcmmo-swords"
-      },
-      {
-        "type": "article",
-        "label": "Axes",
-        "id": "mcmmo-axes"
-      },
-      {
-        "type": "article",
-        "label": "Unarmed",
-        "id": "mcmmo-unarmed"
-      },
-      {
-        "type": "article",
-        "label": "Archery",
-        "id": "mcmmo-archery"
-      },
-      {
-        "type": "article",
-        "label": "Crossbows",
-        "id": "mcmmo-crossbows"
-      },
-      {
-        "type": "article",
-        "label": "Tridents",
-        "id": "mcmmo-tridents"
-      },
-      {
-        "type": "article",
-        "label": "Maces",
-        "id": "mcmmo-maces"
-      },
-      {
-        "type": "article",
-        "label": "Spears",
-        "id": "mcmmo-spears"
-      },
-      {
-        "type": "article",
-        "label": "Acrobatics",
-        "id": "mcmmo-acrobatics"
-      },
-      {
-        "type": "article",
-        "label": "Taming",
-        "id": "mcmmo-taming"
-      },
-      {
-        "type": "article",
-        "label": "Repair",
-        "id": "mcmmo-repair"
-      },
-      {
-        "type": "article",
-        "label": "Salvage",
-        "id": "mcmmo-salvage"
-      },
-      {
-        "type": "article",
-        "label": "Smelting",
-        "id": "mcmmo-smelting"
-      },
-      {
-        "type": "article",
-        "label": "Alchemy",
-        "id": "mcmmo-alchemy"
-      },
       {
         "type": "article",
         "label": "Notes, Bottles & Credits",
@@ -1674,7 +1311,7 @@
     "title": "Raiding",
     "category": "Factions & Raiding",
     "topic": "Raiding",
-    "text": "Raiding means breaking into another faction's base. Claims stop outsiders from mining or building by hand, though containers inside them can still be opened, and they aren't always blast-proof.\n\nRead the Raiding Rules before building a cannon or claiming a raid site.\n\nHow a raid works\n\n1. Find the claim edge. Use /f map and F3+G to see where the target's land starts. Set up where your faction is allowed to build.\n2. Check the territory. SaberFactions blocks TNT inside a faction's claims when none of its members are online. TNT is also blocked in the WarZone and SafeZone. Creeper blasts have separate rules.\n3. Work through the defences. Use a cannon to send TNT at a wall. If water shields the blocks you're aiming at, you may need sand to displace the water at that spot. Obsidian can take repeated TNT hits.\n4. Use the opening. A breach gets you inside; it doesn't give you build permissions. Creeper eggs are a close-range tool once you can get near a target.\n\nGuides\n\n- Cannons — how TNT gets to the wall, how to test your shots, and how to load dispensers.\n- Creeper Eggs — where to buy them and how creeper blasts differ from TNT.\n- Sand Stacking — why sand matters against watered walls.\n- Explosions — territory rules for TNT and other restrictions.",
+    "text": "Raiding means breaking into another faction's base. Claims stop outsiders from mining or building by hand, though containers inside them can still be opened, and they aren't always blast-proof.\n\nRead the Raiding Rules before building a cannon or claiming a raid site.\n\nHow a raid works\n\n1. Find the claim edge. Use /f map and F3+G to see where the target's land starts. Set up where your faction is allowed to build.\n2. Check the territory. SaberFactions blocks TNT inside a faction's claims when none of its members are online. TNT is also blocked in the WarZone and SafeZone. Creeper blasts have separate rules.\n3. Work through the defences. Use a cannon to send TNT at a wall. If water shields the blocks you're aiming at, you may need sand to displace the water at that spot. Obsidian can take repeated TNT hits.\n4. Use the opening. A breach gets you inside; it doesn't give you build permissions. Creeper eggs are a close-range tool once you can get near a target.",
     "links": [
       {
         "type": "article",
@@ -1685,21 +1322,6 @@
         "type": "article",
         "label": "Raiding Rules",
         "id": "raiding-rules"
-      },
-      {
-        "type": "article",
-        "label": "Cannons",
-        "id": "raiding-cannons"
-      },
-      {
-        "type": "article",
-        "label": "Creeper Eggs",
-        "id": "raiding-creeper-eggs"
-      },
-      {
-        "type": "article",
-        "label": "Sand Stacking",
-        "id": "raiding-sand-stacking"
       },
       {
         "type": "article",
@@ -1770,7 +1392,7 @@
     "title": "Explosions & TNT",
     "category": "Factions & Raiding",
     "topic": "Raiding",
-    "text": "Where TNT goes off is the difference between a base that holds and a base that doesn't. The rules are per-territory and they are not obvious.\n\nWhere — TNT detonates?\nWilderness — Yes\nAny faction's claims, with at least one member online — Yes\nAny faction's claims, with nobody online — No\nWarzone — No\nSafezone — No\n\nTwo consequences worth internalising:\n\n- Claims are not TNT-proof while a faction member is online. They don't have to be at the base. If nobody in the faction is online, TNT is blocked in its claims. Creeper blasts follow a separate rule.\n- You cannot test cannons in the warzone. TNT is disabled there, and in the safezone.\n\nWaterlogging\n\nThe TNT-through-waterlogging exploit is not blocked on this server, so a waterlogged TNT setup behaves like normal TNT.\n\nWater itself can't be used to break redstone: once a faction has bought the Unbreakable Redstone upgrade, its repeaters, comparators, redstone torches and redstone dust survive water inside that faction's claims.\n\nWhich drops survive explosions?\n\nItemGuard protects certain dropped items from explosions, fire, and lava. If a chest breaks during a raid, protected items such as spawners, enchanted books, shulker boxes, and diamond or netherite armour can survive another blast. Not every item is protected.\n\nPick up loot promptly: protected drops still despawn after the usual five minutes and can still be lost to the void.\n\nOther territory restrictions\n\nThing — Rule\nPistons — Allowed inside claims\nChorus fruit — Cannot teleport you into claimed land\nBuilding — Denied to everyone outside the faction (see Land & Claims)\n\nCannoning checklist\n\n1. Test in wilderness or in a claim with its owner online — anywhere else, nothing will go off.\n2. Use /f map and F3+G to check the claim border before you set up.\n3. For shot testing and loading dispensers, see Cannons.",
+    "text": "Primed TNT despawns without exploding if it goes above the sky limit.\n\nWhere TNT goes off is the difference between a base that holds and a base that doesn't. The rules are per-territory and they are not obvious.\n\nWhere — TNT detonates?\nWilderness — Yes\nAny faction's claims, with at least one member online — Yes\nAny faction's claims, with nobody online — No\nWarzone — No\nSafezone — No\n\nTwo consequences worth internalising:\n\n- Claims are not TNT-proof while a faction member is online. They don't have to be at the base. If nobody in the faction is online, TNT is blocked in its claims. Creeper blasts follow a separate rule.\n- You cannot test cannons in the warzone. TNT is disabled there, and in the safezone.\n\nWaterlogging\n\nThe TNT-through-waterlogging exploit is not blocked on this server, so a waterlogged TNT setup behaves like normal TNT.\n\nWater itself can't be used to break redstone: once a faction has bought the Unbreakable Redstone upgrade, its repeaters, comparators, redstone torches and redstone dust survive water inside that faction's claims.\n\nWhich drops survive explosions?\n\nItemGuard protects certain dropped items from explosions, fire, and lava. If a chest breaks during a raid, protected items such as spawners, enchanted books, shulker boxes, and diamond or netherite armour can survive another blast. Not every item is protected.\n\nPick up loot promptly: protected drops still despawn after the usual five minutes and can still be lost to the void.\n\nOther territory restrictions\n\nThing — Rule\nPistons — Allowed inside claims\nChorus fruit — Cannot teleport you into claimed land\nBuilding — Denied to everyone outside the faction (see Land & Claims)\n\nCannoning checklist\n\n1. Test in wilderness or in a claim with its owner online — anywhere else, nothing will go off.\n2. Use /f map and F3+G to check the claim border before you set up.\n3. For shot testing and loading dispensers, see Cannons.",
     "links": [
       {
         "type": "article",
@@ -1786,30 +1408,6 @@
         "type": "article",
         "label": "Cannons",
         "id": "raiding-cannons"
-      }
-    ]
-  },
-  {
-    "id": "events",
-    "title": "Events",
-    "category": "mcMMO & Events",
-    "topic": "Events",
-    "text": "Event — What you do\nKOTH — Fight for control of a capture point.\nBosses — Fight the server's configured bosses for their drops.\nEnvoys — Race other players to loot supply crates in the warzone.\n\nEach guide lists the rewards configured on Wong Factions.",
-    "links": [
-      {
-        "type": "article",
-        "label": "KOTH",
-        "id": "events-koth"
-      },
-      {
-        "type": "article",
-        "label": "Bosses",
-        "id": "events-bosses"
-      },
-      {
-        "type": "article",
-        "label": "Envoys",
-        "id": "events-envoys"
       }
     ]
   },
@@ -1874,25 +1472,6 @@
         "type": "article",
         "label": "Special Shop",
         "id": "special-shop"
-      }
-    ]
-  },
-  {
-    "id": "gambling",
-    "title": "Gambling",
-    "category": "Economy & Gear",
-    "topic": "Gambling",
-    "text": "- Crates — where to get keys and how to open crates at spawn.\n- Coin Flip — wager in-game money against another player.",
-    "links": [
-      {
-        "type": "article",
-        "label": "Crates",
-        "id": "gambling-crates"
-      },
-      {
-        "type": "article",
-        "label": "Coin Flip",
-        "id": "gambling-coin-flip"
       }
     ]
   },

@@ -1,0 +1,350 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { guideBlocks } from '../js/guide-format.js';
+
+const articles = JSON.parse(
+  await readFile(new URL('../js/guide-articles.json', import.meta.url), 'utf8')
+);
+const byId = (id) => articles.find((a) => a.id === id).text;
+
+test('Faction Top spawner points render as an exact 15-row, three-column table', () => {
+  const table = guideBlocks(byId('factions-faction-top')).find((b) => b.type === 'table' && b.header?.[0] === 'Spawner');
+  assert.deepEqual(table.header, ['Spawner', 'Shop buy price', 'F-Top points']);
+  assert.deepEqual(table.rows, [
+    ['Pig', '$30,000', '60'], ['Creeper', '$45,000', '90'], ['Cow', '$50,000', '100'],
+    ['Chicken', '$55,000', '110'], ['Sheep', '$80,000', '160'], ['Witch', '$90,000', '180'],
+    ['Skeleton', '$150,000', '300'], ['Spider', '$150,000', '300'], ['Zombie', '$200,000', '400'],
+    ['Enderman', '$600,000', '1,200'], ['Guardian', '$1,200,000', '2,400'], ['Breeze', '$3,000,000', '6,000'],
+    ['Wither Skeleton', '$5,000,000', '10,000'], ['Iron Golem', '$6,000,000', '12,000'], ['Blaze', '$6,000,000', '12,000'],
+  ]);
+});
+
+test('Custom Enchantments overview lists tier names only and the six requested commands', () => {
+  const article = articles.find((a) => a.id === 'gear-crazy-enchantments');
+  assert.equal(article.title, 'Custom Enchantments');
+  const blocks = guideBlocks(article.text);
+  const tiers = blocks.find((b) => b.type === 'ul' && b.items[0] === 'Simple');
+  assert.deepEqual(tiers.items, ['Simple', 'Unique', 'Elite', 'Ultimate', 'Legendary']);
+  assert.doesNotMatch(article.text, /Book success|\b160\b|80%|95%|Crazy|\/crazyenchantments|\/ce (tinker|blacksmith)/);
+  // Dust: 1-10% rolls, 25% Mystery Dust failure, tier carried by tinkered Mystery Dust, no stale ranges.
+  assert.match(article.text, /Magical Angel Dust — Raises a book's success rate by 1-10%\./);
+  assert.match(article.text, /Magical Fixing Dust — Lowers a book's destroy rate by 1-10%\./);
+  assert.match(article.text, /Mystery Dust — [^\n]*25% of the time it fails[^\n]*same tier/);
+  assert.match(article.text, /Trade in an enchantment book to get one Mystery Dust of that book's tier/);
+  assert.doesNotMatch(article.text, /2-30%|2-10%|random dust when opened|turn a bad book into experience/);
+  assert.equal(articles.find((a) => a.id === 'gear-enchantments-simple').title, 'Simple Enchantments');
+  assert.deepEqual(
+    articles.filter((a) => a.id.startsWith('gear-enchantments-')).map((a) => a.title),
+    ['Simple Enchantments', 'Unique Enchantments', 'Elite Enchantments', 'Ultimate Enchantments', 'Legendary Enchantments'],
+  );
+  const commands = blocks.find((b) => b.type === 'table' && b.header?.[0] === 'Command');
+  assert.deepEqual(commands.rows.map((r) => r[0]), ['/enchanter', '/tinkerer', '/blacksmith', '/ce info [enchantment]', '/ce limit', '/ce help']);
+});
+
+test('the five enchantment tier tabs list every current enchantment exactly once in its current tier', () => {
+  const tiers = ['Simple', 'Unique', 'Elite', 'Ultimate', 'Legendary'];
+  const expectedCounts = { Simple: 33, Unique: 35, Elite: 36, Ultimate: 36, Legendary: 34 };
+  const tierOf = new Map();
+  for (const tier of tiers) {
+    const article = articles.find((a) => a.id === `gear-enchantments-${tier.toLowerCase()}`);
+    assert.equal(article.title, `${tier} Enchantments`);
+    const table = guideBlocks(article.text).find((b) => b.type === 'table');
+    assert.deepEqual(table.header, ['Enchantment', 'Max level', 'Item', 'What it does']);
+    assert.equal(table.rows.length, expectedCounts[tier], tier);
+    assert.match(article.text, new RegExp(`^The ${tier} tier: ${expectedCounts[tier]} enchantments\\.`));
+    for (const [name, max, item, text] of table.rows) {
+      assert.ok(!tierOf.has(name), `${name} listed in ${tierOf.get(name)} and ${tier}`);
+      tierOf.set(name, tier);
+      assert.match(max, /^\d+$/);
+      assert.ok(item && text, name);
+    }
+    const names = table.rows.map((r) => r[0]);
+    assert.deepEqual(names, [...names].sort((x, y) => x.localeCompare(y)), `${tier} is alphabetical`);
+  }
+  assert.equal(tierOf.size, 174);
+  // Moves and additions from the current Enchantments.yml; Sticky was removed.
+  for (const [name, tier] of Object.entries({
+    'Bee Keeper': 'Simple', 'Blizzard': 'Simple', 'Acid Rain': 'Unique', 'Creeper Armor': 'Unique',
+    'Magnet': 'Elite', 'Wade': 'Elite', 'Stripper': 'Unique', 'Excavator': 'Ultimate', 'Blight': 'Legendary', 'Undying': 'Legendary',
+  })) assert.equal(tierOf.get(name), tier, name);
+  assert.ok(!tierOf.has('Sticky'));
+  assert.equal(tierOf.get('Sticky Shot'), 'Elite');
+});
+
+test('Gear Sets page has the six-set table, piece table, commands, and no stale claims', () => {
+  const article = articles.find((a) => a.id === 'gear-sets');
+  assert.equal(article.title, 'Gear Sets');
+  const tables = guideBlocks(article.text).filter((b) => b.type === 'table');
+  const sets = tables.find((t) => t.header?.[0] === 'Set' && t.header[1] === 'Colour');
+  assert.deepEqual(sets.header, ['Set', 'Colour', 'Damage dealt', 'Damage taken', 'Extra']);
+  assert.deepEqual(sets.rows.map((r) => r[0]), ['Yeti', 'Phantom', 'Yijki', 'Traveller', 'Grinder', 'Ranger']);
+  assert.deepEqual(sets.rows.map((r) => [r[2], r[3]]), [['+10%', '-10%'], ['+25%', '-'], ['-', '-20%'], ['+35%', '-'], ['-', '-'], ['-', '-5%']]);
+  assert.match(sets.rows[5][4], /\+40% bow damage, Speed IV/);
+  const pieces = tables.find((t) => t.header?.[1] === 'Head');
+  assert.equal(pieces.rows.length, 6);
+  assert.ok(pieces.rows.every((r) => r.length === 5 && r.slice(1).every((c) => c.startsWith(`${r[0]} `))));
+  const commands = tables.find((t) => t.header?.[0] === 'Command');
+  assert.deepEqual(commands.rows.map((r) => r[0]), ['/gearsets', '/gearsets info', '/gearsets info <set>']);
+  assert.match(article.text, /24 armour, 16 armour toughness and 0\.6 knockback resistance/);
+  assert.doesNotMatch(article.text, /Spawner-spawned|\+30%|The sets have no commands|\+25% damage to mobs, double/);
+});
+
+test('splits on whitespace-only blank lines and keeps multiline prose intact', () => {
+  const blocks = guideBlocks('First line\nsecond line.\n \t\nNext paragraph.');
+  assert.deepEqual(blocks, [
+    { type: 'paragraph', text: 'First line\nsecond line.' },
+    { type: 'paragraph', text: 'Next paragraph.' },
+  ]);
+});
+
+test('recognises headings only from context', () => {
+  const blocks = guideBlocks(
+    ['How a raid works', '', 'Body text here.', '', 'Which drops survive explosions?', '', 'chance = level × 0.1%', '', '/f claim', '', 'Trailing'].join('\n')
+  );
+  assert.equal(blocks[0].type, 'heading');
+  assert.equal(blocks[1].type, 'paragraph');
+  assert.deepEqual(blocks.slice(2).map((b) => b.type), ['paragraph', 'paragraph', 'paragraph', 'paragraph']);
+  // a last block has no content after it, so it is never a heading
+  assert.equal(blocks.at(-1).text, 'Trailing');
+});
+
+test('Notes, Bottles & Credits displays all three category headings', () => {
+  const headings = guideBlocks(byId('making-money-withdraw'))
+    .filter((block) => block.type === 'heading').map((block) => block.text);
+  assert.deepEqual(headings, ['Vanilla XP bottles', 'Money notes', 'mcMMO credits']);
+});
+
+test('bulleted and sequential numbered groups become lists', () => {
+  assert.deepEqual(guideBlocks('- one\n- two — with dash\n- three'), [
+    { type: 'ul', items: ['one', 'two — with dash', 'three'] },
+  ]);
+  assert.deepEqual(guideBlocks('1. a\n2. b'), [{ type: 'ol', items: ['a', 'b'] }]);
+});
+
+test('incomplete or mixed list groups stay prose', () => {
+  for (const text of ['- a\nwrapped', '1. a\n3. b', '- a\n1. b', '- only one']) {
+    const [b, ...rest] = guideBlocks(text);
+    assert.equal(rest.length, 0);
+    assert.deepEqual(b, { type: 'paragraph', text });
+  }
+});
+
+test('list versus table: a dashed bullet list is a list, not a table', () => {
+  const [b] = guideBlocks('- /f promote <player> — move up\n- /f demote <player> — move down');
+  assert.equal(b.type, 'ul');
+});
+
+test('table with a header row', () => {
+  assert.deepEqual(guideBlocks('Command — What it does\n/ah — Open\n/ah sell — Sell'), [
+    { type: 'table', header: ['Command', 'What it does'], rows: [['/ah', 'Open'], ['/ah sell', 'Sell']] },
+  ]);
+});
+
+test('command rows split only at the first delimiter and keep literal em dashes', () => {
+  const blocks = guideBlocks([
+    'Command — What it does',
+    '/f map — Shows the map — you can also click to claim',
+    '/f lookup <faction> — Counts chunks — Found 42',
+  ].join('\n'));
+  assert.deepEqual(blocks, [{
+    type: 'table',
+    header: ['Command', 'What it does'],
+    rows: [
+      ['/f map', 'Shows the map — you can also click to claim'],
+      ['/f lookup <faction>', 'Counts chunks — Found 42'],
+    ],
+  }]);
+  const prose = 'Command — What it does\nPlain — value — extra';
+  assert.deepEqual(guideBlocks(prose), [{ type: 'paragraph', text: prose }]);
+});
+
+test('Land & Claims recognises all five command tables and preserves descriptions', () => {
+  const blocks = guideBlocks(byId('factions-land-and-claims'));
+  const tables = blocks.filter((b) => b.type === 'table' && b.header?.[0] === 'Command' && b.header?.[1] === 'What it does');
+  assert.equal(tables.length, 5);
+  const rows = tables.flatMap((t) => t.rows);
+  assert.ok(rows.every((r) => r.length === 2 && r[0].startsWith('/') && r[1]));
+  assert.equal(
+    rows.find((r) => r[0] === '/f lookup <faction>')?.[1],
+    'Counts how many chunks a faction has claimed — Found 42 Claimed Chunk(s) for <faction>'
+  );
+  assert.equal(
+    rows.find((r) => r[0] === '/f map' && r[1].includes('click to claim'))?.[1],
+    'Shows the map — you can also click to claim'
+  );
+  assert.deepEqual(
+    rows.filter((r) => r[0].startsWith('/f unclaim')),
+    [
+      ['/f unclaim', "Releases the chunk you're standing in"],
+      ['/f unclaimall', 'Releases everything'],
+    ]
+  );
+  assert.equal(flatten(blocks), byId('factions-land-and-claims'));
+});
+
+test('mcMMO breakpoint header versus data row', () => {
+  const [hdr] = guideBlocks('Unlocks — Level\nDouble drops — 1\nSuper Breaker — 50');
+  assert.deepEqual(hdr.header, ['Unlocks', 'Level']);
+  const [noHdr] = guideBlocks('Unlocks — Level 50\nSuper — x\nOther — y');
+  assert.equal(noHdr.type, 'table');
+  assert.equal(noHdr.header, null);
+  assert.deepEqual(noHdr.rows[0], ['Unlocks', 'Level 50']);
+});
+
+test('empty cells are preserved (Auction House corner cell)', () => {
+  const blocks = guideBlocks(byId('making-money-auction-house'));
+  const t = blocks.find((b) => b.type === 'table' && b.header && b.header[0] === '');
+  assert.deepEqual(t.header, ['', 'Buy it now', 'Bid auction']);
+  assert.deepEqual(t.rows[0], ['Lasts', '48 hours', '4 hours']);
+});
+
+test('empty cells are preserved (Special Shop spawners)', () => {
+  const t = guideBlocks(byId('special-shop-spawners')).find((b) => b.type === 'table');
+  assert.deepEqual(t.header, ['Spawner', 'Price', '', 'Spawner', 'Price']);
+  assert.deepEqual(t.rows[0], ['Pig', '$30,000', '', 'Enderman', '$600,000']);
+  assert.deepEqual(t.rows.at(-1), ['Zombie', '$200,000', '', '', '']);
+  assert.ok(t.rows.every((r) => r.length === 5));
+});
+
+test('unknown or inconsistent block falls back to the original prose', () => {
+  const text = 'Thing — Detail\nWhere — A — extra dash\nOther — B';
+  assert.deepEqual(guideBlocks(text), [{ type: 'paragraph', text }]);
+  const prose = 'One sentence — with a dash.\nAnd another — here.';
+  assert.deepEqual(guideBlocks(prose), [{ type: 'paragraph', text: prose }]);
+  assert.deepEqual(guideBlocks(''), []);
+  assert.deepEqual(guideBlocks(undefined), []);
+});
+
+test('literal-looking lines are never headings', () => {
+  const lines = ['/ah', 'XP = 1020 + 20 × level', 'Open /specialshop → Basebuilding for these tools:'];
+  for (const l of lines) {
+    const [b] = guideBlocks(`${l}\n\nNext.`);
+    assert.equal(b.type, 'paragraph', l);
+  }
+});
+
+function flatten(blocks) {
+  return blocks
+    .map((b) => {
+      if (b.type === 'paragraph' || b.type === 'heading') return b.text;
+      if (b.type === 'ul') return b.items.map((i) => `- ${i}`).join('\n');
+      if (b.type === 'ol') return b.items.map((i, n) => `${n + 1}. ${i}`).join('\n');
+      return [b.header, ...b.rows].filter(Boolean).map((r) => r.join(' — ')).join('\n');
+    })
+    .join('\n\n');
+}
+
+test('every imported article round-trips without losing content', () => {
+  for (const a of articles) {
+    // Only blank-line runs collapse; spaces on content lines (empty cells) stay.
+    const expected = a.text
+      .split('\n')
+      .reduce((out, l) => (l.trim() === '' ? (out.at(-1) === '' ? out : [...out, '']) : [...out, l]), [])
+      .join('\n')
+      .replace(/^\n+|\n+$/g, '');
+    assert.equal(flatten(guideBlocks(a.text)), expected, a.id);
+  }
+});
+
+test('designer cases from real articles', () => {
+  const raiding = guideBlocks(byId('factions-explosions'));
+  const q = raiding.find((b) => b.text === 'Which drops survive explosions?');
+  assert.equal(q.type, 'paragraph');
+  const ranks = guideBlocks(byId('factions-ranks-and-upgrades'));
+  assert.ok(ranks.some((b) => b.type === 'ul' && b.items.some((i) => i.includes(' — '))));
+  assert.ok(ranks.some((b) => b.type === 'table' && b.header?.[0] === 'Rank'));
+  const chat = guideBlocks(byId('chat-lpc'));
+  assert.ok(chat.some((b) => b.type === 'table' && b.header?.[0] === 'Shortcut'));
+});
+
+// ---- Corpus regression checks (real imported articles) ----
+
+function tablesOf(id) {
+  return guideBlocks(byId(id)).filter((b) => b.type === 'table');
+}
+const joined = (t) => [t.header, ...t.rows].filter(Boolean).map((r) => r.join(' — '));
+
+test('corpus: Spawners price / kill-method table folds the surplus into the last column', () => {
+  const t = tablesOf('making-money-spawners')[0];
+  assert.deepEqual(t.header, ['Spawner', 'Listed price', 'Recommended kill method']);
+  assert.equal(t.rows.length, 15);
+  assert.ok(t.rows.every((r) => r.length === 3 && r.every((c) => c !== '')));
+  assert.deepEqual(t.rows[0], ['Iron Golem', '$6,000,000', "AFK — use a lava blade; golems don't take fall damage"]);
+  assert.deepEqual(t.rows.at(-1), ['Pig', '$30,000', 'AFK — fall chute or lava chamber']);
+});
+
+test('corpus: Fly rules table keeps the quoted second dash in the detail cell', () => {
+  const t = tablesOf('factions-fly')[0];
+  assert.deepEqual(t.header, ['Rule', 'Detail']);
+  assert.equal(t.rows.length, 9);
+  assert.deepEqual(t.rows[1], [
+    "Where you can't",
+    'Any other faction\'s territory — "Cannot fly in territory of [faction]"',
+  ]);
+});
+
+test('corpus: previously missed headers are recognised', () => {
+  const cases = [
+    ['factions-land-and-claims', 'Who'],
+    ['factions-relations', 'Command'],
+    ['factions-relations', 'Relation'],
+    ['gear-overcap-scrolls', 'Enchantment'],
+    ['mcmmo-swords', 'Rank'],
+    ['mcmmo-herbalism', 'Chance'],
+    ['factions-explosions', 'Where'],
+  ];
+  for (const [id, first] of cases) {
+    assert.ok(
+      tablesOf(id).some((t) => t.header?.[0] === first),
+      `${id}: header starting ${first}`
+    );
+  }
+  const rel = tablesOf('factions-relations').find((t) => t.header?.length === 4);
+  assert.equal(rel.header[1], 'Can damage you?');
+});
+
+test('corpus: key/value facts stay headerless tables, never invented headers', () => {
+  for (const id of ['mcmmo-mining', 'mcmmo-excavation', 'factions-power']) {
+    assert.ok(tablesOf(id).some((t) => t.header === null), id);
+  }
+  const t = tablesOf('mcmmo-excavation').find((x) => x.rows[0][1] === 'Level 50');
+  assert.equal(t.header, null);
+});
+
+test('corpus: every table is rectangular and each row joins back to source text', () => {
+  for (const a of articles) {
+    for (const t of guideBlocks(a.text).filter((b) => b.type === 'table')) {
+      const width = (t.header || t.rows[0]).length;
+      if (!FOLDED.has(t.header?.join(' — '))) {
+        assert.ok(t.rows.every((r) => r.length === width), a.id);
+      }
+      for (const line of joined(t)) assert.ok(a.text.includes(line), `${a.id}: ${line}`);
+    }
+  }
+});
+const FOLDED = new Set(['Command — What it does']);
+
+test('corpus: no run of em-dash rows is left as prose', () => {
+  for (const a of articles) {
+    for (const b of guideBlocks(a.text)) {
+      if (b.type !== 'paragraph') continue;
+      const lines = b.text.split('\n');
+      assert.ok(!(lines.length >= 3 && lines.every((l) => l.includes(' — '))), a.id);
+    }
+  }
+});
+
+test('folded and known-header tables still fall back when rows are malformed', () => {
+  const short = 'Rule — Detail\nWhere — ok\nBroken row without delimiter';
+  assert.deepEqual(guideBlocks(short), [{ type: 'paragraph', text: short }]);
+  const blank = 'Spawner — Listed price — Recommended kill method\nPig —  — AFK — fall chute';
+  assert.equal(guideBlocks(blank)[0].type, 'paragraph');
+  const ragged = 'Relation — Max per faction\nAlly — 1\nTruce';
+  assert.equal(guideBlocks(ragged)[0].type, 'paragraph');
+  const ok = 'Relation — Max per faction\nAlly — 1\nTruce — 2';
+  assert.deepEqual(guideBlocks(ok)[0].header, ['Relation', 'Max per faction']);
+  // an unknown header never gets the fold treatment
+  const unknown = 'Thing — Note\nA — b — c\nD — e';
+  assert.equal(guideBlocks(unknown)[0].type, 'paragraph');
+});

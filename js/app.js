@@ -1,4 +1,6 @@
 import { CONFIG } from './config.js';
+import { guideBlocks } from './guide-format.js';
+import { GUIDE_ALIASES } from './guide-aliases.js';
 import {
   createLivePoller, filterActiveBanners, formatBigIntScore, formatCountdown,
   formatDecimalMoney, formatRelativeAge, joinFactionsWithTop, stripMinecraftFormatting,
@@ -1311,6 +1313,25 @@ function guideIdFromHash() {
   return id;
 }
 
+// Maps a hash id to an existing article id: itself, or the replacement of a removed article.
+function resolveGuideId(id) {
+  if (!id) return '';
+  if (guide.byId.has(id)) return id;
+  const alias = Object.hasOwn(GUIDE_ALIASES, id) ? GUIDE_ALIASES[id] : '';
+  return alias && guide.byId.has(alias) ? alias : '';
+}
+
+// Rewrites an old alias fragment in place so back/forward never revisits it.
+function canonicalizeGuideHash(articleId) {
+  const hash = `#${guideFragment(articleId)}`;
+  if (location.hash === hash) return;
+  try {
+    history.replaceState(null, '', hash);
+  } catch (error) {
+    // Leave the old fragment; the article still renders.
+  }
+}
+
 function defaultGuideId() {
   if (guide.byId.has('how-to-join')) return 'how-to-join';
   return guide.articles[0]?.id ?? null;
@@ -1385,7 +1406,9 @@ function onGuideLocationChange() {
   const raw = location.hash;
   if (raw && raw !== '#' && !raw.startsWith('#guide-')) return; // e.g. the #main skip link
   const id = guideIdFromHash();
-  const targetId = id ? (guide.byId.has(id) ? id : null) : defaultGuideId();
+  const resolved = resolveGuideId(id);
+  const targetId = id ? (resolved || null) : defaultGuideId();
+  if (resolved && resolved !== id) canonicalizeGuideHash(resolved);
   if (!targetId || targetId === guide.activeId) return;
   renderGuideArticle(targetId, { focus: false });
   scrollGuideIntoView();
@@ -1432,6 +1455,68 @@ function renderGuideRail() {
   }
 }
 
+function buildGuideRules(text) {
+  if (typeof text !== 'string') return null;
+  const list = el('ul', 'guide-rules');
+  for (const line of text.split(/\r?\n/)) {
+    const match = /^- (\S.*?[.:])( \S.*)$/.exec(line);
+    if (!match) return null; // Keep the entire article as plain text if its format changes.
+    const item = el('li');
+    item.append(el('strong', '', match[1]), match[2]);
+    list.append(item);
+  }
+  return list;
+}
+
+function buildGuideTable({ header, rows }, section) {
+  const scroll = el('div', 'guide-table');
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'group');
+  scroll.setAttribute('aria-label', section);
+  const table = el('table');
+  if (header) {
+    const head = table.createTHead().insertRow();
+    for (const label of header) {
+      const cell = el('th', '', label);
+      cell.scope = 'col';
+      head.append(cell);
+    }
+  }
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    values.forEach((value, index) => {
+      const rowLabel = index === 0 && !header?.[0];
+      const cell = el(rowLabel ? 'th' : 'td');
+      if (rowLabel) cell.scope = 'row';
+      if (index === 0 && value.startsWith('/')) cell.append(el('code', '', value));
+      else cell.textContent = value;
+      row.append(cell);
+    });
+  }
+  scroll.append(table);
+  return scroll;
+}
+
+function renderGuideBlocks(body, article) {
+  body.classList.add('guide-flow');
+  let section = article.title;
+  for (const block of guideBlocks(article.text)) {
+    if (block.type === 'heading') {
+      section = block.text;
+      body.append(el('h3', '', section));
+    } else if (block.type === 'ul' || block.type === 'ol') {
+      const list = el(block.type);
+      for (const item of block.items) list.append(el('li', '', item));
+      body.append(list);
+    } else if (block.type === 'table') {
+      body.append(buildGuideTable(block, section));
+    } else {
+      body.append(el('p', '', block.text));
+    }
+  }
+}
+
 function renderGuideArticle(articleId, { focus = false } = {}) {
   const article = guide.byId.get(articleId);
   if (!article) return;
@@ -1458,9 +1543,27 @@ function renderGuideArticle(articleId, { focus = false } = {}) {
   }
 
   const body = el('div', 'guide-article__body');
-  body.textContent = article.text; // full wiki text, readable pre-wrap, never markup
+  const joinSteps = articleId === 'how-to-join' && guide.byId.has('modpack')
+    && document.getElementById('how-to-join')?.content.firstElementChild;
+  if (joinSteps) body.append(joinSteps.cloneNode(true));
+  else if (topicName === 'Rules') body.append(buildGuideRules(article.text) ?? article.text);
+  else if (articleId === 'how-to-join' || articleId === 'modpack') body.textContent = article.text;
+  else renderGuideBlocks(body, article);
   dom.guideReader.replaceChildren(crumbs, title, chips, body);
-  const links = buildArticleLinks(article, guide.renderedIds);
+  let relatedArticle = article;
+  const modpack = articleId === 'modpack' && document.getElementById('modpack-install')?.content.cloneNode(true);
+  if (modpack) {
+    for (const image of modpack.querySelectorAll('img')) {
+      image.onload = () => { image.hidden = false; };
+    }
+    body.replaceWith(modpack);
+    // The topic chips already link to How to Join and the tutorial provides the download.
+    if (Array.isArray(article.links)) {
+      relatedArticle = { ...article, links: article.links.filter(link =>
+        link?.id !== 'how-to-join' && !LOCAL_DOWNLOAD_RE.test(link?.url)) };
+    }
+  }
+  const links = !joinSteps && buildArticleLinks(relatedArticle, guide.renderedIds);
   if (links) dom.guideReader.append(links);
   renderGuideRail();
   if (focus) title.focus({ preventScroll: true });
@@ -1580,10 +1683,11 @@ async function loadGuideArticles() {
   if (dom.guideSearch) dom.guideSearch.disabled = false;
   if (dom.guideCountPill) dom.guideCountPill.textContent = `${guide.articles.length} articles · ${guide.topics.length} topics`;
 
-  const initialId = guideIdFromHash();
-  const startId = initialId && byId.has(initialId) ? initialId : defaultGuideId();
+  const initialId = resolveGuideId(guideIdFromHash());
+  const startId = initialId || defaultGuideId();
+  if (initialId) canonicalizeGuideHash(initialId);
   if (startId) renderGuideArticle(startId, { focus: Boolean(initialId) });
-  if (initialId && byId.has(initialId)) scrollGuideIntoView();
+  if (initialId) scrollGuideIntoView();
 }
 /* ---------- Freshness, ticker & state application ---------- */
 function updateCacheAges(state, now) {

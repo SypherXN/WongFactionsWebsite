@@ -1121,6 +1121,74 @@ button.rank-row:active { transform: scale(0.995); }
   max-width: 72ch; margin-top: 1.1rem; color: #cbd5e1;
   font-size: 0.93rem; line-height: 1.78; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2;
 }
+.guide-flow { max-width: none; }
+.guide-flow > :not(.guide-table) { max-width: 72ch; }
+.guide-flow > * + * { margin-top: 0.9rem; }
+.guide-flow h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.015em; }
+.guide-flow * + h3 { margin-top: 1.8rem; }
+.guide-flow h3 + * { margin-top: 0.5rem; }
+.guide-flow ul, .guide-flow ol { padding-left: 1.5rem; line-height: 1.65; }
+.guide-flow ul { list-style: disc; }
+.guide-flow ol { list-style: decimal; }
+.guide-flow li { padding-left: 0.25rem; }
+.guide-flow li + li { margin-top: 0.5rem; }
+.guide-flow li::marker { color: var(--rose); font-weight: 700; }
+.guide-table {
+  max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain;
+  border: 1px solid var(--glass-border); border-radius: 0.8rem; background: rgba(9, 13, 24, 0.25);
+}
+.guide-table table {
+  width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;
+  line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: normal;
+}
+.guide-table th, .guide-table td { padding: 0.65rem 0.8rem; text-align: left; vertical-align: top; }
+.guide-table table:has(th:nth-child(3)) { min-width: 30rem; }
+.guide-table table:has(th:nth-child(4)) { min-width: 40rem; }
+.guide-table thead { background: var(--rose-soft); color: var(--rose); }
+.guide-table thead th { font-size: 0.8rem; font-weight: 700; }
+.guide-table thead + tbody, .guide-table tbody tr + tr { border-top: 1px solid var(--glass-border); }
+.guide-table tbody :is(th, td):first-child { color: var(--text); font-weight: 600; }
+.guide-table code { font-size: 0.84rem; color: var(--rose); }
+.guide-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+.guide-rules { list-style: disc; padding-left: 1.15rem; white-space: normal; line-height: 1.6; }
+.guide-rules li { padding: 0.85rem 0 0.85rem 0.35rem; }
+.guide-rules li:first-child { padding-top: 0; }
+.guide-rules li + li { border-top: 1px solid var(--glass-border); }
+.guide-rules li::marker { color: var(--rose); }
+.guide-rules strong { display: block; margin-bottom: 0.2rem; font-size: 1rem; line-height: 1.4; }
+.modpack-facts {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; list-style: none;
+  font-size: 0.8rem; font-weight: 600; color: var(--text);
+}
+.modpack-facts li {
+  padding: 0.25rem 0.65rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border);
+}
+.modpack-facts li:first-child { color: var(--rose); background: var(--rose-soft); border-color: var(--rose-line); }
+.modpack-install { white-space: normal; padding-bottom: 1.25rem; border-bottom: 1px solid var(--glass-border); }
+.modpack-list { white-space: normal; line-height: 1.55; }
+.modpack-list h4 { margin: 1.6rem 0 0.45rem; font-size: 1rem; color: var(--rose); }
+.modpack-list dl { display: grid; grid-template-columns: 34% 1fr; margin: 0; }
+.modpack-list dt, .modpack-list dd { margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--glass-border); }
+.modpack-list dt { padding-right: 1rem; color: var(--text); font-weight: 650; }
+.modpack-list ul { margin-top: 0.6rem; padding-left: 1.2rem; columns: 14rem 2; list-style: disc; }
+.modpack-list li { break-inside: avoid; padding-block: 0.15rem; }
+.modpack-list li::marker { color: var(--rose); }
+@media (max-width: 600px) {
+  .modpack-list dl { display: block; }
+  .modpack-list dt { padding-bottom: 0.1rem; }
+  .modpack-list dd { border: 0; padding-top: 0; }
+}
+.guide-article__body :is(h3, strong) { color: var(--text); }
+.guide-steps { white-space: normal; padding-left: 1.5rem; list-style: decimal; }
+.guide-steps li { margin-top: 0.75rem; padding-left: 0.3rem; }
+.guide-steps li::marker { color: var(--rose); font-weight: 700; }
+.guide-steps h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.5; margin-bottom: 0.2rem; }
+.modpack-install a { color: var(--rose); text-decoration: underline; text-underline-offset: 0.2em; }
+.modpack-install a:hover { color: var(--text); }
+.modpack-install img:not([hidden]) {
+  display: block; max-width: min(100%, 26rem); height: auto; margin-top: 0.5rem; border-radius: 0.5rem;
+}
 .guide-state { max-width: 44ch; }
 .guide-state__title { color: var(--text); font-size: 1rem; font-weight: 650; line-height: 1.4; }
 .guide-state__text { margin-top: 0.35rem; color: var(--text-2); font-size: 0.86rem; line-height: 1.65; }

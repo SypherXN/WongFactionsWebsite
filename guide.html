@@ -473,6 +473,130 @@
             <p class="guide-state__text">Loading the guide…</p>
           </article>
         </div>
+        <template id="how-to-join">
+          <ol class="guide-steps">
+            <li>
+              <h3>Ask to join the whitelist</h3>
+              <p>Send Wong your Minecraft username and ask him to whitelist you and share the private server address.</p>
+            </li>
+            <li>
+              <h3>Use the modpack (optional)</h3>
+              <p>You can play without mods. For the list of mods and setup instructions, see the <a class="related-link" href="#guide-modpack" data-guide-article="modpack">Modpack guide</a>.</p>
+            </li>
+            <li>
+              <h3>Add the server</h3>
+              <p>In Minecraft, open <strong>Multiplayer → Add Server</strong>. Paste the address Wong sent you into <strong>Server Address</strong> and click <strong>Done</strong>.</p>
+            </li>
+            <li>
+              <h3>Join the server</h3>
+              <p>Select the server in your Multiplayer list and click <strong>Join Server</strong>. On your first visit, you’ll appear at spawn.</p>
+            </li>
+          </ol>
+        </template>
+        <template id="modpack-install">
+          <ul class="modpack-facts">
+            <li>Optional</li>
+            <li>Minecraft 26.2</li>
+            <li>Fabric</li>
+            <li>At least 4 GB of RAM</li>
+          </ul>
+          <section class="guide-article__body modpack-install">
+            <h3>Install the modpack</h3>
+            <ol class="guide-steps">
+              <li>Download and install the <a href="https://modrinth.com/app" target="_blank" rel="noopener noreferrer">Modrinth App</a>.</li>
+              <li>Download <a href="downloads/wong-factions-1.0.0.mrpack" download="Wong Factions 1.0.0.mrpack">Wong Factions 1.0.0.mrpack</a>.</li>
+              <li>Open Modrinth, go to <strong>Home</strong> and click <strong>New Instance</strong>.
+                <img hidden src="assets/modpack-new-instance.png" width="247" height="73" alt="New Instance button on Modrinth Home">
+              </li>
+              <li>In <strong>Create Instance</strong>, choose <strong>Upload a modpack</strong>.
+                <img hidden src="assets/modpack-upload.png" width="843" height="981" alt="Upload a modpack option in the Create Instance window">
+              </li>
+              <li>Select <strong>Wong Factions 1.0.0.mrpack</strong> on your computer.
+                <img hidden src="assets/modpack-select-file.png" width="267" height="45" alt="Wong Factions 1.0.0.mrpack selected in the file picker">
+              </li>
+              <li>If Modrinth asks you to confirm, choose <strong>Install anyway</strong> only if the prompt is for the Wong Factions pack you downloaded above.</li>
+              <li>Once installation finishes, click <strong>Play</strong> on the Wong Factions instance whenever you want to start.
+                <img hidden src="assets/modpack-play.png" width="148" height="81" alt="Play button for the installed instance">
+              </li>
+            </ol>
+          </section>
+          <section class="guide-article__body modpack-list">
+            <h3>47 mods, including libraries</h3>
+            <p>All of these mods are allowed on the server, including the <strong>Litematica Printer</strong>.</p>
+
+            <h4>Performance and graphics</h4>
+            <dl>
+              <dt>Sodium</dt><dd>Faster rendering</dd>
+              <dt>Sodium Extra</dt><dd>Extra video settings for Sodium</dd>
+              <dt>Reese's Sodium Options</dt><dd>A cleaner settings screen for Sodium</dd>
+              <dt>Iris Shaders</dt><dd>Lets you use shader packs</dd>
+              <dt>ImmediatelyFast</dt><dd>Speeds up the game's drawing of the HUD and text</dd>
+              <dt>BadOptimizations</dt><dd>General performance improvements</dd>
+              <dt>Entity Culling</dt><dd>Skips drawing mobs you can't see</dd>
+              <dt>Lithium</dt><dd>Optimizes game logic</dd>
+              <dt>FerriteCore</dt><dd>Lower memory use</dd>
+              <dt>Dynamic FPS</dt><dd>Drops FPS when the game is unfocused or idle</dd>
+              <dt>Bobby</dt><dd>Caches visited server chunks locally for higher render distance</dd>
+              <dt>Cubes Without Borders</dt><dd>Adds borderless fullscreen for easier Alt-Tab</dd>
+            </dl>
+
+            <h4>Building and schematics</h4>
+            <dl>
+              <dt>Litematica</dt><dd>Shows schematics in the world as a ghost to build from</dd>
+              <dt>Litematica Printer</dt><dd>Places blocks from a schematic for you. Allowed</dd>
+              <dt>Tweakeroo</dt><dd>Placement helpers, hotkeys and tool switching</dd>
+              <dt>MiniHUD</dt><dd>On-screen info and overlays such as light levels and chunk borders</dd>
+              <dt>WorldEditCUI</dt><dd>Draws WorldEdit selections</dd>
+              <dt>MaLiLib</dt><dd>Library that Litematica, Tweakeroo and MiniHUD need</dd>
+            </dl>
+
+            <h4>Maps and navigation</h4>
+            <dl>
+              <dt>Xaero's Minimap</dt><dd>A minimap with waypoints. Players are hidden in the pack config</dd>
+              <dt>Xaero's World Map</dt><dd>A full map of the areas you've explored</dd>
+            </dl>
+
+            <h4>Interface and quality of life</h4>
+            <dl>
+              <dt>AppleSkin</dt><dd>Shows food and saturation values</dd>
+              <dt>BetterF3</dt><dd>A clearer debug screen</dd>
+              <dt>Durability Tooltip</dt><dd>Shows an item's durability in its tooltip</dd>
+              <dt>Inventory HUD+</dt><dd>Shows your armor and items on screen</dd>
+              <dt>Inventory Essentials</dt><dd>Better inventory handling</dd>
+              <dt>Mouse Tweaks</dt><dd>Faster item moving with the mouse</dd>
+              <dt>Controlling</dt><dd>A searchable key bindings menu</dd>
+              <dt>Vanilla Keybind Manager</dt><dd>Finds conflicts between Minecraft controls and MaLiLib hotkeys. Open it with <kbd>]</kbd> + <kbd>C</kbd></dd>
+              <dt>Ping Display</dt><dd>Shows numeric ping in the Tab player list</dd>
+              <dt>More Chat History</dt><dd>Extends chat scrollback from 100 to 16,384 messages without changing chat formatting</dd>
+              <dt>Shulker Box Tooltip</dt><dd>Preview shulker box contents on hover</dd>
+              <dt>Tooltip Scroll</dt><dd>Scroll through tall item tooltips with the mouse wheel</dd>
+              <dt>Mod Menu</dt><dd>Lists installed mods and opens their config screens</dd>
+            </dl>
+
+            <h4>Other</h4>
+            <dl>
+              <dt>Simple Voice Chat</dt><dd>Proximity voice chat</dd>
+              <dt>Simple World Downloader</dt><dd>Saves a copy of the world you're in</dd>
+              <dt>Replay Mod</dt><dd>Records gameplay so you can watch it back, for example cannon shots</dd>
+              <dt>Replay Voice Chat</dt><dd>Includes Simple Voice Chat audio in Replay Mod recordings</dd>
+              <dt>Sound Physics Remastered</dt><dd>Realistic sound occlusion and reverb</dd>
+              <dt>Subtle Effects</dt><dd>Cosmetic particle and ambiance effects (toggleable)</dd>
+            </dl>
+
+            <h4>Libraries</h4>
+            <p>These only exist so other mods work.</p>
+            <ul>
+              <li>Fabric API</li>
+              <li>Cloth Config</li>
+              <li>Balm</li>
+              <li>Searchables</li>
+              <li>SuperMartijn642's Config Lib</li>
+              <li>Fzzy Config</li>
+              <li>Placeholder API</li>
+              <li>Fabric Language Kotlin</li>
+            </ul>
+          </section>
+        </template>
         <noscript>
           <p class="guide-state__text">The server guide needs JavaScript to display its articles.</p>
         </noscript>
