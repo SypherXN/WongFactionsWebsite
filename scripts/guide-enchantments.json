@@ -2,10 +2,10 @@
  "source": {
   "project": "WongFactionsGear",
   "file": "paper/src/main/resources/Enchantments.yml",
-  "sha256": "32e3c13f51f305375cc7d8f2e6bbeb4236f4b008b8478a2f9d65006129af4721",
+  "sha256": "1c9e5e8394b1088b8b69b2adc2a4ce3bf10122d06110a3ceea9328f43c780612",
   "rarityFormat": 2,
   "commit": "2dc5634",
-  "note": "Working tree at snapshot time had uncommitted changes to Enchantments.yml and CEnchantments.java; values are from those files, not from the commit alone."
+  "note": "Refreshed from the working tree (uncommitted changes to Enchantments.yml and CEnchantments.java on top of commit 2dc5634); values are from those files, not from the commit alone. The Blacksmith, Cactus and Rocket Escape descriptions are clarified against Java behavior. Ender Shift alone was refreshed from a later working-tree Enchantments.yml (SHA-256 a9141fced2dfef092e530f7d7d548385c932f2a7d156f90b21e95621d03eeccd) and its matching Java logic."
  },
  "tiers": {
   "Simple": [
@@ -37,7 +37,7 @@
     "name": "Cactus",
     "max": 3,
     "item": "Armor",
-    "text": "A direct enemy hit can deal 1 HP per level back to the attacker. Stacking: Each piece can trigger its own retaliation."
+    "text": "A direct enemy hit can deal 1 HP per level back to the attacker (6%, 13% or 20% per piece). The attacker's own Protection and Resistance reduce it. Stacking: Each piece can trigger its own retaliation."
    },
    {
     "name": "Confusion",
@@ -255,7 +255,7 @@
     "name": "Ender Shift",
     "max": 3,
     "item": "Helmets, Boots",
-    "text": "At low health you gain max hearts and Speed. The highest worn level counts and it ends once you recover. Stacking: Highest level across helmet and boots; no added boost."
+    "text": "Activates automatically at 35% health or less and ends once you recover above 40%. Adds two hearts to your maximum health at every level. Level I gives Speed I and Regeneration I, level II gives Speed I and Regeneration II, and level III gives Speed II and Regeneration II. Stacking: Only the highest level worn across helmet and boots counts."
    },
    {
     "name": "Farcast",
@@ -557,7 +557,7 @@
     "name": "Rocket Escape",
     "max": 3,
     "item": "Boots",
-    "text": "A direct hit at low health launches you up before damage. Higher levels launch higher, cool down faster and resist falls. Stacking: One eligible armor slot; copies do not stack."
+    "text": "A direct hit at low health launches you up one tick later, only if you survive the hit. It also heals you up to 10 HP over 2.5 seconds and gives you 10 seconds of fall damage immunity. Higher levels launch higher and cool down faster. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Shackle",
@@ -885,7 +885,7 @@
     "name": "Blacksmith",
     "max": 5,
     "item": "Axes",
-    "text": "On a proc against a player, the hit deals 50% damage by default and repairs your most damaged worn armor piece by 1 (2 at IV and V) durability. Stacking: Main hand only; copies do not stack."
+    "text": "On a proc against a player, the hit keeps its full damage and tries to wear each enemy armor piece by 1 (2 at IV and V) extra durability. Armor mitigation can prevent or reduce that wear. Only the wear that actually lands repairs your own damaged armor, up to that much per piece. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Blight",
@@ -944,7 +944,7 @@
    {
     "name": "Drunk",
     "max": 3,
-    "item": "Armor",
+    "item": "Helmets",
     "text": "Strength, Mining Fatigue and Slowness equal to the level while worn. Stacking: Highest worn copy counts; levels do not add."
    },
    {
@@ -974,7 +974,7 @@
    {
     "name": "Hulk",
     "max": 2,
-    "item": "Armor",
+    "item": "Chestplates",
     "text": "Strength, Resistance and Slowness equal to the level while worn. Stacking: Highest worn copy counts; levels do not add."
    },
    {
