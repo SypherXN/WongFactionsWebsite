@@ -307,9 +307,22 @@ export function buildArticle({ section, filename, source }, knownIds, slugsById)
   if (!text) throw new Error(`Empty article: ${filename}`);
   // Site policy added after the wiki was retired.
   if (id === 'rules') {
+    text = text.replace(
+      'The server modpack is allowed, including the Litematica Printer.',
+      'The server modpack is allowed, including the Litematica Printer, Freecam and Auto Clicker.',
+    );
     text = text.replace(/^- Auto clickers are allowed\..*$/m,
-      "- Auto clickers are for mob grinding only. Don't use auto clickers in PvP. Other macros that play for you are not allowed.");
+      "- The Auto Clicker mod is for mob grinding only, not PvP. Other macros that play for you are not allowed.");
     text += "\n- Keep modpack settings fair. Don't change settings in ways that give you an unfair advantage, such as showing other players' locations in Xaero's Minimap or enabling Litematica Printer to place blocks in midair.";
+  }
+  if (id === 'modpack') {
+    text = text.replace('47 mods, including libraries.', '49 mods, including libraries, plus Complementary Reimagined shaders.')
+      .replace('All of these mods are allowed on the server, including the Litematica Printer.',
+        'All of these mods and the included shader pack are allowed on the server, including the Litematica Printer, Freecam and Auto Clicker.')
+      .replace('Subtle Effects — Cosmetic particle and ambiance effects (toggleable)',
+        'Subtle Effects — Cosmetic particle and ambiance effects (toggleable)\nFreecam — Moves your camera separately from your character to fly around and inspect builds. Toggle with F4\nAuto Clicker — Automates left or right clicking with configurable speed and cooldown support. Toggle with I; settings with O. For mob grinding only, not PvP')
+      .replace('Mod — What it does\nSodium — Faster rendering',
+        'Included shader pack: Complementary Reimagined, enabled by default through Iris. Change or disable it in the Iris shader menu.\n\nMod — What it does\nSodium — Faster rendering');
   }
   if (id === 'factions-explosions') {
     text = `Primed TNT despawns without exploding if it goes above the sky limit.\n\n${text}`;
