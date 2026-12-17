@@ -71,10 +71,16 @@ test('the five enchantment tier tabs list every current enchantment exactly once
   })) assert.equal(tierOf.get(name), tier, name);
   assert.ok(!tierOf.has('Sticky'));
   assert.equal(tierOf.get('Sticky Shot'), 'Elite');
-  const legendary = guideBlocks(byId('gear-enchantments-legendary')).find((b) => b.type === 'table');
-  const descriptions = new Map(legendary.rows.map(([name, , , text]) => [name, text]));
-  assert.equal(descriptions.get('Blight'), 'Hits can make enemies heal 35% less for a few seconds. Higher levels last longer. Default: 35% for 3-5s. Stacking: Main hand only; successful reapplication resets the timer.');
+  const descriptions = new Map(tiers.flatMap((tier) => {
+    const table = guideBlocks(byId(`gear-enchantments-${tier.toLowerCase()}`)).find((b) => b.type === 'table');
+    return table.rows.map(([name, , , text]) => [name, text]);
+  }));
+  assert.equal(descriptions.get('Blight'), 'Hits can make enemies heal 35% less. Default duration at I-III: 3/4/5s. Stacking: Main hand only; a new proc replaces the active effect.');
   assert.equal(descriptions.get('Fast Turn'), 'Hits have a chance to deal extra damage: by default, an extra half of the hit. Stacking: Main hand only; copies do not stack.');
+  assert.equal(descriptions.get('Deep Wounds'), 'While this axe is in your main hand, your Bleed chance is multiplied by 1.25 (1.5, 1.75) by level and max Bleed stacks rise by +1 (+2, +3). Stacking: Needs Bleed on the same weapon; copies do not stack.');
+  assert.equal(descriptions.get('Devour'), 'Hits deal bonus damage to bleeding enemies equal to ((Devour level + 1) x Bleed stacks)%. Always active while the target bleeds. Stacking: Main hand only; copies do not stack.');
+  assert.match(descriptions.get('Harvester'), /^Breaking a mature crop harvests nearby mature crops\./);
+  assert.match(descriptions.get('Green Thumb'), /^Right-clicking a young crop grows it to full maturity\./);
 });
 
 test('Gear Sets page has the six-set table, piece table, commands, and no stale claims', () => {

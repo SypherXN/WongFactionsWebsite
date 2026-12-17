@@ -2,10 +2,10 @@
  "source": {
   "project": "WongFactionsGear",
   "file": "paper/src/main/resources/Enchantments.yml",
-  "sha256": "2ff9e387e67b67ee43cfac489ae761414181dd66e6f655a8b2940079313ad5e8",
+  "sha256": "bce870a3763f0cd338b325c7e76043c09a484751669865c58adbba4a0da0f5b8",
   "rarityFormat": 2,
-  "commit": "09a891e",
-  "note": "Refreshed from the working tree with uncommitted Enchantments.yml, CEnchantments.java and ForkEnchantSettings.java changes on top of commit 09a891e. The Blacksmith, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
+  "commit": "0b42b14",
+  "note": "Refreshed from clean WongFactionsGear commit 0b42b14. The Blacksmith, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
  },
  "tiers": {
   "Simple": [
@@ -19,7 +19,7 @@
     "name": "Auto Smelt",
     "max": 5,
     "item": "Pickaxes",
-    "text": "Mining ore can turn raw metal drops into ingots and grant extra drops. Higher levels can give more items. Stacking: Main hand only; copies do not stack."
+    "text": "Mining ore can turn raw metal drops into ingots and grant extra drops. On a proc, each eligible ore drop can gain up to 1 item per level. With Detonate, only the mined block itself can trigger Auto Smelt. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Bee Keeper",
@@ -31,13 +31,13 @@
     "name": "Blizzard",
     "max": 1,
     "item": "Armor",
-    "text": "When you or a nearby enemy player crosses a block edge, that enemy gets Slow I for 5s by default. Range: 3 blocks per axis by default. Stacking: Pieces share one aura cooldown; one trigger at a time."
+    "text": "Gives a visible enemy player Slowness I for 5s when either of you crosses a block edge and the aura is ready. Default range: 3 blocks per axis. Stacking: Pieces share one aura cooldown; one trigger at a time."
    },
    {
     "name": "Cactus",
     "max": 3,
     "item": "Armor",
-    "text": "A direct enemy hit can deal 1 HP per level back to the attacker (6%, 13% or 20% per piece). The attacker's own Protection and Resistance reduce it. Stacking: Each piece can trigger its own retaliation."
+    "text": "A direct enemy hit can deal 1 HP per level back to the attacker (6%, 13% or 20% chance per piece at I-III). The attacker's own Protection and Resistance reduce it. Stacking: Each piece can trigger its own retaliation."
    },
    {
     "name": "Confusion",
@@ -55,13 +55,13 @@
     "name": "Experience",
     "max": 3,
     "item": "Pickaxes",
-    "text": "Blocks that drop XP can give extra XP. Higher levels give more bonus XP. Stacking: Main hand only; copies do not stack."
+    "text": "Blocks that already drop XP can grant bonus XP equal to 2 plus the enchant level. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Explosive",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow impacts can explode and damage nearby enemies. Higher levels deal more blast damage. Stacking: Fired bow only; these three can add to the same blast."
+    "text": "Arrow impacts or melee strikes with this bow can blast enemies within 3 blocks for 3 HP at level I, plus 0.5 HP per level above I. Stacking: Blast damage adds with Infernal and Hellfire."
    },
    {
     "name": "Famished",
@@ -79,7 +79,7 @@
     "name": "Harvester",
     "max": 1,
     "item": "Hoes",
-    "text": "Currently does not harvest nearby crops. Stacking: Main hand only; copies do not stack."
+    "text": "Breaking a mature crop harvests nearby mature crops. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Haste",
@@ -97,13 +97,13 @@
     "name": "Healing",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow hits restore health to allies. Higher levels heal more; the arrow can still deal damage. Stacking: Fired bow only; copies do not stack."
+    "text": "An arrow that reaches an ally heals 1 HP plus 1 HP per level a tick later. Works even when friendly fire is blocked. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Infernal",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow impacts can damage and ignite nearby enemies. Higher levels make them burn longer. Stacking: Fired bow only; these three can add to the same blast."
+    "text": "Arrow impacts or melee strikes with this bow can blast enemies within 2 blocks for 1 HP and ignite them for 3/4/5s at levels I-III. Stacking: Blast damage adds with Explosive and Hellfire."
    },
    {
     "name": "Infestation",
@@ -115,19 +115,19 @@
     "name": "Insomnia",
     "max": 1,
     "item": "Swords",
-    "text": "Hits have a chance to give an enemy player Slowness II, Mining Fatigue II and Nausea for 3 seconds. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack."
+    "text": "Damaging strikes (not sweeps) can give an enemy player Slowness II, Mining Fatigue II and Nausea for 3 seconds. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Intimidate",
     "max": 2,
     "item": "Armor",
-    "text": "When you or a nearby enemy player crosses a block edge, the enemy gets Weakness I (stronger with level) for 3s by default. Stacking: Pieces share one aura cooldown; one trigger at a time."
+    "text": "Gives a visible enemy player Weakness I-II for 3s when either of you crosses a block edge and the aura is ready. Default range: 3 blocks per axis. Stacking: Pieces share one aura cooldown; one trigger at a time."
    },
    {
     "name": "Lightning",
     "max": 1,
     "item": "Bows",
-    "text": "Arrow impacts can call down lightning that damages nearby enemies, but not the enemy hit directly by the arrow. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow impacts can call down lightning, dealing 5 HP to enemies within 2 blocks per axis, excluding the direct target. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Molten",
@@ -145,7 +145,7 @@
     "name": "Nutrition",
     "max": 3,
     "item": "Swords",
-    "text": "Hits can raise your saturation. They do not add hunger points. Stacking: Main hand only; copies do not stack."
+    "text": "Hits can add 2 saturation per level, up to 20. Hunger points are unchanged. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Obliterate",
@@ -163,13 +163,13 @@
     "name": "Planter",
     "max": 1,
     "item": "Hoes",
-    "text": "Right-click farmland or soul sand to plant, or plant while tilling. Uses the off-hand first, then hotbar left to right. Stacking: Main hand only; copies do not stack."
+    "text": "Right-click dirt, grass or farmland to plant crops (soul sand for nether wart), or plant in a 3x3 area with Tiller. Uses the off-hand first, then the hotbar. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Radiant",
     "max": 3,
     "item": "Armor",
-    "text": "When you or a nearby enemy player crosses a block edge, the enemy ignites for 5s by default. Stacking: Pieces share one aura cooldown; one trigger at a time."
+    "text": "Can ignite a visible enemy player for 5s when either of you crosses a block edge. Default range: 3 blocks per axis. Stacking: Pieces share one aura cooldown; one trigger at a time."
    },
    {
     "name": "Recover",
@@ -181,7 +181,7 @@
     "name": "Self Destruct",
     "max": 5,
     "item": "Armor",
-    "text": "When a player kills you in a combat area, your death blast damages and knocks back enemies and destroys unprotected drops. Stacking: Each worn piece triggers a separate blast."
+    "text": "When a player kills you in a combat area, your death blast damages and knocks back nearby enemies and clears nearby items already on the ground. It does not delete your death drops. Stacking: Each worn piece triggers a separate blast."
    },
    {
     "name": "Thundering Blow",
@@ -199,13 +199,13 @@
     "name": "Tree Feller",
     "max": 5,
     "item": "Axes",
-    "text": "Breaking a log can fell logs linked by logs or leaves. Higher levels cut more: up to 5 extra logs per level + 1 by default, within a limited reach. Stacking: Main hand only; copies do not stack."
+    "text": "Breaking a log can fell logs linked by logs or leaves. Higher levels cut more: up to 5 extra logs per level + 1 by default, within 5 blocks on each horizontal axis. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Unfocus",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow hits can weaken the target's bow and crossbow damage. Higher levels weaken it more and last longer. Stacking: Fired bow only; repeat hits extend the effect, not add copies."
+    "text": "Landed arrows or melee strikes with this bow can weaken the target's arrow and trident hits, not melee hits. Default: 10% less damage per level for 2 seconds per level. Stacking: Repeat procs keep the strongest reduction and latest expiry."
    }
   ],
   "Unique": [
@@ -213,7 +213,7 @@
     "name": "Acid Rain",
     "max": 3,
     "item": "Armor",
-    "text": "When you or a nearby enemy player crosses a block edge, a chance to poison them (Poison II for 4s by default). Stacking: Pieces share one aura cooldown; one trigger at a time."
+    "text": "Can give a visible enemy player Poison II for 4s when either of you crosses a block edge. Default range: 3 blocks per axis. Stacking: Pieces share one aura cooldown; one trigger at a time."
    },
    {
     "name": "Berserk",
@@ -225,31 +225,31 @@
     "name": "Charge",
     "max": 5,
     "item": "Swords",
-    "text": "Killing a player grants you and nearby allies Speed II for 10 seconds. The range grows with the level. Stacking: Main hand only; copies do not stack."
+    "text": "Killing a player grants you and nearby allies Speed II for 10 seconds. Range: 4 blocks plus level per axis. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Commander",
     "max": 5,
     "item": "Helmets",
-    "text": "Moving can give you and nearby allies Haste II for 3s. Range: 4 blocks plus level, at most once per second. Stacking: One eligible armor slot; copies do not stack."
+    "text": "Cross a block edge horizontally to give yourself and nearby allies Haste II for 3 seconds. Range: 4 blocks plus level per axis. Cooldown: 1 second. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Creeper Armor",
     "max": 3,
     "item": "Armor",
-    "text": "Explosion protection stacks across pieces (default 33%/67%/100% at I-III). A level III piece blocks blast knockback and can heal 1 HP per 3s when an explosion hits you. Stacking: Blast reduction adds up; highest level sets the other effects."
+    "text": "Cuts blast damage, including bow splash: 33/67/100% per piece at I-III, up to 100% total by default. A level III piece blocks blast knockback and can heal 1 HP per 3s when an explosion hits you. Stacking: Blast reduction adds up; highest level sets the other effects."
    },
    {
     "name": "Curse",
     "max": 5,
     "item": "Chestplates",
-    "text": "At low health, fills in missing Strength I, Slowness I and Resistance I; II at V. Briefly lingers after recovery, then re-arms. Stacking: One eligible armor slot; copies do not stack."
+    "text": "At low health, fills in missing Strength I, Slowness I and Resistance I (Resistance II at V). Triggers at or below 20/25/30/35/40% health at I-V. Rearms 5 percentage points above that cut. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Deep Wounds",
     "max": 3,
     "item": "Axes",
-    "text": "While this axe is in your main hand, your Bleed chance is multiplied by 1.25 (1.5, 1.75) by level. Stacking: Needs Bleed on the same weapon; copies do not stack."
+    "text": "While this axe is in your main hand, your Bleed chance is multiplied by 1.25 (1.5, 1.75) by level and max Bleed stacks rise by +1 (+2, +3). Stacking: Needs Bleed on the same weapon; copies do not stack."
    },
    {
     "name": "Ender Shift",
@@ -261,7 +261,7 @@
     "name": "Farcast",
     "max": 5,
     "item": "Bows",
-    "text": "With this bow in your main hand, melee hits can push attackers away. Triggers more often at low health. Default: 40% health or less, 3s cooldown. Stacking: Main hand only; copies do not stack."
+    "text": "With this bow in your main hand, melee hits can push attackers away. Triggers more often at low health. Default: 1.5x chance at 40% health or less, with a 3s cooldown. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Featherweight",
@@ -279,7 +279,7 @@
     "name": "Greatsword",
     "max": 5,
     "item": "Swords",
-    "text": "Deals 4% more melee damage per level to enemies holding a bow or crossbow by default. Stacking: Main hand only; copies do not stack."
+    "text": "Deals 4% more melee damage per level to enemies holding a bow or crossbow in their main hand. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Heavy",
@@ -291,7 +291,7 @@
     "name": "Hell Forged",
     "max": 4,
     "item": "Armor, Swords, Bows, Axes, Pickaxes, and Shovels",
-    "text": "Moving can repair an enchanted held or worn item, 1 durability per level, at most once per second. Stacking: Held and worn items share one repair cooldown."
+    "text": "Crossing a block edge horizontally can repair a worn item or an item in either hand by 1 durability per level. At most once per second. Stacking: Held and worn items share one repair cooldown."
    },
    {
     "name": "Lifebloom",
@@ -309,13 +309,13 @@
     "name": "Pacify",
     "max": 4,
     "item": "Bows",
-    "text": "Arrow hits can stop enemy players from building Rage. Higher levels keep them from building it longer. Stacking: Fired bow only; repeat hits extend the effect, not add copies."
+    "text": "Landed arrows or melee strikes with this bow can stop an enemy player gaining Rage. Existing Rage cannot time out while Pacify is active. Default duration: 1/1.7/2.3/3s at I-IV. Stacking: Repeat procs keep the latest expiry; durations do not add."
    },
    {
     "name": "Plague Carrier",
     "max": 8,
     "item": "Leggings",
-    "text": "At low health, poisons unpoisoned enemies around you and may summon creepers that blast enemies after a delay. More at higher levels; re-arms after recovery or timeout. Stacking: One eligible armor slot; copies do not stack."
+    "text": "At 30% health or less, gives nearby unpoisoned enemies Poison I for 4s. Summons creepers that burst after 4s for 4 HP to enemies within 3 blocks. More creepers at IV and VII. Cooldown: 60s. Rearms above 50% health or after 10m. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Poisoned",
@@ -327,31 +327,31 @@
     "name": "Pull",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow hits can pull enemies toward you. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow hits or melee strikes with this bow can pull enemies toward you. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Ragdoll",
     "max": 4,
     "item": "Armor",
-    "text": "A landed enemy melee hit pushes you away from the attacker. The highest worn level pushes harder. Not arrows or hazards. Stacking: Highest worn level counts; copies do not add."
+    "text": "A landed enemy melee hit pushes you away from the attacker. The highest worn level pushes harder. Not arrows or hazards. Cooldown: 1s. Stacking: Highest worn level counts; copies do not add."
    },
    {
     "name": "Ravenous",
     "max": 5,
     "item": "Axes",
-    "text": "Your hits while not full restore 2 hunger per level, up to a full bar. It never lowers your hunger. Stacking: Main hand only; copies do not stack."
+    "text": "If you are not full, hits can restore 2 food points per level, up to a full bar. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Revenge",
     "max": 1,
     "item": "Swords",
-    "text": "When an ally dies near you while you hold this, you gain Speed II, Regeneration I and Haste II for 5 seconds. Radius: 10 blocks. Stacking: Main hand only; copies do not stack."
+    "text": "When an ally dies near you while you hold this, you gain Speed II, Regeneration I and Haste II for 5 seconds. Range: 10 blocks per axis. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Sand Storm",
     "max": 1,
     "item": "Armor",
-    "text": "When you or a nearby enemy player crosses a block edge, a chance to blind them for 10s by default. Stacking: Pieces share one aura cooldown; one trigger at a time."
+    "text": "Can blind a visible enemy player for 10s when either of you crosses a block edge. Default range: 3 blocks per axis. Stacking: Pieces share one aura cooldown; one trigger at a time."
    },
    {
     "name": "Skill Swipe",
@@ -375,7 +375,7 @@
     "name": "Stripper",
     "max": 3,
     "item": "Axes",
-    "text": "Right-click a log to strip up to 4 connected logs, +2 per level. Costs 1 durability by default. Stacking: Main hand only; copies do not stack."
+    "text": "Right-click a log to strip up to 4/6/8 connected logs of that type at levels I-III, including the first. Costs 1 durability per use by default. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Tamer",
@@ -405,13 +405,13 @@
     "name": "Vampire",
     "max": 3,
     "item": "Swords",
-    "text": "A strike has a chance to heal you 1 HP per level after 3 seconds. By default, only one heal can be pending. Stacking: Main hand only; copies do not stack."
+    "text": "A strike has a chance to heal you 1 HP per level after 3 seconds. Only one heal can be pending. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Virus",
     "max": 4,
     "item": "Bows",
-    "text": "Arrow hits can extend active Poison and Wither and remove Regeneration. At least one timed debuff must be active. Higher levels add more time. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow hits or melee strikes with this bow can extend timed Poison and Wither by 25% of remaining time per level, up to 20 seconds by default. At least one must be active; a proc also strips Regeneration. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Voodoo",
@@ -449,7 +449,7 @@
     "name": "Bulwark",
     "max": 3,
     "item": "Chestplates",
-    "text": "The first hit after a 9 second cooldown is 30% absorbed. Higher levels absorb more. Stacking: Chestplate only; copies do not stack."
+    "text": "Reduces the next damaging hit by 30/40/50% at levels I-III. Cooldown: 9 seconds, spent only when a damaging hit lands. Stacking: Chestplate only; copies do not stack."
    },
    {
     "name": "Clarity",
@@ -473,7 +473,7 @@
     "name": "Demon Forged",
     "max": 4,
     "item": "Axes",
-    "text": "Landed axe hits on players can inflict an armor vulnerability debuff that scales with damage, increasing durability wear. Stacking: Main hand only; copies do not stack."
+    "text": "Landed hits on enemy players can raise armor wear for 4s, from 1.25x to 2x. Harder hits cause more wear. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Enrage",
@@ -491,7 +491,7 @@
     "name": "Green Thumb",
     "max": 3,
     "item": "Hoes",
-    "text": "Right-clicking a young crop can wear down the hoe without growing the crop. Stacking: Main hand only; copies do not stack."
+    "text": "Right-clicking a young crop grows it to full maturity. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Hardened",
@@ -503,13 +503,13 @@
     "name": "Hellfire",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow impacts blast nearby enemies and set the direct target on fire. Higher levels deal more blast damage. Up to 5 blasts per second per shooter. Stacking: Fired bow only; these three can add to the same blast."
+    "text": "Arrow impacts or melee strikes with this bow blast enemies within 2 blocks. Default: 1.5 HP at I, plus 0.25 HP per extra level. Only the direct target burns for 3 seconds. Limit: 5 Hellfire blasts per second per player. Stacking: Blast damage adds with Infernal and Explosive."
    },
    {
     "name": "Magnet",
     "max": 1,
     "item": "Axes, Pickaxes, and Shovels",
-    "text": "While this tool is in your main hand, nearby dropped items and XP orbs are pulled toward you once per second. Stacking: Main hand only; copies do not stack."
+    "text": "While this tool is in your main hand, dropped items and XP orbs within 5 blocks per axis are pulled in once per second. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Ninja",
@@ -539,7 +539,7 @@
     "name": "Poison Shot",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow hits can inflict Poison I-III for 5 seconds. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow hits or melee strikes with this bow can inflict Poison I-III for 5 seconds. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Pummel",
@@ -551,19 +551,19 @@
     "name": "Reforged",
     "max": 10,
     "item": "Swords, Bows, Axes, Pickaxes, and Shovels",
-    "text": "Has a chance to prevent durability loss on the held weapon or tool. Stacking: Only the item losing durability counts."
+    "text": "Has a chance to prevent durability loss on this weapon or tool in either hand. Stacking: Only the item losing durability counts."
    },
    {
     "name": "Rocket Escape",
     "max": 3,
     "item": "Boots",
-    "text": "A direct hit at low health launches you up one tick later, only if you survive the hit. It also heals you up to 10 HP over 2.5 seconds and gives you 10 seconds of fall damage immunity. Higher levels launch higher and cool down faster. Stacking: One eligible armor slot; copies do not stack."
+    "text": "A direct enemy hit at 30% health or less launches you up one tick later, only if you survive the hit. It also heals you up to 10 HP over 2.5 seconds and gives you 10 seconds of fall damage immunity. Higher levels launch higher. Default cooldown at I-III: 30/25/20s. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Shackle",
     "max": 3,
     "item": "Swords",
-    "text": "Hits have a chance not to knock back mobs spawned by spawners. Stacking: Only the attacking weapon counts."
+    "text": "Can prevent knockback from your attacks on spawner-spawned mobs, including knockback from Obliterate. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Shockwave",
@@ -575,7 +575,7 @@
     "name": "Snare",
     "max": 1,
     "item": "Bows",
-    "text": "Arrow hits can inflict Slowness II for 5 seconds. Cooldown: 10 seconds. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow hits or melee strikes with this bow can inflict Slowness II for 5 seconds. Cooldown: 10 seconds. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Spirit Link",
@@ -587,7 +587,7 @@
     "name": "Spirits",
     "max": 10,
     "item": "Armor",
-    "text": "Damage from living enemies can summon healing blazes. Nearby allies and you heal near each. More at IV, VII and X. Default: 1 HP every 2s, 30s cooldown. Stacking: Pieces improve the odds of one proc; highest level sets the effect."
+    "text": "Damage from living enemies can summon healing blazes. Nearby allies and you heal each blaze within 4 blocks. More blazes at IV, VII and X. Default: 1 HP every 2s for 10s, with a 30s cooldown. Stacking: Pieces improve the odds of one proc; highest level sets the effect."
    },
    {
     "name": "Springs",
@@ -649,7 +649,7 @@
     "name": "Angelic",
     "max": 5,
     "item": "Armor",
-    "text": "Enemy hits can heal you for 0.5 HP per second for 5 seconds. Cannot refresh while already healing. Stacking: Pieces improve the odds of one proc; highest level sets the effect."
+    "text": "Damage from living enemies can heal you for 0.5 HP per second for 5 seconds. Cannot refresh while already healing. Stacking: Pieces improve the odds, not the size of the heal."
    },
    {
     "name": "Arrow Deflect",
@@ -673,7 +673,7 @@
     "name": "Bleed",
     "max": 6,
     "item": "Axes",
-    "text": "Hits stack bleeding up to 5 stacks by default. Each deals 0.5 HP/s before armor and slows 5%. Stacks refresh and fade after 5 seconds without a hit. Stacking: Main hand only; hits can build Bleed stacks up to its cap."
+    "text": "Landed hits can add one Bleed stack, up to 5 stacks on a target by default. Each deals 0.5 HP/s before armor and slows movement by 5%. All stacks expire 5 seconds after the last successful Bleed proc. Stacking: Main hand only; successful procs add stacks up to the cap."
    },
    {
     "name": "Blessed",
@@ -691,13 +691,13 @@
     "name": "Boom",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow impacts can damage and knock back nearby enemies and clear drops. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow impacts can damage and knock back nearby enemies, clear drops, and remove the arrow. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Bounty",
     "max": 3,
     "item": "Swords",
-    "text": "Killing a mob can pay out a small Vault reward. Player kills never pay. Default: $2-$8 per proc. Stacking: Main hand only; copies do not stack."
+    "text": "Killing a mob can pay out a small Vault reward. Player kills never pay. Default: $2-$8 per proc. Extra mobs from Kill Aura can roll separately. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Cleave",
@@ -709,7 +709,7 @@
     "name": "Crouch",
     "max": 3,
     "item": "Armor",
-    "text": "While sneaking, a direct enemy hit can be reduced. The reduction applies after armor, which then applies again. Stacking: Each successful piece applies another reduction."
+    "text": "While sneaking, each piece can cut a direct enemy hit before armor. Default reduction: 15/20/25% at I-III. Stacking: Each successful piece reduces the remaining damage."
    },
    {
     "name": "Detonate",
@@ -721,13 +721,13 @@
     "name": "Disintegrate",
     "max": 4,
     "item": "Swords",
-    "text": "Landed player hits can inflict an armor vulnerability debuff that scales with damage, increasing durability wear. Stacking: Main hand only; copies do not stack."
+    "text": "Landed hits on enemy players can raise armor wear for 5s, from 1.25x to 2x. Harder hits cause more wear. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Eagle Eye",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow hits can inflict an armor vulnerability debuff. Longer shots apply a stronger debuff, up to tier 4. Stacking: Fired bow only; copies do not stack."
+    "text": "Landed arrows on enemy players can increase armor wear for 6 seconds. Starts at tier I, adding one tier every 15 blocks of travel, up to tier IV. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Ender Walker",
@@ -739,7 +739,7 @@
     "name": "Excavator",
     "max": 3,
     "item": "Shovels",
-    "text": "Digging dirt, sand, gravel, clay or soul sand also breaks the 3x3 around it, with one layer deeper per enchant level. Stacking: Main hand only; copies do not stack."
+    "text": "Digging eligible blocks (such as dirt, sand or snow) also breaks a 3x3 area on the face you dig, 1 layer deep per enchant level. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Fuse",
@@ -775,19 +775,19 @@
     "name": "Last Stand",
     "max": 1,
     "item": "Chestplates",
-    "text": "When a hit would leave you at 20% health or below, briefly gain Absorption II and Resistance I. Default: 75s cooldown. Stacking: Chestplate only; copies do not stack."
+    "text": "When a hit would leave you at 20% health or below, gain Absorption II for 5s and Resistance I for 4s. Default: 75s cooldown. Stacking: Chestplate only; copies do not stack."
    },
    {
     "name": "Leadership",
     "max": 5,
     "item": "Armor",
-    "text": "On a direct hit against a player, each worn piece can deal +0.5 HP per nearby ally. Range grows with level. Stacking: Successful procs from several pieces add up."
+    "text": "On a direct hit against a player, each worn piece can add 0.5 HP per allied player in range (4 blocks plus the enchant level, per axis). Stacking: Successful procs from several pieces add up."
    },
    {
     "name": "Longbow",
     "max": 4,
     "item": "Bows",
-    "text": "Arrows deal more damage to enemies with a bow or crossbow in their main hand. Default: 5% more per level. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrows or melee strikes with this bow deal 5% more damage per level to enemies holding a bow or crossbow in their main hand. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Marksman",
@@ -805,19 +805,19 @@
     "name": "Prospector",
     "max": 3,
     "item": "Pickaxes",
-    "text": "Mining ores or stone can drop bonus XP and a small Vault reward. Default: 1-3 XP and $1-$3 per proc. Stacking: Main hand only; copies do not stack."
+    "text": "Breaking eligible ores, stone, deepslate or netherrack can give bonus XP and a Vault reward, even via Detonate. Default: 1-3 XP and $1-$3 per proc. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Protection",
     "max": 5,
     "item": "Armor",
-    "text": "Moving can give you and nearby allies Regeneration I for 3s. Range: 4 blocks plus level, at most once per second. Stacking: Pieces share one cooldown; only one proc at a time."
+    "text": "Cross a block edge horizontally to give yourself and nearby allies Regeneration I for 3 seconds. Range: 4 blocks plus level per axis. Cooldown: 1 second. Stacking: Pieces share one cooldown; only one proc at a time."
    },
    {
     "name": "Quickdraw",
     "max": 3,
     "item": "Bows",
-    "text": "Release at 70% draw, less per level, to launch at full draw speed. Counts as fully drawn for Sniper. Overdraw still needs a real fully drawn hold. Stacking: Fired bow only; copies do not stack."
+    "text": "Release early at or above 70/60/50% draw force at levels I-III to fire at full draw speed and qualify for Sniper. Overdraw ramps from this earlier threshold even on a full-draw release. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Rogue",
@@ -835,13 +835,13 @@
     "name": "Tenacity",
     "max": 3,
     "item": "Chestplates",
-    "text": "Below 60% health, incoming damage is reduced, growing as health drops. Default: up to 10% per level, cap 35%. Stacking: Chestplate only; copies do not stack."
+    "text": "Below 60% health, incoming damage is reduced as your pre-hit health drops. Default: up to 10/20/30% at I-III. Stacking: Chestplate only; copies do not stack."
    },
    {
     "name": "Tether",
     "max": 2,
     "item": "Bows",
-    "text": "Arrow hits can stop a player sprinting for 1-2 seconds by level. Mobs receive Slowness instead. Cooldown: twice the effect duration. Stacking: Fired bow only; copies do not stack."
+    "text": "Landed arrows or melee strikes with this bow can stop players sprinting and block sprinting for 1-2 seconds. Mobs get Slowness II for that duration. Cooldown: twice the effect duration. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Valor",
@@ -853,7 +853,7 @@
     "name": "Venom",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow hits can deal bonus damage and briefly poison enemies. Higher levels hit harder and poison more. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow hits or melee strikes with this bow can add 1.25 HP per level and poison enemies for 2 seconds. Poison strength matches the enchant level. Stacking: Only the attacking weapon counts."
    }
   ],
   "Legendary": [
@@ -861,7 +861,7 @@
     "name": "Anti Gank",
     "max": 4,
     "item": "Axes",
-    "text": "When more than 6 minus level enemies (3 at IV) hit you within 5 seconds, your melee hits deal 10% more damage per extra enemy, up to 50% by default. Stacking: Main hand only; copies do not stack."
+    "text": "While held, counts distinct enemy players who damage you within 5 seconds. Your melee hits gain 10% damage per attacker beyond 6 minus level, up to 50% by default (3 attackers start the bonus at level IV). Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Armored",
@@ -873,7 +873,7 @@
     "name": "Arrow Lifesteal",
     "max": 5,
     "item": "Bows",
-    "text": "Hitting an enemy with an arrow can heal you for a share of the health it removes. Default: 20%, up to 3 HP per hit. Stacking: Fired bow only; copies do not stack."
+    "text": "Landed arrows or melee strikes with this bow can heal you for a share of the health the enemy loses. Default: 20%, up to 3 HP per hit. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Auto Sell",
@@ -891,13 +891,13 @@
     "name": "Blight",
     "max": 3,
     "item": "Swords",
-    "text": "Hits can make enemies heal 35% less for a few seconds. Higher levels last longer. Default: 35% for 3-5s. Stacking: Main hand only; successful reapplication resets the timer."
+    "text": "Hits can make enemies heal 35% less. Default duration at I-III: 3/4/5s. Stacking: Main hand only; a new proc replaces the active effect."
    },
    {
     "name": "Blood Lust",
     "max": 6,
     "item": "Chestplates",
-    "text": "Your landed hits and Bleed ticks on nearby enemies can heal you 0.5 HP, at most once per second, within 3 blocks per axis. Stacking: One eligible armor slot; copies do not stack."
+    "text": "Your landed melee hits can heal you 0.5 HP. So can any Bleed tick that damages an enemy within 3 blocks per axis. Both share a 1-second cooldown. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Death God",
@@ -921,7 +921,7 @@
     "name": "Devour",
     "max": 4,
     "item": "Axes",
-    "text": "Your hits deal extra damage to a bleeding enemy: +5% to +20% by level. Always active while the target bleeds. Stacking: Main hand only; copies do not stack."
+    "text": "Hits deal bonus damage to bleeding enemies equal to ((Devour level + 1) x Bleed stacks)%. Always active while the target bleeds. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Diminish",
@@ -939,7 +939,7 @@
     "name": "Double Strike",
     "max": 3,
     "item": "Swords",
-    "text": "On a proc, the same hit deals extra damage based on its damage before sword enchant bonuses. At most once per second by default. Stacking: Main hand only; copies do not stack."
+    "text": "A landed hit can add a second share of its damage from before Rage and sword bonuses to the same hit. Cooldown: 1 second by default. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Drunk",
@@ -963,7 +963,7 @@
     "name": "Feign Death",
     "max": 4,
     "item": "Armor",
-    "text": "A direct hit that would leave you at 25% health or below can be cancelled, hiding you from other players. No heal or teleport. Ends after 1 hit per level on players. Default: 6s, 120s cooldown. Stacking: Pieces improve the odds of one proc; highest level sets the effect."
+    "text": "Damage that would leave you at 25% health or below can be cancelled, hiding you from other players. No heal or teleport. Ends early after you land 1 damaging hit per level on players. Default: 6s, 120s cooldown. Stacking: Pieces improve the odds of one proc; highest level sets the effect."
    },
    {
     "name": "Gears",
@@ -993,7 +993,7 @@
     "name": "Kill Aura",
     "max": 5,
     "item": "Swords",
-    "text": "While holding this sword, a stacked mob you hit within 5 seconds can lose up to 1 extra mob per level. Requires WildStacker. Stacking: Main hand only; copies do not stack."
+    "text": "When you unstack a WildStacker mob you hit in the last 5 seconds, this sword can remove up to 1 extra mob per level from the stack. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Lifesteal",
@@ -1011,7 +1011,7 @@
     "name": "Overdraw",
     "max": 3,
     "item": "Bows",
-    "text": "Hold a fully drawn bow to ramp arrow damage and speed over 3 seconds. Up to +25% damage per level (max 75%). Stacking: Fired bow only; copies do not stack."
+    "text": "Hold past full draw to ramp arrow damage and speed over 3 seconds. Quickdraw starts the ramp earlier. At full ramp, each level adds 25% damage and 5% speed (up to 75% damage and 15% speed at III). Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Overload",
@@ -1023,13 +1023,13 @@
     "name": "Piercing",
     "max": 3,
     "item": "Bows",
-    "text": "Has a chance to deal double damage to your enemy. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow hits or melee strikes with this bow can deal double damage. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Rage",
     "max": 6,
     "item": "Swords",
-    "text": "Follow-up hits build bonus damage, up to a limit. By default, +10% per level, and it resets after 2 seconds without a hit. Stacking: Main hand only; builds across hits, not from extra weapons."
+    "text": "Follow-up hits add +10% damage per level each, up to 4x total damage. By default, Rage resets after 2 seconds without a qualifying hit. Stacking: Main hand only; builds across hits, not from extra weapons."
    },
    {
     "name": "Rekt",
@@ -1041,7 +1041,7 @@
     "name": "Sniper",
     "max": 5,
     "item": "Bows",
-    "text": "Headshots deal extra damage with a nearly full draw or better (90% by default). Higher levels deal more headshot damage. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrows hitting the top 25% of an enemy deal 1.5x-3.5x damage at levels I-V. Requires 90% draw force or Quickdraw. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Undying",
@@ -1053,13 +1053,13 @@
     "name": "Vein Miner",
     "max": 6,
     "item": "Pickaxes",
-    "text": "Mining ore also breaks ore blocks that share a face. Higher levels reach farther along the vein. Stacking: Main hand only; copies do not stack."
+    "text": "Mining ore also breaks eligible ores connected face to face, up to one block farther along the vein per level. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Wings",
     "max": 1,
     "item": "Boots",
-    "text": "Flight in any world that is not blacklisted. A visible nearby enemy can ground you. Stacking: One eligible armor slot; copies do not stack."
+    "text": "Grants flight while worn in allowed worlds. A nearby enemy who sees you can ground you outside whitelisted or limitless-flight worlds. Stacking: One eligible armor slot; copies do not stack."
    }
   ]
  }
