@@ -53,6 +53,7 @@ test('the five enchantment tier tabs list every current enchantment exactly once
     assert.deepEqual(table.header, ['Enchantment', 'Max level', 'Item', 'What it does']);
     assert.equal(table.rows.length, expectedCounts[tier], tier);
     assert.match(article.text, new RegExp(`^The ${tier} tier: ${expectedCounts[tier]} enchantments\\.`));
+    assert.doesNotMatch(article.text, /enchantments can also appear in books from other tiers/i);
     for (const [name, max, item, text] of table.rows) {
       assert.ok(!tierOf.has(name), `${name} listed in ${tierOf.get(name)} and ${tier}`);
       tierOf.set(name, tier);
@@ -70,6 +71,10 @@ test('the five enchantment tier tabs list every current enchantment exactly once
   })) assert.equal(tierOf.get(name), tier, name);
   assert.ok(!tierOf.has('Sticky'));
   assert.equal(tierOf.get('Sticky Shot'), 'Elite');
+  const legendary = guideBlocks(byId('gear-enchantments-legendary')).find((b) => b.type === 'table');
+  const descriptions = new Map(legendary.rows.map(([name, , , text]) => [name, text]));
+  assert.equal(descriptions.get('Blight'), 'Hits can make enemies heal 35% less for a few seconds. Higher levels last longer. Default: 35% for 3-5s. Stacking: Main hand only; successful reapplication resets the timer.');
+  assert.equal(descriptions.get('Fast Turn'), 'Hits have a chance to deal extra damage: by default, an extra half of the hit. Stacking: Main hand only; copies do not stack.');
 });
 
 test('Gear Sets page has the six-set table, piece table, commands, and no stale claims', () => {
@@ -79,7 +84,7 @@ test('Gear Sets page has the six-set table, piece table, commands, and no stale 
   const sets = tables.find((t) => t.header?.[0] === 'Set' && t.header[1] === 'Colour');
   assert.deepEqual(sets.header, ['Set', 'Colour', 'Damage dealt', 'Damage taken', 'Extra']);
   assert.deepEqual(sets.rows.map((r) => r[0]), ['Yeti', 'Phantom', 'Yijki', 'Traveller', 'Grinder', 'Ranger']);
-  assert.deepEqual(sets.rows.map((r) => [r[2], r[3]]), [['+10%', '-10%'], ['+25%', '-'], ['-', '-20%'], ['+35%', '-'], ['-', '-'], ['-', '-5%']]);
+  assert.deepEqual(sets.rows.map((r) => [r[2], r[3]]), [['+15%', '-7.5%'], ['+25%', '-'], ['-', '-20%'], ['+35%', '-'], ['-', '-'], ['-', '-5%']]);
   assert.match(sets.rows[5][4], /\+40% bow damage, Speed IV/);
   const pieces = tables.find((t) => t.header?.[1] === 'Head');
   assert.equal(pieces.rows.length, 6);
@@ -272,6 +277,33 @@ test('corpus: Spawners price / kill-method table folds the surplus into the last
   assert.ok(t.rows.every((r) => r.length === 3 && r.every((c) => c !== '')));
   assert.deepEqual(t.rows[0], ['Iron Golem', '$6,000,000', "AFK — use a lava blade; golems don't take fall damage"]);
   assert.deepEqual(t.rows.at(-1), ['Pig', '$30,000', 'AFK — fall chute or lava chamber']);
+});
+
+test('corpus: Spawners upgrade stats and costs render as exact tables', () => {
+  const [price, stats, costs] = tablesOf('making-money-spawners');
+  assert.deepEqual(price.header, ['Spawner', 'Listed price', 'Recommended kill method']);
+  assert.deepEqual(stats.header, ['Stat', 'Base', 'Tier 1', 'Tier 2', 'Tier 3', 'Tier 4']);
+  assert.deepEqual(stats.rows, [
+    ['Spawn delay (ticks)', '200–800', '160–640', '133–533', '114–457', '100–400'],
+    ['Spawn count', '4', '5', '6', '7', '8'],
+    ['Nearby mob cap', '6', '7', '8', '9', '10'],
+    ['Activation range (blocks)', '16', '17', '18', '19', '20'],
+  ]);
+  assert.deepEqual(costs.header, ['Spawner', 'Shop price', 'Tier 1', 'Tier 2', 'Tier 3', 'Tier 4', 'Total to max']);
+  assert.equal(costs.rows.length, 15);
+  assert.deepEqual(costs.rows[0], ['Pig', '$30,000', '$7,100', '$8,600', '$7,100', '$7,100', '$29,900']);
+  assert.deepEqual(costs.rows.at(-1), ['Iron Golem', '$6,000,000', '$1,320,500', '$1,620,500', '$1,320,500', '$1,320,500', '$5,582,000']);
+  const text = byId('making-money-spawners');
+  assert.match(text, /same type and tier next to each other/);
+  assert.match(text, /Spawn radius is fixed at 4 blocks at every tier/);
+  assert.match(text, /Cave Spider, Villager, and Zombified Piglin spawners are not upgradeable/);
+  const upgradeCosts = guideBlocks(text).find((b) => b.type === 'ul' && b.items.some((item) => item.startsWith('Tier 2 costs')));
+  assert.deepEqual(upgradeCosts?.items, [
+    "Tiers 1, 3, and 4 cost 22% of the spawner's shop price + $500 each.",
+    "Tier 2 costs 27% of the spawner's shop price + $500.",
+  ]);
+  assert.match(byId('special-shop-spawners'), /same type and tier next to each other/);
+  assert.match(byId('special-shop-spawners'), /See Spawners for stacking, upgrades/);
 });
 
 test('corpus: Fly rules table keeps the quoted second dash in the detail cell', () => {

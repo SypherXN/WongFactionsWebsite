@@ -120,6 +120,30 @@ test('buildArticle replaces the Faction Top spawner section with the 15-row poin
   }
 });
 
+test('buildArticle adds the Spawner upgrades section and same-tier stacking rule', () => {
+  const source = [
+    '# Spawners',
+    '',
+    'Stacking',
+    '',
+    'Place spawners of the same type next to each other (within 1 block) and they merge into one.',
+    '',
+    'Placing them',
+    '',
+    'Spawners can only be placed inside claimed land.',
+  ].join('\n');
+  const article = buildArticle(
+    { section: 'Making Money', filename: 'Making-Money-Spawners.md', source },
+    new Set(['making-money-spawners']),
+    new Map([['making-money-spawners', new Set()]]),
+  );
+  assert.match(article.text, /same type and tier next to each other/);
+  assert.match(article.text, /Spawner upgrades\n\nWildStacker spawner upgrades are live/);
+  assert.match(article.text, /Stat — Base — Tier 1 — Tier 2 — Tier 3 — Tier 4/);
+  assert.match(article.text, /Spawner — Shop price — Tier 1 — Tier 2 — Tier 3 — Tier 4 — Total to max/);
+  assert.match(article.text, /Cave Spider, Villager, and Zombified Piglin spawners are not upgradeable\.\n\nPlacing them/);
+});
+
 test('tier pages come from the maintained enchantment snapshot, not the wiki, and re-applying is a no-op', async () => {
   const data = JSON.parse(await readFile(new URL('../scripts/guide-enchantments.json', import.meta.url), 'utf8'));
   const stale = articles.map(a => (a.id.startsWith('gear-enchantments-') ? { ...a, text: 'Old wiki tier page.' } : a));

@@ -281,6 +281,47 @@ const FTOP_SPAWNER_TEXT = [
   ...FTOP_SPAWNER_ROWS,
 ].map(row => (Array.isArray(row) ? row.join(' — ') : row)).join('\n');
 
+// WildStacker spawner upgrades supplied by the server owner.
+export const SPAWNER_UPGRADE_STATS_ROWS = [
+  ['Spawn delay (ticks)', '200–800', '160–640', '133–533', '114–457', '100–400'],
+  ['Spawn count', '4', '5', '6', '7', '8'],
+  ['Nearby mob cap', '6', '7', '8', '9', '10'],
+  ['Activation range (blocks)', '16', '17', '18', '19', '20'],
+];
+export const SPAWNER_UPGRADE_COST_ROWS = [
+  ['Pig', '$30,000', '$7,100', '$8,600', '$7,100', '$7,100', '$29,900'],
+  ['Creeper', '$45,000', '$10,400', '$12,650', '$10,400', '$10,400', '$43,850'],
+  ['Cow', '$50,000', '$11,500', '$14,000', '$11,500', '$11,500', '$48,500'],
+  ['Chicken', '$55,000', '$12,600', '$15,350', '$12,600', '$12,600', '$53,150'],
+  ['Sheep', '$80,000', '$18,100', '$22,100', '$18,100', '$18,100', '$76,400'],
+  ['Witch', '$90,000', '$20,300', '$24,800', '$20,300', '$20,300', '$85,700'],
+  ['Skeleton', '$150,000', '$33,500', '$41,000', '$33,500', '$33,500', '$141,500'],
+  ['Spider', '$150,000', '$33,500', '$41,000', '$33,500', '$33,500', '$141,500'],
+  ['Zombie', '$200,000', '$44,500', '$54,500', '$44,500', '$44,500', '$188,000'],
+  ['Enderman', '$600,000', '$132,500', '$162,500', '$132,500', '$132,500', '$560,000'],
+  ['Guardian', '$1,200,000', '$264,500', '$324,500', '$264,500', '$264,500', '$1,118,000'],
+  ['Breeze', '$3,000,000', '$660,500', '$810,500', '$660,500', '$660,500', '$2,792,000'],
+  ['Wither Skeleton', '$5,000,000', '$1,100,500', '$1,350,500', '$1,100,500', '$1,100,500', '$4,652,000'],
+  ['Blaze', '$6,000,000', '$1,320,500', '$1,620,500', '$1,320,500', '$1,320,500', '$5,582,000'],
+  ['Iron Golem', '$6,000,000', '$1,320,500', '$1,620,500', '$1,320,500', '$1,320,500', '$5,582,000'],
+];
+const SPAWNER_UPGRADE_TEXT = [
+  'Spawner upgrades\n',
+  "WildStacker spawner upgrades are live. You can upgrade 15 spawner types through the spawner's upgrade menu. Each tier improves every available stat:\n",
+  ['Stat', 'Base', 'Tier 1', 'Tier 2', 'Tier 3', 'Tier 4'],
+  ...SPAWNER_UPGRADE_STATS_ROWS,
+  '\n- Spawn radius is fixed at 4 blocks at every tier.',
+  '- Upgrades do not change loot tables.',
+  '- These are spawner settings; actual mob output is not guaranteed to scale linearly.',
+  '\nCosts are per spawner, and multiply by the stack size:\n',
+  "- Tiers 1, 3, and 4 cost 22% of the spawner's shop price + $500 each.",
+  "- Tier 2 costs 27% of the spawner's shop price + $500.",
+  "\nMaxing out a spawner costs 93% of its shop price + $2,000 — always slightly less than buying another spawner of the same type.\n",
+  ['Spawner', 'Shop price', 'Tier 1', 'Tier 2', 'Tier 3', 'Tier 4', 'Total to max'],
+  ...SPAWNER_UPGRADE_COST_ROWS,
+  '\nCave Spider, Villager, and Zombified Piglin spawners are not upgradeable.',
+].map(row => (Array.isArray(row) ? row.join(' — ') : row)).join('\n');
+
 export function buildArticle({ section, filename, source }, knownIds, slugsById) {
   const id = articleId(filename);
   const rawLines = dropCoordinateColumns(source.split(/\r?\n/));
@@ -336,6 +377,17 @@ export function buildArticle({ section, filename, source }, knownIds, slugsById)
   if (id === 'factions-faction-top') {
     text = text.replace(/(?<=\n\nSpawners\n\n)[\s\S]*?(?=\n\nMember Wealth\n\n)/,
       () => FTOP_SPAWNER_TEXT);
+  }
+  if (id === 'making-money-spawners') {
+    text = text.replace(
+      'Place spawners of the same type next to each other (within 1 block) and they merge into one.',
+      'Place spawners of the same type and tier next to each other (within 1 block) and they merge into one.')
+      .replace('\n\nPlacing them\n\n', `\n\n${SPAWNER_UPGRADE_TEXT}\n\nPlacing them\n\n`);
+  }
+  if (id === 'special-shop-spawners') {
+    text = text.replace(
+      'Place spawners of the same type next to each other and they stack, up to 10 per stack. A bigger stack spawns more mobs. See Spawners for stacking, AFK setups and which ones pay best.',
+      'Place spawners of the same type and tier next to each other and they stack, up to 10 per stack. A bigger stack spawns more mobs. See Spawners for stacking, upgrades, AFK setups and which ones pay best.');
   }
   return { id, title, category: categories[section] ?? section, topic: section === 'How to Join' ? 'Getting Started' : section, text, links };
 }
@@ -486,7 +538,7 @@ export function applyEnchantmentTiers(articles, data) {
       return cells.join(' — ');
     });
     texts.set(`gear-enchantments-${tier.toLowerCase()}`, [
-      `The ${tier} tier: ${rows.length} enchantments. Some enchantments can also appear in books from other tiers.`,
+      `The ${tier} tier: ${rows.length} enchantments.`,
       ['Enchantment — Max level — Item — What it does', ...lines].join('\n'),
       ENCHANTMENT_FOOTER,
     ].join('\n\n'));
@@ -505,7 +557,7 @@ const GEAR_SETS_TEXT = [
 
 ${[
     'Set — Colour — Damage dealt — Damage taken — Extra',
-    'Yeti — Ice blue — +10% — -10% — -',
+    'Yeti — Ice blue — +15% — -7.5% — -',
     'Phantom — Red — +25% — - — Speed IV',
     'Yijki — Gold — - — -20% — -',
     'Traveller — Purple — +35% — - — -',

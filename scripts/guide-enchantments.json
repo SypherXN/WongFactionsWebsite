@@ -2,10 +2,10 @@
  "source": {
   "project": "WongFactionsGear",
   "file": "paper/src/main/resources/Enchantments.yml",
-  "sha256": "1c9e5e8394b1088b8b69b2adc2a4ce3bf10122d06110a3ceea9328f43c780612",
+  "sha256": "2ff9e387e67b67ee43cfac489ae761414181dd66e6f655a8b2940079313ad5e8",
   "rarityFormat": 2,
-  "commit": "2dc5634",
-  "note": "Refreshed from the working tree (uncommitted changes to Enchantments.yml and CEnchantments.java on top of commit 2dc5634); values are from those files, not from the commit alone. The Blacksmith, Cactus and Rocket Escape descriptions are clarified against Java behavior. Ender Shift alone was refreshed from a later working-tree Enchantments.yml (SHA-256 a9141fced2dfef092e530f7d7d548385c932f2a7d156f90b21e95621d03eeccd) and its matching Java logic."
+  "commit": "09a891e",
+  "note": "Refreshed from the working tree with uncommitted Enchantments.yml, CEnchantments.java and ForkEnchantSettings.java changes on top of commit 09a891e. The Blacksmith, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
  },
  "tiers": {
   "Simple": [
@@ -891,7 +891,7 @@
     "name": "Blight",
     "max": 3,
     "item": "Swords",
-    "text": "Struck enemies heal 25% less for a few seconds. Higher levels last longer. Default: 25% for 3-5s. Stacking: Main hand only; repeat hits extend the window."
+    "text": "Hits can make enemies heal 35% less for a few seconds. Higher levels last longer. Default: 35% for 3-5s. Stacking: Main hand only; successful reapplication resets the timer."
    },
    {
     "name": "Blood Lust",
@@ -957,7 +957,7 @@
     "name": "Fast Turn",
     "max": 2,
     "item": "Swords",
-    "text": "Hits have a chance to deal extra damage: by default, an extra third of the hit. Stacking: Main hand only; copies do not stack."
+    "text": "Hits have a chance to deal extra damage: by default, an extra half of the hit. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Feign Death",

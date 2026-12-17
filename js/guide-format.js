@@ -70,6 +70,8 @@ const KNOWN_HEADERS = new Set([
   'Enchantment — Vanilla max — Scroll cap',
   'Chance — At level 1000 — Formula',
   'Rank — Level — Chance per hit — Damage per tick (mobs) — Damage per tick (players)',
+  'Stat — Base — Tier 1 — Tier 2 — Tier 3 — Tier 4',
+  'Spawner — Shop price — Tier 1 — Tier 2 — Tier 3 — Tier 4 — Total to max',
 ]);
 
 // Known tables whose last column is prose that may itself contain " — ".
@@ -99,7 +101,7 @@ function asTable(lines) {
   if (lines.length < 2 || !lines.every((l) => l.includes(SEP))) return null;
   const rows = lines.map((l) => l.split(SEP));
   const cols = rows[0].length;
-  if (cols < 2 || cols > 6 || rows.some((r) => r.length !== cols)) return null;
+  if (cols < 2 || cols > 7 || rows.some((r) => r.length !== cols)) return null;
   // A row with nothing in it carries no data; treat the block as unsafe.
   if (rows.some((r) => r.every((c) => c === ''))) return null;
   if (KNOWN_HEADERS.has(lines[0])) {
