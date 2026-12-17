@@ -2,10 +2,10 @@
  "source": {
   "project": "WongFactionsGear",
   "file": "paper/src/main/resources/Enchantments.yml",
-  "sha256": "bce870a3763f0cd338b325c7e76043c09a484751669865c58adbba4a0da0f5b8",
+  "sha256": "6a35b18327487a427beb205cd1c92429eda7428d6e348224c393991e83e104fb",
   "rarityFormat": 2,
-  "commit": "0b42b14",
-  "note": "Refreshed from clean WongFactionsGear commit 0b42b14. The Blacksmith, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
+  "commit": "d35765c",
+  "note": "Refreshed from clean WongFactionsGear commit d35765c. The Arrow Lifesteal, Blacksmith, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
  },
  "tiers": {
   "Simple": [
@@ -873,7 +873,7 @@
     "name": "Arrow Lifesteal",
     "max": 5,
     "item": "Bows",
-    "text": "Landed arrows or melee strikes with this bow can heal you for a share of the health the enemy loses. Default: 20%, up to 3 HP per hit. Stacking: Only the attacking weapon counts."
+    "text": "Landed arrows or melee strikes with this bow can heal you for a share of the health the enemy loses. Chance: 16% at I, rising by 5% per level (36% at V). Default: 50% of health lost. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Auto Sell",

@@ -77,6 +77,7 @@ test('the five enchantment tier tabs list every current enchantment exactly once
   }));
   assert.equal(descriptions.get('Blight'), 'Hits can make enemies heal 35% less. Default duration at I-III: 3/4/5s. Stacking: Main hand only; a new proc replaces the active effect.');
   assert.equal(descriptions.get('Fast Turn'), 'Hits have a chance to deal extra damage: by default, an extra half of the hit. Stacking: Main hand only; copies do not stack.');
+  assert.equal(descriptions.get('Arrow Lifesteal'), 'Landed arrows or melee strikes with this bow can heal you for a share of the health the enemy loses. Chance: 16% at I, rising by 5% per level (36% at V). Default: 50% of health lost. Stacking: Only the attacking weapon counts.');
   assert.equal(descriptions.get('Deep Wounds'), 'While this axe is in your main hand, your Bleed chance is multiplied by 1.25 (1.5, 1.75) by level and max Bleed stacks rise by +1 (+2, +3). Stacking: Needs Bleed on the same weapon; copies do not stack.');
   assert.equal(descriptions.get('Devour'), 'Hits deal bonus damage to bleeding enemies equal to ((Devour level + 1) x Bleed stacks)%. Always active while the target bleeds. Stacking: Main hand only; copies do not stack.');
   assert.match(descriptions.get('Harvester'), /^Breaking a mature crop harvests nearby mature crops\./);
