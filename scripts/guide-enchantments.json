@@ -2,10 +2,10 @@
  "source": {
   "project": "WongFactionsGear",
   "file": "paper/src/main/resources/Enchantments.yml",
-  "sha256": "6a35b18327487a427beb205cd1c92429eda7428d6e348224c393991e83e104fb",
+  "sha256": "6aae62551b904da3c24d297fdf9bcee52cf425ac8d7143c6dad03dc108cb084e",
   "rarityFormat": 2,
-  "commit": "d35765c",
-  "note": "Refreshed from clean WongFactionsGear commit d35765c. The Arrow Lifesteal, Blacksmith, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
+  "commit": "cf8fba7",
+  "note": "Refreshed from clean WongFactionsGear commit cf8fba7. The Arrow Lifesteal, Blacksmith, Blood Lust, Boom, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
  },
  "tiers": {
   "Simple": [
@@ -527,7 +527,7 @@
     "name": "Paralyze",
     "max": 3,
     "item": "Swords",
-    "text": "Hits can flash lightning and give your target Slowness III and Mining Fatigue III for 3 seconds, and damage enemies near you. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack."
+    "text": "Hits can flash lightning and inflict Mining Fatigue III for 3 seconds. Also deals 5 HP of damage to nearby enemies within 2 blocks per axis of you. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Poison",
@@ -617,7 +617,7 @@
     "name": "Trap",
     "max": 2,
     "item": "Swords",
-    "text": "Hits have a chance to give your enemy Slowness III for 3 seconds. Cooldown: 6 seconds. Stacking: Main hand only; copies do not stack."
+    "text": "Hits on players can stop them sprinting and prevent sprinting again for 1 second at I or 2 seconds at II by default. Cooldown: 6 seconds. Stacking: Main hand only; overlapping Trap and Tether locks keep the later expiry, not added durations."
    },
    {
     "name": "Undead Ruse",
@@ -667,7 +667,7 @@
     "name": "Barbarian",
     "max": 4,
     "item": "Axes",
-    "text": "Deal 5% more damage per level to enemies holding an axe in their main hand. Stacking: Main hand only; copies do not stack."
+    "text": "Deal 10% more damage per level to enemies holding an axe in their main hand. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Bleed",
@@ -691,7 +691,7 @@
     "name": "Boom",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow impacts can damage and knock back nearby enemies, clear drops, and remove the arrow. Stacking: Fired bow only; copies do not stack."
+    "text": "Arrow impacts can explode, damaging and knocking back nearby enemies and clearing drops. Boom does not remove the arrow and adds to its normal hit. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Bounty",
@@ -835,13 +835,13 @@
     "name": "Tenacity",
     "max": 3,
     "item": "Chestplates",
-    "text": "Below 60% health, incoming damage is reduced as your pre-hit health drops. Default: up to 10/20/30% at I-III. Stacking: Chestplate only; copies do not stack."
+    "text": "When your health before a hit is below 50%, incoming damage is reduced by 10/20/30% at I-III. Stacking: Chestplate only; copies do not stack."
    },
    {
     "name": "Tether",
     "max": 2,
     "item": "Bows",
-    "text": "Landed arrows or melee strikes with this bow can stop players sprinting and block sprinting for 1-2 seconds. Mobs get Slowness II for that duration. Cooldown: twice the effect duration. Stacking: Only the attacking weapon counts."
+    "text": "Landed arrows or melee strikes with this bow can stop players sprinting and block sprinting for 1-2 seconds. Mobs get Slowness II for that duration. Cooldown: twice the effect duration. Stacking: Only the attacking weapon counts; overlapping Tether and Trap locks keep the later expiry, not added durations."
    },
    {
     "name": "Valor",
@@ -897,7 +897,7 @@
     "name": "Blood Lust",
     "max": 6,
     "item": "Chestplates",
-    "text": "Your landed melee hits can heal you 0.5 HP. So can any Bleed tick that damages an enemy within 3 blocks per axis. Both share a 1-second cooldown. Stacking: One eligible armor slot; copies do not stack."
+    "text": "Your landed melee hits can heal you 0.5 HP per Bleed stack already on the victim before the hit adds any new stack. A damaging Bleed tick on an enemy within 3 blocks per axis can also heal you 0.5 HP per stack. No stacks, no heal. Both share a 1-second cooldown. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Death God",
@@ -915,7 +915,7 @@
     "name": "Destruction",
     "max": 5,
     "item": "Helmets",
-    "text": "Every 3 seconds the helmet can hit one random enemy within 4 blocks for 1.5 HP. Enemies only, never you or your allies. Stacking: One eligible armor slot; copies do not stack."
+    "text": "Every 3 seconds the helmet can hit one random enemy within 4 blocks for 3 HP. Enemies only, never you or your allies. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Devour",
@@ -987,7 +987,7 @@
     "name": "Insanity",
     "max": 8,
     "item": "Axes",
-    "text": "Deal 2.5% more damage per level to enemies holding a sword in their main hand. Stacking: Main hand only; copies do not stack."
+    "text": "Deal 5% more damage per level to enemies holding a sword in their main hand. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Kill Aura",
@@ -1035,7 +1035,7 @@
     "name": "Rekt",
     "max": 3,
     "item": "Axes",
-    "text": "Has a chance to deal double the damage. Stacking: Main hand only; copies do not stack."
+    "text": "Has a 10/15/20% chance at I-III to deal double the damage. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Sniper",
@@ -1047,7 +1047,7 @@
     "name": "Undying",
     "max": 1,
     "item": "Chestplates",
-    "text": "A lethal hit leaves you at 1 HP instead of killing you, once every 90 seconds. If it saves you, a Totem of Undying is not consumed. Stacking: Chestplate only; copies do not stack."
+    "text": "A lethal hit leaves you at 1 HP instead of killing you, once every 30 seconds. If it saves you, a Totem of Undying is not consumed. Stacking: Chestplate only; copies do not stack."
    },
    {
     "name": "Vein Miner",
