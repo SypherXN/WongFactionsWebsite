@@ -539,6 +539,7 @@ body.art-generated[data-freshness] .freshness-pill {
 .hero__title-line { display: block; }
 .hero__title-accent {
   width: fit-content; padding-bottom: 0.09em; margin-bottom: -0.09em;
+  padding-right: 0.09em; margin-right: -0.09em; /* Let the last glyph paint past the negative tracking. */
   background: linear-gradient(100deg, #ffd6e2 0%, #ff9ebb 46%, #ffb18f 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 10px 28px rgba(255, 134, 174, 0.22));
