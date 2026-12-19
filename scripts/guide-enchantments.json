@@ -2,10 +2,10 @@
  "source": {
   "project": "WongFactionsGear",
   "file": "paper/src/main/resources/Enchantments.yml",
-  "sha256": "6aae62551b904da3c24d297fdf9bcee52cf425ac8d7143c6dad03dc108cb084e",
+  "sha256": "6f3aafb844394ac21adae666ff34c8101db5d0326f94e68d92c2f4426364f7a8",
   "rarityFormat": 2,
-  "commit": "cf8fba7",
-  "note": "Refreshed from clean WongFactionsGear commit cf8fba7. The Arrow Lifesteal, Blacksmith, Blood Lust, Boom, Cactus, Rocket Escape and Ender Shift descriptions are clarified against Java behavior rather than copied verbatim from YAML."
+  "commit": "77af05e",
+  "note": "Refreshed from clean WongFactionsGear commit 77af05e. Descriptions of rows unchanged in the source since the previous sync keep their earlier wording where it was clarified against Java (Arrow Lifesteal, Blacksmith, Blood Lust, Cactus, Ender Shift, Paralyze, Rocket Escape, Tenacity, Tether, Trap); Boom has a minor grammar fix to the YAML wording."
  },
  "tiers": {
   "Simple": [
@@ -20,6 +20,12 @@
     "max": 5,
     "item": "Pickaxes",
     "text": "Mining ore can turn raw metal drops into ingots and grant extra drops. On a proc, each eligible ore drop can gain up to 1 item per level. With Detonate, only the mined block itself can trigger Auto Smelt. Stacking: Main hand only; copies do not stack."
+   },
+   {
+    "name": "Bait",
+    "max": 5,
+    "item": "Fishing Rods",
+    "text": "Fish bite sooner. Cuts the wait for a bite by 10/20/30/40/50% at levels I-V. Stacking: The rod in use only; copies do not stack."
    },
    {
     "name": "Bee Keeper",
@@ -61,7 +67,7 @@
     "name": "Explosive",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow impacts or melee strikes with this bow can blast enemies within 3 blocks for 3 HP at level I, plus 0.5 HP per level above I. Stacking: Blast damage adds with Infernal and Hellfire."
+    "text": "Landed arrow or melee hits, and arrows hitting a block, always add a small blast within 2 blocks for 1.5 HP at level I, plus 0.25 HP per level above I, every 3s. Stacking: Blast damage adds with Infernal."
    },
    {
     "name": "Famished",
@@ -103,7 +109,7 @@
     "name": "Infernal",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow impacts or melee strikes with this bow can blast enemies within 2 blocks for 1 HP and ignite them for 3/4/5s at levels I-III. Stacking: Blast damage adds with Explosive and Hellfire."
+    "text": "Arrow impacts or melee strikes with this bow can blast enemies within 2 blocks for 1 HP and ignite them for 3/4/5s at levels I-III. Stacking: Blast damage adds with Explosive."
    },
    {
     "name": "Infestation",
@@ -243,7 +249,7 @@
     "name": "Curse",
     "max": 5,
     "item": "Chestplates",
-    "text": "At low health, fills in missing Strength I, Slowness I and Resistance I (Resistance II at V). Triggers at or below 20/25/30/35/40% health at I-V. Rearms 5 percentage points above that cut. Stacking: One eligible armor slot; copies do not stack."
+    "text": "Hitting the wearer can curse the attacker with Mining Fatigue for 3/4/5/6/7 seconds at levels I-V (Mining Fatigue II at IV and V), slowing their digging and attacks. Chance: 10% + 5% per level. Cooldown: 6 seconds. Stacking: One eligible armor slot; copies do not stack."
    },
    {
     "name": "Deep Wounds",
@@ -369,7 +375,7 @@
     "name": "Smoke Bomb",
     "max": 3,
     "item": "Armor",
-    "text": "A direct enemy hit can give the attacker Blindness I and Slowness II for 3 seconds. Cooldown: 6 seconds. Stacking: Worn pieces share one cooldown."
+    "text": "At or below 40% health, an enemy hit can give nearby enemies within 4 blocks Blindness I and Slowness II for 3 seconds. Cooldown: 6 seconds. Stacking: Worn pieces share one cooldown."
    },
    {
     "name": "Stripper",
@@ -405,13 +411,13 @@
     "name": "Vampire",
     "max": 3,
     "item": "Swords",
-    "text": "A strike has a chance to heal you 1 HP per level after 3 seconds. Only one heal can be pending. Stacking: Main hand only; copies do not stack."
+    "text": "A strike has a chance to heal you flat 1/2/3 HP after 3 seconds, whatever damage you dealt. Only one heal can be pending. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Virus",
     "max": 4,
     "item": "Bows",
-    "text": "Arrow hits or melee strikes with this bow can extend timed Poison and Wither by 25% of remaining time per level, up to 20 seconds by default. At least one must be active; a proc also strips Regeneration. Stacking: Only the attacking weapon counts."
+    "text": "Arrow hits or melee strikes with this bow can extend timed Poison and Wither by 25% of remaining time per level, up to 20 seconds by default, and raise their strength (up to level III by default) so they deal damage faster. At least one must be active; a proc also strips Regeneration. Stacking: Only the attacking weapon counts."
    },
    {
     "name": "Voodoo",
@@ -425,13 +431,19 @@
     "name": "Anti Gravity",
     "max": 3,
     "item": "Boots",
-    "text": "Grants Jump Boost III, IV, or V while worn, depending on rank. Stacking: Boots only; the strongest worn Jump Boost wins."
+    "text": "Grants Jump Boost III, IV, or V while worn, depending on rank. You take no fall damage while worn. Stacking: Boots only; the strongest worn Jump Boost wins."
    },
    {
     "name": "Arrow Break",
     "max": 6,
     "item": "Axes",
     "text": "While held in your main hand, has a chance to break an arrow that hits you: no damage, arrow removed. Stacking: Main hand only; copies do not stack."
+   },
+   {
+    "name": "Auto Reel",
+    "max": 1,
+    "item": "Fishing Rods",
+    "text": "Automatically reels the line in when a fish bites (4 ticks after the bite by default). Swapping away from the rod first cancels the reel. Stacking: The rod in use only."
    },
    {
     "name": "Battle Cry",
@@ -503,7 +515,7 @@
     "name": "Hellfire",
     "max": 5,
     "item": "Bows",
-    "text": "Arrow impacts or melee strikes with this bow blast enemies within 2 blocks. Default: 1.5 HP at I, plus 0.25 HP per extra level. Only the direct target burns for 3 seconds. Limit: 5 Hellfire blasts per second per player. Stacking: Blast damage adds with Infernal and Explosive."
+    "text": "Arrow impacts or melee strikes with this bow cauterize the direct target, igniting them for 3 seconds and reducing their healing by 10% per level (10/20/30/40/50% at I-V) for 5 seconds. Bystanders are unaffected, except by a Boom blast from the same bow. Limit: 5 Hellfire procs per second per player. Stacking: The strongest active heal reduction wins with Blight; copies do not add."
    },
    {
     "name": "Magnet",
@@ -515,7 +527,7 @@
     "name": "Ninja",
     "max": 2,
     "item": "Armor",
-    "text": "Speed by level and +2 max hearts per level while worn. Stacking: Strongest worn Health Boost wins; extra hearts do not add."
+    "text": "After a jump, press jump again in mid-air to dash forward about 2 blocks per level (I: ~2, II: ~4). Cooldown: 7 seconds. The dash does not work while flying, gliding, climbing or locked from sprinting by Trap or Tether. Stacking: Strongest worn level only. No Speed or Health Boost."
    },
    {
     "name": "Obsidianshield",
@@ -591,9 +603,9 @@
    },
    {
     "name": "Springs",
-    "max": 5,
+    "max": 3,
     "item": "Boots",
-    "text": "Jump Boost equal to the level while worn. Stacking: Boots only; the strongest worn Jump Boost wins."
+    "text": "Grants Jump Boost I, II, or III while worn, depending on rank. Stacking: Boots only; the strongest worn Jump Boost wins."
    },
    {
     "name": "Sticky Shot",
@@ -605,7 +617,7 @@
     "name": "Stormcaller",
     "max": 5,
     "item": "Armor",
-    "text": "A direct enemy hit can call lightning on the attacker and damage enemies near you. Stacking: Each piece can trigger its own retaliation."
+    "text": "A direct enemy hit can call lightning on the attacker and damage enemies near you. Cooldown: 5 seconds per wearer. Stacking: Each piece rolls its own chance; one cooldown covers all pieces."
    },
    {
     "name": "Straight Shot",
@@ -691,7 +703,7 @@
     "name": "Boom",
     "max": 3,
     "item": "Bows",
-    "text": "Arrow impacts can explode, damaging and knocking back nearby enemies and clearing drops. Boom does not remove the arrow and adds to its normal hit. Stacking: Fired bow only; copies do not stack."
+    "text": "After a non-lethal landed melee or arrow hit, or when an arrow hits a block, Boom can cause an extra explosion that damages and knocks back nearby enemies and clears drops. The blast also applies this bow's status enchants to them. Stacking: Fired bow only; copies do not stack."
    },
    {
     "name": "Bounty",
@@ -752,6 +764,12 @@
     "max": 3,
     "item": "Armor",
     "text": "A direct melee hit you land, or take from any attacker, can summon 1 golem per level for 60s. 2m cooldown for this enchant. Stacking: Each piece can summon its own allies on the same hit."
+   },
+   {
+    "name": "Hook",
+    "max": 5,
+    "item": "Fishing Rods",
+    "text": "Catching a stackable item can double it (fish, treasure stacks). Chance: 10% + 5% per level. Unstackable catches and Trophy finds are never doubled. Stacking: The rod in use only."
    },
    {
     "name": "Ice Aspect",
@@ -939,7 +957,7 @@
     "name": "Double Strike",
     "max": 3,
     "item": "Swords",
-    "text": "A landed hit can add a second share of its damage from before Rage and sword bonuses to the same hit. Cooldown: 1 second by default. Stacking: Main hand only; copies do not stack."
+    "text": "A landed hit can trigger a separate second hit for 50% of the first hit's damage from before Rage and sword bonuses. The second hit can trigger on-hit effects and is reduced by armor and defenses again. Cooldown: 1 second by default. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Drunk",
@@ -999,7 +1017,7 @@
     "name": "Lifesteal",
     "max": 5,
     "item": "Swords",
-    "text": "A hit has a chance to heal you 1 HP per level. It deals no extra damage to your enemy. Stacking: Main hand only; copies do not stack."
+    "text": "A hit has a chance to heal you for a share of the health it actually dealt: 20% at I up to 60% at V. It deals no extra damage. Stacking: Main hand only; copies do not stack."
    },
    {
     "name": "Multi Arrow",
@@ -1042,6 +1060,12 @@
     "max": 5,
     "item": "Bows",
     "text": "Arrows hitting the top 25% of an enemy deal 1.5x-3.5x damage at levels I-V. Requires 90% draw force or Quickdraw. Stacking: Fired bow only; copies do not stack."
+   },
+   {
+    "name": "Trophy",
+    "max": 5,
+    "item": "Fishing Rods",
+    "text": "Catching an item can turn up a special find instead: Nautilus Shell, Name Tag, Saddle, Prismarine Crystals, Diamond or Heart of the Sea. Chance: 3% + 2% per level. Stacking: The rod in use only."
    },
    {
     "name": "Undying",

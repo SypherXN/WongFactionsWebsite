@@ -44,7 +44,7 @@ test('Custom Enchantments overview lists tier names only and the six requested c
 
 test('the five enchantment tier tabs list every current enchantment exactly once in its current tier', () => {
   const tiers = ['Simple', 'Unique', 'Elite', 'Ultimate', 'Legendary'];
-  const expectedCounts = { Simple: 33, Unique: 35, Elite: 36, Ultimate: 36, Legendary: 34 };
+  const expectedCounts = { Simple: 34, Unique: 35, Elite: 37, Ultimate: 37, Legendary: 35 };
   const tierOf = new Map();
   for (const tier of tiers) {
     const article = articles.find((a) => a.id === `gear-enchantments-${tier.toLowerCase()}`);
@@ -63,7 +63,7 @@ test('the five enchantment tier tabs list every current enchantment exactly once
     const names = table.rows.map((r) => r[0]);
     assert.deepEqual(names, [...names].sort((x, y) => x.localeCompare(y)), `${tier} is alphabetical`);
   }
-  assert.equal(tierOf.size, 174);
+  assert.equal(tierOf.size, 178);
   // Moves and additions from the current Enchantments.yml; Sticky was removed.
   for (const [name, tier] of Object.entries({
     'Bee Keeper': 'Simple', 'Blizzard': 'Simple', 'Acid Rain': 'Unique', 'Creeper Armor': 'Unique',
@@ -88,7 +88,7 @@ test('the five enchantment tier tabs list every current enchantment exactly once
   assert.match(descriptions.get('Destruction'), /within 4 blocks for 3 HP/);
   assert.match(descriptions.get('Undying'), /once every 30 seconds/);
   assert.match(descriptions.get('Tenacity'), /health before a hit is below 50%, incoming damage is reduced by 10\/20\/30%/);
-  assert.match(descriptions.get('Boom'), /does not remove the arrow and adds to its normal hit/);
+  assert.match(descriptions.get('Boom'), /Boom can cause an extra explosion.*applies this bow's status enchants/);
   assert.match(descriptions.get('Paralyze'), /Mining Fatigue III for 3 seconds/);
   assert.match(descriptions.get('Paralyze'), /5 HP of damage to nearby enemies within 2 blocks per axis/);
   assert.doesNotMatch(descriptions.get('Paralyze'), /magic damage/i);
@@ -96,6 +96,33 @@ test('the five enchantment tier tabs list every current enchantment exactly once
   assert.match(descriptions.get('Trap'), /Hits on players can stop them sprinting/);
   assert.match(descriptions.get('Trap'), /1 second at I or 2 seconds at II/);
   for (const name of ['Trap', 'Tether']) assert.match(descriptions.get(name), /locks keep the later expiry, not added durations/);
+  for (const [name, tier] of Object.entries({ Bait: 'Simple', 'Auto Reel': 'Elite', Hook: 'Ultimate', Trophy: 'Legendary' })) {
+    assert.equal(tierOf.get(name), tier, name);
+    assert.match(guideBlocks(byId(`gear-enchantments-${tier.toLowerCase()}`)).find((b) => b.type === 'table').rows.find((r) => r[0] === name)[2], /^Fishing Rods$/);
+  }
+  assert.match(descriptions.get('Bait'), /10\/20\/30\/40\/50% at levels I-V/);
+  assert.match(descriptions.get('Trophy'), /Chance: 3% \+ 2% per level/);
+  assert.match(descriptions.get('Hellfire'), /reducing their healing by 10% per level/);
+  assert.doesNotMatch(descriptions.get('Hellfire'), /within 2 blocks|HP at I/);
+  assert.match(descriptions.get('Lifesteal'), /20% at I up to 60% at V/);
+  assert.match(descriptions.get('Ninja'), /press jump again in mid-air to dash/);
+  assert.doesNotMatch(descriptions.get('Ninja'), /^Speed/);
+  assert.match(descriptions.get('Explosive'), /every 3s/);
+  assert.match(descriptions.get('Smoke Bomb'), /At or below 40% health/);
+  assert.match(descriptions.get('Curse'), /Mining Fatigue for 3\/4\/5\/6\/7 seconds/);
+  assert.match(descriptions.get('Springs'), /Jump Boost I, II, or III/);
+  assert.match(descriptions.get('Anti Gravity'), /no fall damage/);
+  assert.match(descriptions.get('Hellfire'), /Bystanders are unaffected, except by a Boom blast from the same bow\./);
+  assert.match(descriptions.get('Boom'), /^After a non-lethal landed melee or arrow hit, or when an arrow hits a block, Boom can cause an extra explosion/);
+  assert.match(descriptions.get('Ninja'), /does not work while flying, gliding, climbing or locked from sprinting by Trap or Tether/);
+  assert.match(descriptions.get('Explosive'), /always add a small blast within 2 blocks for 1\.5 HP at level I, plus 0\.25 HP per level above I, every 3s\. Stacking: Blast damage adds with Infernal\.$/);
+  assert.match(descriptions.get('Stormcaller'), /Cooldown: 5 seconds per wearer\. Stacking: Each piece rolls its own chance; one cooldown covers all pieces\./);
+  assert.match(descriptions.get('Vampire'), /heal you flat 1\/2\/3 HP after 3 seconds, whatever damage you dealt/);
+  assert.match(descriptions.get('Double Strike'), /separate second hit for 50% of the first hit's damage/);
+  assert.match(descriptions.get('Virus'), /raise their strength \(up to level III by default\) so they deal damage faster/);
+  // Java-clarified rows the source YAML words differently stay as clarified.
+  assert.match(descriptions.get('Paralyze'), /5 HP of damage/);
+  assert.match(descriptions.get('Cactus'), /attacker's own Protection and Resistance/);
   assert.doesNotMatch(descriptions.get('Trap'), /Slowness/);
   assert.match(descriptions.get('Harvester'), /^Breaking a mature crop harvests nearby mature crops\./);
   assert.match(descriptions.get('Green Thumb'), /^Right-clicking a young crop grows it to full maturity\./);
