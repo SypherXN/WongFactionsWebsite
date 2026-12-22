@@ -207,7 +207,6 @@ body[data-page="home"] main > section {
 .btn--ghost .icon { color: var(--rose); }
 /* ---------- Atmosphere: sky, stars, moon, petals ---------- */
 .sky {
-  --torii-x: 54%;
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background:
     radial-gradient(1100px 720px at 84% -10%, rgba(255, 158, 187, 0.24), transparent 64%),
@@ -242,37 +241,39 @@ body[data-page="home"] main > section {
 }
 @keyframes rays-breathe { from { opacity: 0.6; } to { opacity: 0.94; } }
 .sky__stars {
-  position: absolute; inset: 0; background-repeat: repeat;
+  position: absolute; inset: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.4) 46%, rgba(0, 0, 0, 0.72));
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.4) 46%, rgba(0, 0, 0, 0.72));
 }
-.sky__stars--a {
+.sky__stars--a { opacity: 0.7; }
+.sky__stars--b { opacity: 0.5; animation: twinkle 8s ease-in-out infinite alternate; }
+.sky__stars--c { opacity: 0.42; animation: twinkle 11s ease-in-out -4s infinite alternate; }
+.sky__stars::before { content: ""; position: absolute; inset: 0; background-repeat: repeat; }
+.sky__stars--a::before {
   background-image:
     radial-gradient(1.4px 1.4px at 22px 28px, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
     radial-gradient(1px 1px at 138px 82px, rgba(255, 255, 255, 0.6) 50%, transparent 52%),
     radial-gradient(1.6px 1.6px at 238px 152px, rgba(255, 220, 232, 0.85) 50%, transparent 52%),
     radial-gradient(1px 1px at 78px 196px, rgba(186, 230, 253, 0.65) 50%, transparent 52%),
     radial-gradient(1.2px 1.2px at 186px 248px, rgba(255, 255, 255, 0.7) 50%, transparent 52%);
-  background-size: 300px 300px; opacity: 0.7;
+  background-size: 300px 300px;
 }
-.sky__stars--b {
+.sky__stars--b::before {
   background-image:
     radial-gradient(1.2px 1.2px at 60px 40px, rgba(255, 255, 255, 0.8) 50%, transparent 52%),
     radial-gradient(1.8px 1.8px at 280px 170px, rgba(255, 211, 224, 0.8) 50%, transparent 52%),
     radial-gradient(1px 1px at 360px 60px, rgba(255, 255, 255, 0.55) 50%, transparent 52%),
     radial-gradient(1.1px 1.1px at 120px 320px, rgba(196, 181, 253, 0.7) 50%, transparent 52%),
     radial-gradient(1.4px 1.4px at 410px 380px, rgba(255, 255, 255, 0.7) 50%, transparent 52%);
-  background-size: 460px 460px; opacity: 0.5;
-  animation: twinkle 8s ease-in-out infinite alternate;
+  background-size: 460px 460px;
 }
-.sky__stars--c {
+.sky__stars--c::before {
   background-image:
     radial-gradient(1px 1px at 90px 70px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
     radial-gradient(1.3px 1.3px at 330px 240px, rgba(255, 255, 255, 0.6) 50%, transparent 52%),
     radial-gradient(1px 1px at 560px 120px, rgba(255, 220, 232, 0.7) 50%, transparent 52%),
     radial-gradient(1.5px 1.5px at 210px 510px, rgba(255, 255, 255, 0.55) 50%, transparent 52%);
-  background-size: 640px 640px; opacity: 0.42;
-  animation: twinkle 11s ease-in-out -4s infinite alternate;
+  background-size: 640px 640px;
 }
 .sky__moon {
   position: absolute; top: clamp(-190px, -11vw, -70px); right: clamp(-170px, -7vw, -50px);
@@ -283,39 +284,6 @@ body[data-page="home"] main > section {
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 0 150px rgba(255, 158, 187, 0.14), inset 0 0 90px rgba(255, 255, 255, 0.06);
 }
-/* Forest depth: far tree line, mid trees, near framing trees, ground and mist */
-.sky__forest { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; }
-.sky__forest--far {
-  height: clamp(360px, 68vh, 660px); opacity: 0.4;
-  --tree-trunk: #1b2038; --tree-canopy: #20233d; --tree-rim: rgba(196, 184, 255, 0.22); --tree-haze: #c58bb4;
-  filter: blur(1.3px) saturate(0.68) brightness(0.86);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.72) 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 66%, rgba(0, 0, 0, 0.72) 100%);
-}
-.sky__tree { position: absolute; height: auto; aspect-ratio: 400 / 520; pointer-events: none; }
-.sky__tree--mid-left {
-  left: clamp(-80px, -1vw, -10px); bottom: clamp(10px, 4vh, 46px); width: clamp(170px, 17vw, 290px); opacity: 0.52;
-  --tree-trunk: #171326; --tree-canopy: #281d37; --tree-rim: rgba(255, 183, 206, 0.22); --tree-haze: #e58fb3;
-}
-.sky__tree--mid-right {
-  right: clamp(-80px, -1vw, -10px); bottom: clamp(10px, 4vh, 46px); width: clamp(175px, 18vw, 300px); opacity: 0.5; transform: scaleX(-1);
-  --tree-trunk: #171326; --tree-canopy: #281d37; --tree-rim: rgba(255, 183, 206, 0.22); --tree-haze: #e58fb3;
-}
-.sky__tree--near-left {
-  left: clamp(-240px, -15vw, -120px); bottom: clamp(-40px, -3vh, -12px); width: clamp(250px, 24vw, 410px); opacity: 0.9;
-  --tree-trunk: #120f1e; --tree-canopy: #231933; --tree-rim: rgba(255, 190, 212, 0.42); --tree-haze: #ff9ebb;
-}
-.sky__tree--near-right {
-  right: clamp(-240px, -14vw, -110px); bottom: clamp(-40px, -3vh, -12px); width: clamp(260px, 25vw, 430px); opacity: 0.92; transform: scaleX(-1);
-  --tree-trunk: #120f1e; --tree-canopy: #231933; --tree-rim: rgba(255, 190, 212, 0.42); --tree-haze: #ff9ebb;
-}
-.sky__floor { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(130px, 24vh, 250px); opacity: 0.97; pointer-events: none; }
-.sky__torii, .sky__steps { position: absolute; left: var(--torii-x, 54%); height: auto; transform: translateX(-50%); pointer-events: none; }
-.sky__torii {
-  bottom: clamp(88px, 12.8vh, 150px); width: clamp(210px, 23vw, 380px); aspect-ratio: 640 / 540; opacity: 0.56;
-  --torii-rim: #ffd6e2; --torii-stone: #241d34; --torii-plaque: #3a1c2e; --torii-lantern: #ffd0a6;
-}
-.sky__steps { bottom: 0; width: clamp(300px, 34vw, 520px); aspect-ratio: 520 / 170; opacity: 0.88; }
 .sky__mist { position: absolute; left: -10%; right: -10%; pointer-events: none; will-change: transform, opacity; }
 .sky__mist--far {
   bottom: clamp(96px, 17vh, 190px); height: clamp(140px, 25vh, 260px); opacity: 0.85;
@@ -338,29 +306,17 @@ body[data-page="home"] main > section {
   from { transform: translate3d(-1.8%, 0, 0); }
   to { transform: translate3d(1.8%, -0.6%, 0); }
 }
-.sky__branch { position: absolute; height: auto; aspect-ratio: 640 / 460; pointer-events: none; }
-.sky__branch--tr { top: clamp(-40px, -2vw, -10px); right: 0; width: clamp(240px, 42vw, 600px); opacity: 0.7; }
-.sky__branch--tl { top: clamp(-100px, -4vw, -30px); left: 0; width: clamp(180px, 23vw, 340px); opacity: 0.5; transform: scaleX(-1); }
 /* Home scroll approach: one progress value (--sky-p, 0..1) drives every layer, so scrolling up reverses it exactly. At 0 every layer matches the static scene. */
 .sky { --sky-p: 0; }
-.sky__torii {
-  transform-origin: 50% 100%;
-  transform: translate3d(-50%, calc(var(--sky-p) * -1.2vh), 0) scale(calc(1 + var(--sky-p) * 0.36));
-}
-.sky__steps {
-  transform-origin: 50% 100%;
-  transform: translate3d(-50%, calc(var(--sky-p) * -1.2vh), 0) scaleX(calc(1 + var(--sky-p) * 0.32));
-}
-.sky__tree { transform-origin: 50% 100%; }
-.sky__tree--mid-left { transform: translate3d(calc(var(--sky-p) * -3.2vw), calc(var(--sky-p) * 1vh), 0) scale(calc(1 + var(--sky-p) * 0.16)); }
-.sky__tree--mid-right { transform: translate3d(calc(var(--sky-p) * 3.2vw), calc(var(--sky-p) * 1vh), 0) scaleX(-1) scale(calc(1 + var(--sky-p) * 0.16)); }
-.sky__tree--near-left { transform: translate3d(calc(var(--sky-p) * -8vw), calc(var(--sky-p) * 2.4vh), 0) scale(calc(1 + var(--sky-p) * 0.3)); }
-.sky__tree--near-right { transform: translate3d(calc(var(--sky-p) * 8vw), calc(var(--sky-p) * 2.4vh), 0) scaleX(-1) scale(calc(1 + var(--sky-p) * 0.3)); }
-.sky__forest--far { transform-origin: 50% 100%; transform: translate3d(0, calc(var(--sky-p) * 1.2vh), 0) scale(calc(1 + var(--sky-p) * 0.07)); }
 .sky__moon { transform: translate3d(0, calc(var(--sky-p) * -1.6vh), 0); }
-.sky__branch--tr { transform-origin: 100% 0; transform: translate3d(calc(var(--sky-p) * 2.4vw), calc(var(--sky-p) * -2.2vh), 0) rotate(calc(var(--sky-p) * 1.5deg)); }
-.sky__branch--tl { transform-origin: 0 0; transform: translate3d(calc(var(--sky-p) * -2.4vw), calc(var(--sky-p) * -2.2vh), 0) scaleX(-1); }
-/* Generated backdrop (every page): one photo plate fills the scene once loaded (the original SVG scene remains the fallback). It moves around the gate with the same --sky-p value; the opaque SVG scenery is hidden while the plate is active so no second torii appears, while the translucent glow, rays, stars, mist and falling petals stay layered on top.
+/* CSS-only fallback ground, shown only while the generated plate is absent (loading, or both images failed): a dusk horizon fade under the mist so the sky still reads as a scene. */
+.sky:not(.sky--generated)::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(160px, 30vh, 320px); pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 50% 100%, rgba(255, 158, 187, 0.1), transparent 72%),
+    linear-gradient(180deg, transparent 0%, rgba(14, 16, 32, 0.6) 46%, rgba(6, 9, 18, 0.94) 100%);
+}
+/* Generated backdrop (every page): one photo plate fills the scene once loaded (the CSS sky above remains the fallback). It moves around the gate with the same --sky-p value; the moon is hidden while the plate is active, while the translucent glow, rays, stars, mist and falling petals stay layered on top.
    Walk-up path p 0 -> 1: centered push-in toward the gate (scale 1.06 -> 3.0, origin at the gate base) with no pan, tilt, or rotation, ending right at the foot of the torii with its pillars towering overhead; the translucent layers move at their own rates for forward depth. */
 .sky__gen {
   position: absolute; inset: 0; pointer-events: none;
@@ -375,26 +331,22 @@ body[data-page="home"] main > section {
   );
   transform-origin: 50% 72%;
   transform: scale(calc(1.06 + var(--sky-p) * 1.94));
-  filter: brightness(0.9) saturate(0.95);
   will-change: transform;
 }
+/* The old live `filter: brightness(0.9) saturate(0.95)` is gone (it forced a filtered render surface under the scaling plate). brightness(0.9) is exactly a 10% black layer on top of the composite, so it is the last gradient below; saturate(0.95) is not reproduced (it moved the photo by at most 2/255 levels, mean 0.15). */
 .sky__gen::after {
   content: ""; position: absolute; inset: 0;
   background:
+    linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)),
     linear-gradient(180deg, rgba(8, 11, 22, 0.5) 0%, rgba(8, 11, 22, 0.2) 34%, rgba(8, 11, 22, 0.16) 58%, rgba(8, 11, 22, 0.58) 100%),
     radial-gradient(56% 46% at 50% 44%, rgba(9, 12, 24, 0.24), transparent 74%);
 }
-.sky--generated .sky__moon,
-.sky--generated .sky__forest,
-.sky--generated .sky__tree,
-.sky--generated .sky__floor,
-.sky--generated .sky__torii,
-.sky--generated .sky__steps,
-.sky--generated .sky__branch { display: none; }
+.sky--generated .sky__moon { display: none; }
 /* Forward-depth parallax on the translucent layers (generated backdrop only): near layers expand past the viewer faster than the plate, far light and stars lag slightly. All are pure functions of --sky-p, so they reverse exactly. */
 .sky--generated .sky__glow { translate: 0 calc(var(--sky-p) * 1vh); scale: calc(1 + var(--sky-p) * 0.06); }
 .sky--generated .sky__rays { scale: calc(1 + var(--sky-p) * 0.08); }
-.sky--generated .sky__stars { background-position: 0 calc(var(--sky-p) * 14px); }
+/* Translate only the tiled stars, leaving the viewport-sized mask fixed. The extra 14px covers the top during drift; the tile offset restores the original origin at p=0. */
+.sky--generated .sky__stars::before { inset: -14px 0 0 0; background-position: 0 14px; translate: 0 calc(var(--sky-p) * 14px); }
 .sky--generated .sky__mist--far { translate: 0 calc(var(--sky-p) * -0.6vh); scale: calc(1 + var(--sky-p) * 0.04); }
 .sky--generated .sky__mist--near { translate: 0 calc(var(--sky-p) * -1.4vh); scale: calc(1 + var(--sky-p) * 0.10); }
 .sky--generated .petals { translate: 0 calc(var(--sky-p) * -1.8vh); scale: calc(1 + var(--sky-p) * 0.14); }
@@ -420,7 +372,7 @@ body.art-generated[data-freshness] .freshness-pill {
 .petal {
   position: absolute; top: -12vh; left: var(--x, 50%);
   width: var(--s, 14px); height: var(--s, 14px);
-  color: var(--c, #ffb7ce); opacity: 0; overflow: visible; will-change: transform, opacity;
+  color: var(--c, #ffb7ce); opacity: 0; overflow: visible;
   animation: petal-fall-cw var(--dur, 26s) linear var(--delay, 0s) infinite;
 }
 .petal--ccw { animation-name: petal-fall-ccw; }
@@ -441,6 +393,13 @@ body.art-generated[data-freshness] .freshness-pill {
   100% { transform: translate3d(calc(var(--drift, 80px) * 0.18), 116vh, 0) rotate(-560deg); opacity: 0; }
 }
 @keyframes twinkle { from { opacity: 0.28; } to { opacity: 0.62; } }
+/* Phones / touch: drop roughly the second half of the petals (32 in the markup, keep the first 16, which already span the full width). */
+@media (max-width: 640px), (pointer: coarse) {
+  .petals > :nth-child(n + 17) { display: none; }
+}
+/* Hidden tab: freeze every sky animation (class set from js/app.js initSkyScroll). */
+html.sky-paused .sky,
+html.sky-paused .sky * { animation-play-state: paused; }
 
 /* ---------- Sticky glass nav ---------- */
 .site-nav {
@@ -1315,23 +1274,8 @@ body[data-freshness="stale"] #hero-staleness-banner, body[data-freshness="unavai
 body[data-freshness="unavailable"] #events-unavailable, body[data-freshness="unavailable"] #leaderboards-unavailable, body[data-freshness="unavailable"] #factions-unavailable { display: flex !important; }
 body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #leaderboards-unavailable, body[data-freshness="stale"] #factions-unavailable { display: none !important; }
 /* ---------- Responsive ---------- */
-@media (max-width: 1400px) {
-  .sky { --torii-x: 56%; }
-  .sky__tree--mid-left { left: -70px; width: clamp(170px, 16vw, 230px); opacity: 0.44; }
-  .sky__tree--mid-right { right: -74px; width: clamp(175px, 17vw, 240px); opacity: 0.42; }
-  .sky__branch--tl { opacity: 0.44; }
-}
 @media (max-width: 1040px) {
   html { scroll-padding-top: 8.5rem; }
-  .sky__branch--tr { opacity: 0.54; }
-  .sky__branch--tl { opacity: 0.36; }
-  .sky__tree--near-left { left: -130px; width: 260px; opacity: 0.62; }
-  .sky__tree--near-right { right: -135px; width: 280px; opacity: 0.62; }
-  .sky__tree--mid-left { left: -44px; width: 190px; opacity: 0.42; }
-  .sky__tree--mid-right { right: -48px; width: 200px; opacity: 0.4; }
-  .sky__forest--far { height: clamp(300px, 52vh, 480px); opacity: 0.4; }
-  .sky__torii { bottom: clamp(72px, 10vh, 118px); opacity: 0.42; }
-  .sky__steps { width: clamp(260px, 34vw, 400px); opacity: 0.72; }
   .site-nav__inner { flex-wrap: wrap; gap: 0.35rem 1rem; min-height: 0; padding-block: 0.65rem 0.1rem; }
   .brand { margin-right: auto; }
   .site-nav__links {
@@ -1364,19 +1308,8 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
   .footer__inner { align-items: flex-start; }
 }
 @media (max-width: 700px) {
-  .sky__branch--tr { opacity: 0.44; width: 236px; }
-  .sky__branch--tl { opacity: 0.3; width: 190px; }
-  .sky__tree--near-left { left: -112px; width: 230px; bottom: -16px; opacity: 0.5; }
-  .sky__tree--near-right { right: -112px; width: 242px; bottom: -16px; opacity: 0.5; }
-  .sky__tree--mid-left { left: -24px; width: 152px; opacity: 0.32; }
-  .sky__tree--mid-right { right: -24px; width: 158px; opacity: 0.3; }
-  .sky__forest--far { height: clamp(260px, 44vh, 380px); opacity: 0.34; }
-  .sky__floor { height: 140px; }
   .sky__mist--far { bottom: 76px; height: 150px; }
   .sky__mist--near { height: 170px; }
-  .sky { --torii-x: 52%; }
-  .sky__torii { bottom: clamp(58px, 8vh, 84px); width: clamp(170px, 46vw, 210px); opacity: 0.28; }
-  .sky__steps { width: clamp(200px, 58vw, 300px); opacity: 0.55; }
 }
 @media (max-width: 640px) {
   .podium:not(:empty) { gap: 0.5rem; }
@@ -1452,6 +1385,15 @@ body[data-freshness="stale"] #events-unavailable, body[data-freshness="stale"] #
   .brand__crest { width: 31px; height: 31px; }
   .brand__name { font-size: 0.84rem; }
 }
+
+/* ---------- Off-screen render skipping ---------- */
+/* content-visibility:auto skips layout/paint of blocks far from the viewport; `auto <size>` remembers the last rendered size so scrollbars stay stable. Only applied to blocks nothing in js/app.js measures (the guide reader, faction profile, nav and hero are deliberately left out), and found via find-in-page, Tab and #fragments as usual. */
+body[data-page="home"] #leaderboards-teaser,
+body[data-page="home"] #join { content-visibility: auto; contain-intrinsic-size: auto 44rem; }
+.guide-flow > .guide-table { content-visibility: auto; contain-intrinsic-size: auto 18rem; }
+.guide-flow > :is(ul, ol) { content-visibility: auto; contain-intrinsic-size: auto 12rem; }
+.rank-list > .rank-row { content-visibility: auto; contain-intrinsic-size: auto 32px; }
+.roster-list > .roster-item { content-visibility: auto; contain-intrinsic-size: auto 36px; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

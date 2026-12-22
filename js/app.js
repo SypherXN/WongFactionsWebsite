@@ -1861,7 +1861,7 @@ function tick() {
 const GENERATED_ART_WEBP_URL = 'assets/home-torii-generated.webp';
 const GENERATED_ART_JPG_URL = 'assets/home-torii-generated.jpg';
 
-// Probe the generated plate (WebP first, JPEG fallback); on error the page's original SVG scene stays. Every page has the shared .sky markup.
+// Probe the generated plate (WebP first, JPEG fallback); on error the page's CSS-only sky (gradient, glow, rays, stars, moon, mist, petals) stays. Every page has the shared .sky markup.
 function initGeneratedSkyArt(sky) {
   const activate = fallbackUrl => {
     const plate = el('div', 'sky__gen');
@@ -1877,7 +1877,7 @@ function initGeneratedSkyArt(sky) {
     const fallback = new Image();
     fallback.onload = () => activate(GENERATED_ART_JPG_URL);
     fallback.onerror = () => {
-      // Keep the original SVG artwork when neither generated image can load.
+      // Keep the CSS-only sky when neither generated image can load.
     };
     fallback.src = GENERATED_ART_JPG_URL;
   };
@@ -1890,21 +1890,31 @@ function initSkyScroll() {
   const TRAVEL_PX = 2400; // fixed scroll distance for a full 0 -> 1 camera move, independent of page or viewport height
   initGeneratedSkyArt(sky);
   let frame = 0;
+  let lastProgress = null;
+  const setProgress = value => {
+    if (value === lastProgress) return; // unchanged rounded value: skip the style write so nothing is invalidated
+    lastProgress = value;
+    sky.style.setProperty('--sky-p', value);
+  };
   const update = () => {
     frame = 0;
     if (reducedMotion.matches) {
-      sky.style.setProperty('--sky-p', '0'); // static baseline, same as scroll position 0
+      setProgress('0'); // static baseline, same as scroll position 0
       return;
     }
     // Short pages simply stop partway along the same path; long pages reach the end at 2400px and hold there.
     const progress = Math.min(1, Math.max(0, window.scrollY / TRAVEL_PX));
-    sky.style.setProperty('--sky-p', progress.toFixed(4));
+    setProgress(progress.toFixed(4));
   };
   const requestUpdate = () => {
     if (!frame) frame = window.requestAnimationFrame(update);
   };
   window.addEventListener('scroll', requestUpdate, { passive: true });
   reducedMotion.addEventListener?.('change', requestUpdate);
+  // Freeze the sky's CSS animations while the tab is hidden (see `html.sky-paused` in styles.css).
+  const syncSkyPaused = () => document.documentElement.classList.toggle('sky-paused', document.hidden);
+  document.addEventListener('visibilitychange', syncSkyPaused);
+  syncSkyPaused();
   update();
 }
 
