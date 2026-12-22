@@ -143,7 +143,9 @@ test('Gear Sets page has the six-set table, piece table, commands, and no stale 
   const commands = tables.find((t) => t.header?.[0] === 'Command');
   assert.deepEqual(commands.rows.map((r) => r[0]), ['/gearsets', '/gearsets info', '/gearsets info <set>']);
   assert.match(article.text, /24 armour, 16 armour toughness and 0\.6 knockback resistance/);
-  assert.doesNotMatch(article.text, /Spawner-spawned|\+30%|The sets have no commands|\+25% damage to mobs, double/);
+  assert.match(article.text, /No weapon is needed: the four pieces give the set bonus on their own\./);
+  assert.match(article.text, /Set weapons are optional and none are bundled/);
+  assert.doesNotMatch(article.text, /Weapons are not part of any set|Spawner-spawned|\+30%|The sets have no commands|\+25% damage to mobs, double/);
 });
 
 test('splits on whitespace-only blank lines and keeps multiline prose intact', () => {

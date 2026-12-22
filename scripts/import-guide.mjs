@@ -602,7 +602,7 @@ ${[
 /gs works in place of /gearsets. You never need a command to use a set: wearing it is enough.`,
   `Good to know
 
-- All four pieces must be the same set, in their own slot and made of the set's material. A diamond chestplate in place of the set chest, or a piece from another set, breaks the set. Weapons are not part of any set.
+- All four pieces must be the same set, in their own slot and made of the set's material. A diamond chestplate in place of the set chest, or a piece from another set, breaks the set. No weapon is needed: the four pieces give the set bonus on their own. Set weapons are optional and none are bundled, so a server only has them if an admin adds them; a set weapon works only while you wear the full matching set and hold it.
 - Effects apply to the wearer, not the faction. Two members wearing Grinder both get their own doubling.
 - The numbers on this page are the set defaults.`,
 ].join('\n\n');
