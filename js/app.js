@@ -101,7 +101,7 @@ function icon(name, className = 'icon') {
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   const use = document.createElementNS(SVG_NS, 'use');
-  use.setAttribute('href', `#i-${name}`);
+  use.setAttribute('href', `assets/sprite.svg#i-${name}`);
   svg.append(use);
   return svg;
 }
@@ -1554,7 +1554,15 @@ function renderGuideArticle(articleId, { focus = false } = {}) {
   const modpack = articleId === 'modpack' && document.getElementById('modpack-install')?.content.cloneNode(true);
   if (modpack) {
     for (const image of modpack.querySelectorAll('img')) {
-      image.onload = () => { image.hidden = false; };
+      image.onerror = () => {
+        const sources = image.closest('picture')?.querySelectorAll('source');
+        if (sources?.length && !image.dataset.fallbackTried) {
+          image.dataset.fallbackTried = '1';
+          for (const source of sources) source.remove();
+          return;
+        }
+        image.hidden = true;
+      };
     }
     body.replaceWith(modpack);
     // The topic chips already link to How to Join and the tutorial provides the download.
@@ -1634,7 +1642,7 @@ function clearGuideSearch() {
 async function loadGuideArticles() {
   let payload;
   try {
-    const response = await fetch(GUIDE_ARTICLES_URL, { cache: 'no-cache' });
+    const response = await fetch(GUIDE_ARTICLES_URL);
     if (!response.ok) throw new Error(`Guide articles: HTTP ${response.status}`);
     payload = await response.json();
     if (!Array.isArray(payload)) throw new Error('Guide articles: unexpected payload');
@@ -1850,22 +1858,30 @@ function tick() {
   }
 }
 /* ---------- Sky backdrop: generated plate with scroll-linked approach (all pages) ---------- */
-const GENERATED_ART_URL = './assets/home-torii-generated.jpg';
+const GENERATED_ART_WEBP_URL = 'assets/home-torii-generated.webp';
+const GENERATED_ART_JPG_URL = 'assets/home-torii-generated.jpg';
 
-// Probe the generated plate; on error the page's original SVG scene stays. Every page has the shared .sky markup.
+// Probe the generated plate (WebP first, JPEG fallback); on error the page's original SVG scene stays. Every page has the shared .sky markup.
 function initGeneratedSkyArt(sky) {
-  const probe = new Image();
-  probe.onload = () => {
+  const activate = fallbackUrl => {
     const plate = el('div', 'sky__gen');
     plate.setAttribute('aria-hidden', 'true');
+    if (fallbackUrl) plate.style.backgroundImage = `url("${fallbackUrl}")`;
     sky.prepend(plate);
     sky.classList.add('sky--generated');
     document.body.classList.add('art-generated'); // generated-only contrast tweaks for hero and section-head text
   };
+  const probe = new Image();
+  probe.onload = () => activate();
   probe.onerror = () => {
-    // Keep the original SVG artwork when the generated image cannot load.
+    const fallback = new Image();
+    fallback.onload = () => activate(GENERATED_ART_JPG_URL);
+    fallback.onerror = () => {
+      // Keep the original SVG artwork when neither generated image can load.
+    };
+    fallback.src = GENERATED_ART_JPG_URL;
   };
-  probe.src = GENERATED_ART_URL;
+  probe.src = GENERATED_ART_WEBP_URL;
 }
 
 function initSkyScroll() {

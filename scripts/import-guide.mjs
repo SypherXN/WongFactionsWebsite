@@ -642,7 +642,7 @@ async function main() {
   const articles = applyGearSets(applyEnchantmentTiers(
     dropAliasedArticles(sources.map(page => buildArticle(page, knownIds, slugsById))), enchantments));
   assertSafe(articles);
-  await writeFile(new URL('../js/guide-articles.json', import.meta.url), JSON.stringify(articles, null, 2) + '\n');
+  await writeFile(new URL('../js/guide-articles.json', import.meta.url), JSON.stringify(articles) + '\n');
   console.log(`Imported ${articles.length} articles.`);
 }
 
